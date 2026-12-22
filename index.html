@@ -597,8 +597,13 @@
     }
     .ticker-pill:active { transform: scale(0.96); }
     .ticker-month { color: var(--accent); flex-shrink: 0; }
+    .ticker-lbl-full { flex-shrink: 0; }
     .ticker-val { overflow: hidden; text-overflow: ellipsis; }
     .ticker-up { color: var(--muted); display: inline-flex; flex-shrink: 0; }
+    @media (max-width: 420px) {
+      .ticker-lbl-full { display: none; }
+      .ticker-pill { padding: 4px 8px; gap: 4px; font-size: 0.72rem; }
+    }
 
     .header-actions {
       display: flex;
@@ -716,6 +721,24 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     #updateBellBtn.is-unread .bell-dot { opacity: 1; transform: scale(1); }
+    .bell-count {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #ffffff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 2px var(--bg);
+      pointer-events: none;
+    }
+    .bell-count[hidden] { display: none !important; }
 
     /* Dynamic Island Capsule */
     .dynamic-island-wrap {
@@ -742,13 +765,14 @@
       overflow: hidden;
       text-overflow: ellipsis;
       animation: islandPop 0.24s var(--ease-out);
-      transition: transform 0.14s var(--ease-out);
+      transition: transform 0.14s var(--ease-out), width 0.26s var(--ease-out), padding 0.26s var(--ease-out), border-color 0.2s ease;
     }
     html[data-theme="amoled"] .dynamic-island { background: #181a20; }
     .dynamic-island:active { transform: scale(0.96); }
     .dynamic-island.tone-amber { border-color: rgba(245, 158, 11, 0.55); }
     .dynamic-island.tone-ok { border-color: rgba(16, 185, 129, 0.55); }
     .di-dot {
+      position: relative;
       width: 7px;
       height: 7px;
       border-radius: 999px;
@@ -756,6 +780,30 @@
       flex-shrink: 0;
     }
     .dynamic-island.tone-ok .di-dot { background: var(--accent); }
+    html[data-fx="full"] .di-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 999px;
+      border: 1.5px solid currentColor;
+      opacity: 0;
+      animation: diPulse 2.2s ease-out infinite;
+    }
+    .dynamic-island.tone-amber .di-dot { color: var(--amber); }
+    .dynamic-island.tone-ok .di-dot { color: var(--accent); }
+    .di-tag {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      font-size: 0.66rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .di-tag[hidden] { display: none !important; }
+    @keyframes diPulse {
+      0% { opacity: 0.75; transform: scale(0.6); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
     @keyframes islandPop {
       from { opacity: 0; transform: translateY(-6px) scale(0.92); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -1073,21 +1121,44 @@
       background: var(--accent);
       border-color: var(--accent);
       color: var(--accent-fg);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    html[data-fx="full"] .goal-pct-badge.reached {
+      animation: peakGlow 0.55s var(--ease-out);
+    }
+    @keyframes peakGlow {
+      0% { transform: scale(0.86); }
+      55% { transform: scale(1.12); }
+      100% { transform: scale(1); }
     }
     .goal-track {
-      height: 8px;
+      height: 10px;
       width: 100%;
       border-radius: 999px;
       background: var(--border);
       overflow: hidden;
     }
     .goal-fill {
+      position: relative;
+      overflow: hidden;
       height: 100%;
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #10b981, #34d399);
       transition: width 0.28s var(--ease-out), background 0.24s ease;
       forced-color-adjust: none;
+    }
+    html[data-fx="full"] .goal-fill.is-charging::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.34) 50%, transparent 80%);
+      transform: translateX(-100%);
+      animation: batterySheen 2.4s ease-in-out infinite;
+    }
+    @keyframes batterySheen {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(120%); }
     }
     .goal-fill.tone-tight {
       background: linear-gradient(90deg, #f59e0b, #fbbf24);
@@ -1185,8 +1256,42 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .group-title.is-full { color: var(--accent); }
-    .group-title.is-min { color: var(--amber); }
+    #groupFullCard {
+      border-color: rgba(16, 185, 129, 0.48);
+      border-left: 3.5px solid #10b981;
+    }
+    #groupFullCard .count-badge {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #059669;
+    }
+    #groupFullCard .group-subtotal {
+      color: #059669;
+    }
+    html[data-theme-mode="dark"] #groupFullCard .count-badge,
+    html[data-theme-mode="dark"] #groupFullCard .group-subtotal {
+      color: #34d399;
+    }
+    #groupMinCard {
+      border-color: rgba(245, 158, 11, 0.50);
+      border-left: 3.5px solid #f59e0b;
+    }
+    #groupMinCard .count-badge {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #b45309;
+    }
+    #groupMinCard .group-subtotal {
+      color: #b45309;
+    }
+    html[data-theme-mode="dark"] #groupMinCard .count-badge,
+    html[data-theme-mode="dark"] #groupMinCard .group-subtotal {
+      color: #fbbf24;
+    }
+    .group-title.is-full { color: #059669; }
+    .group-title.is-min { color: #b45309; }
+    html[data-theme-mode="dark"] .group-title.is-full { color: #34d399; }
+    html[data-theme-mode="dark"] .group-title.is-min { color: #fbbf24; }
     .count-badge {
       padding: 2px 7px;
       border-radius: 999px;
@@ -1222,12 +1327,20 @@
       user-select: none;
       transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
+    .bill-item.group-full {
+      border-color: rgba(16, 185, 129, 0.26);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), var(--surface-soft));
+    }
+    .bill-item.group-min {
+      border-color: rgba(245, 158, 11, 0.28);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.07), var(--surface-soft));
+    }
     .bill-item.is-paid {
       opacity: 0.72;
     }
     .bill-item.is-partial {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.10), var(--surface-soft));
+      border-color: rgba(245, 158, 11, 0.58);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), var(--surface-soft));
     }
     .bill-item.is-skipped {
       opacity: 0.55;
@@ -1251,6 +1364,7 @@
       border-radius: 12px;
     }
     .check-box {
+      position: relative;
       width: 24px;
       height: 24px;
       border-radius: 8px;
@@ -1259,18 +1373,97 @@
       display: grid;
       place-items: center;
       color: transparent;
-      transition: transform 0.12s var(--ease-out), background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+      transition: transform 0.14s var(--ease-out), background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .check-box .chk-svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      stroke-dasharray: 20;
+      stroke-dashoffset: 0;
+    }
+    .check-btn.just-checked .check-box .chk-svg {
+      animation: chkDraw 0.22s var(--ease-out) forwards;
+    }
+    .check-btn.just-checked .check-box {
+      animation: chkPop 0.28s var(--ease-nav-spring);
+    }
+    html[data-fx="full"] .check-btn.just-checked .check-box::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 11px;
+      border: 2px solid #10b981;
+      opacity: 0;
+      pointer-events: none;
+      animation: chkBurst 0.38s var(--ease-out) forwards;
+    }
+    html[data-fx="full"] .bill-item.group-min .check-btn.just-checked .check-box::after {
+      border-color: #f59e0b;
+    }
+    @keyframes chkDraw {
+      from { stroke-dashoffset: 20; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes chkPop {
+      0% { transform: scale(0.84); }
+      55% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    @keyframes chkBurst {
+      0% { opacity: 0.9; transform: scale(0.8); }
+      100% { opacity: 0; transform: scale(1.42); }
     }
     .check-btn:active .check-box { transform: scale(0.88); }
+    .bill-item.group-full .check-box {
+      border-color: rgba(16, 185, 129, 0.78);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .bill-item.group-full .check-btn.is-pending .check-box {
+      border-style: dashed;
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .bill-item.group-full .check-btn.is-checked .check-box {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .bill-item.group-min .check-box {
+      border-color: rgba(245, 158, 11, 0.82);
+      background: rgba(245, 158, 11, 0.09);
+    }
+    .bill-item.group-min .check-btn.is-pending .check-box {
+      border-style: dashed;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.09);
+    }
+    .bill-item.group-min .check-btn.is-checked .check-box {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #181208;
+    }
+    .bill-item.group-min .check-btn.is-partial .check-box {
+      background: rgba(245, 158, 11, 0.24);
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+    html[data-theme-mode="dark"] .bill-item.group-min .check-btn.is-partial .check-box {
+      color: #fde68a;
+    }
     .check-btn.is-checked .check-box {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-fg);
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
     }
     .check-btn.is-partial .check-box {
-      background: var(--amber);
-      border-color: var(--amber);
-      color: #181208;
+      background: rgba(245, 158, 11, 0.24);
+      border-color: #f59e0b;
+      color: #b45309;
     }
     .check-btn.is-pending .check-box {
       border-style: dashed;
@@ -1375,6 +1568,22 @@
       font-size: 0.76rem;
       padding: 6px 9px;
     }
+    .bill-item.group-full .amt-copy-btn.is-pending {
+      border-color: #10b981;
+      color: #059669;
+      background: rgba(16, 185, 129, 0.08);
+    }
+    html[data-theme-mode="dark"] .bill-item.group-full .amt-copy-btn.is-pending {
+      color: #34d399;
+    }
+    .bill-item.group-min .amt-copy-btn.is-pending {
+      border-color: #f59e0b;
+      color: #b45309;
+      background: rgba(245, 158, 11, 0.08);
+    }
+    html[data-theme-mode="dark"] .bill-item.group-min .amt-copy-btn.is-pending {
+      color: #fbbf24;
+    }
     .bill-edit-icon {
       width: 30px;
       height: 30px;
@@ -1386,12 +1595,81 @@
       transition: background-color 0.14s ease, color 0.14s ease;
     }
     .bill-edit-icon:hover { background: var(--surface); color: var(--text); }
+    .bill-edit-icon:disabled { opacity: 0.28; pointer-events: none; cursor: default; }
+    .bill-edit-icon.is-copied {
+      color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      animation: copyPop 0.22s var(--ease-nav-spring);
+    }
+    @keyframes copyPop {
+      0% { transform: scale(0.8); }
+      60% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
     .bill-amt-sub {
       font-size: 0.66rem;
       color: var(--muted);
       font-weight: 700;
       white-space: nowrap;
     }
+
+    .card-foot-left {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-start;
+    }
+    .mini-add-box {
+      min-height: 36px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(var(--accent-rgb), 0.45);
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+      transition: transform 0.12s var(--ease-out), filter 0.14s ease;
+    }
+    .mini-add-box:active { transform: scale(0.95); }
+    #groupFullCard .mini-add-box {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.48);
+      color: #059669;
+    }
+    html[data-theme-mode="dark"] #groupFullCard .mini-add-box {
+      color: #34d399;
+    }
+    #groupMinCard .mini-add-box {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.48);
+      color: #b45309;
+    }
+    html[data-theme-mode="dark"] #groupMinCard .mini-add-box {
+      color: #fbbf24;
+    }
+    .month-page-foot {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 2px;
+    }
+    .rollover-box-btn {
+      min-height: 42px;
+      padding: 9px 15px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--surface-card);
+      border: 1.5px solid rgba(var(--accent-rgb), 0.52);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s var(--ease-out), background-color 0.14s ease;
+    }
+    .rollover-box-btn:active { transform: scale(0.96); }
 
     .partial-strip {
       padding: 6px 9px;
@@ -1570,6 +1848,15 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+    }
+    .cc-chip-svg {
+      display: inline-flex;
+      margin-bottom: 6px;
+      opacity: 0.88;
+    }
+    .cc-acc.open .cc-acc-item {
+      animation: staggerIn 0.22s var(--ease-out) backwards;
+      animation-delay: calc(var(--stagger-i, 0) * 35ms);
     }
     .cc-name {
       font-size: 0.95rem;
@@ -1770,13 +2057,20 @@
       transition: transform 0.16s var(--ease-out), box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .template-row.is-dragging {
-      position: relative;
-      z-index: 20;
       border-color: var(--accent);
       background: var(--surface);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
       opacity: 0.96;
       transition: none;
+      will-change: transform;
+    }
+    .template-drop-placeholder {
+      border-radius: var(--radius-md);
+      border: 1.5px dashed rgba(var(--accent-rgb), 0.65);
+      background: rgba(var(--accent-rgb), 0.10);
+      box-sizing: border-box;
+      pointer-events: none;
+      flex-shrink: 0;
     }
     .drag-handle {
       width: 30px;
@@ -2070,6 +2364,21 @@
       padding-left: 36px;
       pointer-events: none;
     }
+    html[data-fx="full"] .slide-confirm-lbl {
+      background: linear-gradient(90deg, var(--text-secondary) 0%, var(--text) 50%, var(--text-secondary) 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: slideShimmer 2.6s linear infinite;
+    }
+    @keyframes slideShimmer {
+      from { background-position: 200% 0; }
+      to { background-position: -200% 0; }
+    }
+    .slide-confirm-thumb.is-ready {
+      box-shadow: 0 0 0 4px rgba(var(--accent-rgb), 0.34), 0 6px 18px var(--accent-glow);
+    }
     .slide-confirm-thumb {
       position: absolute;
       left: 4px;
@@ -2155,7 +2464,13 @@
     html[data-nav-style="B"] .nav-indicator { top: -8px; height: 50px; }
     html[data-nav-style="C"] .nav-indicator { opacity: 0; }
 
-    .nav-indicator-fill { width: 100%; height: 100%; }
+    .nav-indicator-fill { width: 100%; height: 100%; transform-origin: center center; }
+    .nav-indicator-fill.is-gliding { animation: navGlideStretch 0.28s var(--ease-out); }
+    @keyframes navGlideStretch {
+      0% { transform: scaleX(1); }
+      40% { transform: scaleX(1.16); }
+      100% { transform: scaleX(1); }
+    }
     html[data-nav-style="classic"] .nav-indicator-fill {
       border-radius: 999px;
       background: var(--accent-soft);
@@ -2199,7 +2514,24 @@
       color: var(--muted);
       transition: color 0.16s ease, transform 0.14s var(--ease-out), opacity 0.16s ease, flex-grow 0.26s var(--ease-out), background-color 0.2s ease;
     }
-    .nav-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .nav-btn svg { width: 20px; height: 20px; flex-shrink: 0; transition: transform 0.22s var(--ease-nav-spring); }
+    html[data-fx="full"] .nav-btn.icon-anim[data-tab="month"] svg { animation: navCheckPop 0.34s var(--ease-nav-spring); }
+    html[data-fx="full"] .nav-btn.icon-anim[data-tab="overview"] svg { animation: navCardLift 0.34s var(--ease-nav-spring); }
+    html[data-fx="full"] .nav-btn.icon-anim[data-tab="manage"] svg { animation: navGearTurn 0.42s var(--ease-nav-spring); }
+    @keyframes navCheckPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.18) translateY(-1px); }
+      100% { transform: scale(1); }
+    }
+    @keyframes navCardLift {
+      0% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-2.5px) scale(1.1); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    @keyframes navGearTurn {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(72deg); }
+    }
     .nav-btn:not(.active) { opacity: 0.78; }
     .nav-btn.active { color: var(--accent); opacity: 1; }
     .nav-btn:active { transform: scale(0.93); }
@@ -2417,7 +2749,51 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      transition: transform 0.2s var(--ease-out), opacity 0.2s ease;
       animation: toastIn 0.2s var(--ease-out);
+    }
+    .toast-stack .toast-item:not(:last-child) {
+      transform: scale(0.95);
+      opacity: 0.86;
+    }
+    .undo-ring-wrap {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .undo-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 24px;
+      height: 24px;
+      transform: rotate(-90deg);
+    }
+    .undo-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.16);
+      stroke-width: 2.6;
+    }
+    .undo-ring-fg {
+      fill: none;
+      stroke: var(--amber);
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 56.55;
+      stroke-dashoffset: 0;
+      animation: undoRingDrain 5s linear forwards;
+    }
+    .undo-ring-num {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: #fde68a;
+      line-height: 1;
+    }
+    @keyframes undoRingDrain {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 56.55; }
     }
     .toast-item.ok { border-color: rgba(16, 185, 129, 0.55); color: #d1fae5; }
     .toast-item.err { border-color: rgba(248, 113, 113, 0.65); color: #fecaca; }
@@ -2622,7 +2998,7 @@
             <span class="ticker-pill">
               <span class="brand-dot" aria-hidden="true" style="width:7px;height:7px;"></span>
               <span class="ticker-month" id="headerTickerMonth">ธ.ค. 2569</span>
-              <span>• เหลือต้องจ่าย</span>
+              <span class="ticker-lbl-full">• เหลือต้องจ่าย</span>
               <span class="ticker-val money-sensitive tabular" id="headerTickerVal">0.00 ฿</span>
               <span class="ticker-up" aria-hidden="true">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
@@ -2642,6 +3018,7 @@
           <button class="theme-btn" id="updateBellBtn" type="button" hidden aria-label="การแจ้งเตือน" aria-haspopup="dialog" aria-expanded="false" aria-controls="updatePopover" title="การแจ้งเตือน">
             <svg class="bell-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span class="bell-dot" aria-hidden="true"></span>
+            <span class="bell-count tabular" id="bellAlertCount" hidden>0</span>
           </button>
           <button class="theme-btn" id="overflowMenuBtn" type="button" aria-label="เมนูเพิ่มเติม" aria-haspopup="dialog" aria-expanded="false" aria-controls="overflowPopover" title="เมนูเพิ่มเติม">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
@@ -2656,6 +3033,7 @@
       <button type="button" class="dynamic-island tone-amber" id="dynamicIslandBtn">
         <span class="di-dot" aria-hidden="true"></span>
         <span id="dynamicIslandText"></span>
+        <span class="di-tag" id="dynamicIslandTag" hidden></span>
       </button>
     </div>
 
@@ -2738,6 +3116,9 @@
             <span class="group-subtotal tabular money-sensitive" id="groupFullSubtotal">0.00 ฿</span>
           </div>
           <div class="bill-list" id="groupFullList"></div>
+          <div class="card-foot-left">
+            <button type="button" class="mini-add-box" id="groupFullAddBtn">+ เพิ่มรายการ</button>
+          </div>
         </section>
 
         <!-- Group 2: ◇ จ่ายขั้นต่ำได้ -->
@@ -2750,6 +3131,9 @@
             <span class="group-subtotal tabular money-sensitive" id="groupMinSubtotal">0.00 ฿</span>
           </div>
           <div class="bill-list" id="groupMinList"></div>
+          <div class="card-foot-left">
+            <button type="button" class="mini-add-box" id="groupMinAddBtn">+ เพิ่มรายการ</button>
+          </div>
         </section>
 
         <!-- Paid Accordion -->
@@ -2770,8 +3154,13 @@
           </div>
         </section>
 
-        <!-- Primary Add Item Button -->
-        <button type="button" class="btn btn-emerald" id="monthAddBtn" style="width:100%;">+ เพิ่มรายการ</button>
+        <!-- Rollover Box (Bottom-Right) -->
+        <div class="month-page-foot" id="monthPageFoot">
+          <button type="button" class="rollover-box-btn" id="monthRolloverBtn">
+            <span>ขึ้นเดือนใหม่</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
       </div>
     </main>
 
@@ -4074,14 +4463,29 @@
       const isUndo = Boolean(opts && typeof opts.onUndo === 'function');
       const duration = isUndo ? 5000 : 2500;
       let timer = 0;
+      let secTimer = 0;
 
       const dismiss = () => {
         clearTimeout(timer);
+        clearInterval(secTimer);
         el.classList.add('leaving');
         setTimeout(() => el.remove(), 170);
       };
 
       if (isUndo) {
+        const ringWrap = document.createElement('div');
+        ringWrap.className = 'undo-ring-wrap';
+        ringWrap.setAttribute('aria-hidden', 'true');
+        ringWrap.innerHTML = `<svg class="undo-ring-svg" viewBox="0 0 24 24"><circle class="undo-ring-bg" cx="12" cy="12" r="9"/><circle class="undo-ring-fg" cx="12" cy="12" r="9"/></svg><span class="undo-ring-num tabular">5</span>`;
+        el.insertBefore(ringWrap, textSpan);
+        const numEl = ringWrap.querySelector('.undo-ring-num');
+        let leftSec = 5;
+        secTimer = setInterval(() => {
+          leftSec -= 1;
+          if (leftSec > 0 && numEl) numEl.textContent = String(leftSec);
+          else clearInterval(secTimer);
+        }, 1000);
+
         const undoBtn = document.createElement('button');
         undoBtn.type = 'button';
         undoBtn.className = 'toast-undo-btn';
@@ -4387,26 +4791,41 @@
         listEl.innerHTML = items.map(t => `<li>${escapeHtml(t)}</li>`).join('') || '<li>ไม่มีการแจ้งเตือนใหม่</li>';
       }
       const hasAlert = hasFinal || backupReminderActive;
+      const alertCount = (hasFinal ? summary.finalInstallmentItems.length : 0) + (backupReminderActive ? 1 : 0);
+      const bellCntEl = document.getElementById('bellAlertCount');
       if (bell) {
         bell.hidden = activeTab !== 'month' || items.length === 0;
         bell.classList.toggle('is-unread', hasAlert || unreadAppUpdate);
+      }
+      if (bellCntEl) {
+        bellCntEl.hidden = alertCount <= 0;
+        bellCntEl.textContent = String(alertCount);
       }
 
       // Dynamic Island capsule
       const diWrap = document.getElementById('dynamicIslandWrap');
       const diBtn = document.getElementById('dynamicIslandBtn');
       const diText = document.getElementById('dynamicIslandText');
+      const diTag = document.getElementById('dynamicIslandTag');
       if (diWrap && diBtn && diText) {
         if (activeTab === 'month' && summary && summary.pendingCount > 0) {
           diWrap.hidden = false;
           diBtn.className = 'dynamic-island tone-amber';
-          diText.textContent = `รอระบุยอด ${summary.pendingCount} รายการ — แตะเพื่อกรอกด่วน`;
+          diText.textContent = `รอระบุยอด ${summary.pendingCount} รายการ`;
+          if (diTag) { diTag.hidden = false; diTag.textContent = 'กรอกด่วน ›'; }
           diBtn.onclick = () => openQuickFillSheet();
         } else if (activeTab === 'month' && backupReminderActive) {
           diWrap.hidden = false;
           diBtn.className = 'dynamic-island tone-ok';
-          diText.textContent = 'แนะนำ Export JSON สำรองข้อมูล';
+          diText.textContent = 'สำรองข้อมูล JSON';
+          if (diTag) { diTag.hidden = false; diTag.textContent = 'Export ›'; }
           diBtn.onclick = () => exportJsonBackup();
+        } else if (activeTab === 'month' && summary && summary.totalCount > 0 && summary.completedCount === summary.totalCount) {
+          diWrap.hidden = false;
+          diBtn.className = 'dynamic-island tone-ok';
+          diText.textContent = 'จ่ายครบทุกรายการแล้ว';
+          if (diTag) { diTag.hidden = false; diTag.textContent = '✓ 100%'; }
+          diBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           diWrap.hidden = true;
         }
@@ -4528,6 +4947,7 @@
       let rightTopHtml = '';
       let deltaHtml = '';
       let amtSubHtml = '';
+      const displayVal = (it.groupSnapshot === 'min' && !isSkipped && !isPending) ? fromSatang(plannedS) : it.amount;
 
       if (isPending) {
         rightTopHtml = `<button type="button" class="amt-copy-btn is-pending" data-act="edit-amt" data-id="${escapeHtml(it.id)}">ระบุยอด</button>`;
@@ -4535,8 +4955,7 @@
           amtSubHtml = `<div class="bill-amt-sub money-sensitive tabular">ครั้งก่อน ${fmtShortNum(it.prevAmount)}</div>`;
         }
       } else {
-        const displayVal = (it.groupSnapshot === 'min' && !isSkipped) ? fromSatang(plannedS) : it.amount;
-        rightTopHtml = `<button type="button" class="amt-copy-btn money-sensitive tabular" data-act="copy-amt" data-id="${escapeHtml(it.id)}" data-raw="${fmtRawDecimal(displayVal)}" title="แตะเพื่อคัดลอกตัวเลข">${fmtMoney(displayVal, 2)}</button>`;
+        rightTopHtml = `<button type="button" class="amt-copy-btn money-sensitive tabular" data-act="edit-amt" data-id="${escapeHtml(it.id)}" title="แตะเพื่อแก้ไขยอด">${fmtMoney(displayVal, 2)}</button>`;
         if (it.prevAmount !== null && it.amount !== null) {
           const d = fmtDelta(it.amount, it.prevAmount);
           if (d.diffS !== 0) {
@@ -4573,14 +4992,17 @@
       }
 
       const checkCls = isPartial ? 'is-partial' : (isDone ? 'is-checked' : (isPending ? 'is-pending' : ''));
-      const checkGlyph = isPartial ? '◐' : (isDone ? '✓' : '');
+      const checkGlyph = isPartial ? '◐' : (isDone ? '<svg class="chk-svg" viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 6.5"/></svg>' : '');
+      const justCheckedCls = (it.id === lastCheckedBillId && isDone) ? ' just-checked' : '';
+
+      const grpCls = it.groupSnapshot === 'min' ? 'group-min' : 'group-full';
 
       return `
-        <article class="bill-item${it.status === 'paid' ? ' is-paid' : ''}${isPartial ? ' is-partial' : ''}${isSkipped ? ' is-skipped' : ''}" data-bill-id="${escapeHtml(it.id)}">
+        <article class="bill-item ${grpCls}${it.status === 'paid' ? ' is-paid' : ''}${isPartial ? ' is-partial' : ''}${isSkipped ? ' is-skipped' : ''}" data-bill-id="${escapeHtml(it.id)}">
           <div class="bill-row-main">
             ${isSkipped
               ? `<button type="button" class="check-btn" data-act="unskip" data-id="${escapeHtml(it.id)}" aria-label="ยกเลิกข้ามเดือนนี้"><span class="check-box">↺</span></button>`
-              : `<button type="button" class="check-btn ${checkCls}" data-act="toggle-check" data-id="${escapeHtml(it.id)}" aria-label="${isDone ? 'ยกเลิกติ๊กจ่าย' : 'ติ๊กจ่ายแล้ว'}"><span class="check-box">${checkGlyph}</span></button>`
+              : `<button type="button" class="check-btn ${checkCls}${justCheckedCls}" data-act="toggle-check" data-id="${escapeHtml(it.id)}" aria-label="${isDone ? 'ยกเลิกติ๊กจ่าย' : 'ติ๊กจ่ายแล้ว'}"><span class="check-box">${checkGlyph}</span></button>`
             }
             <div class="bill-meta">
               <div class="bill-name">${escapeHtml(it.nameSnapshot)}</div>
@@ -4589,8 +5011,8 @@
             <div class="bill-right">
               <div class="bill-amt-line">
                 ${rightTopHtml}
-                <button type="button" class="bill-edit-icon" data-act="edit-amt" data-id="${escapeHtml(it.id)}" aria-label="แก้ไขยอด ${escapeHtml(it.nameSnapshot)}">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <button type="button" class="bill-edit-icon" data-act="copy-amt" data-id="${escapeHtml(it.id)}" data-raw="${isPending ? '' : fmtRawDecimal(displayVal)}"${isPending ? ' disabled' : ''} aria-label="คัดลอกยอด ${escapeHtml(it.nameSnapshot)}" title="คัดลอกตัวเลข">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 </button>
               </div>
               ${amtSubHtml}
@@ -4660,7 +5082,8 @@
 
       const fill = document.getElementById('heroProgressFill');
       fill.style.width = `${sum.pct}%`;
-      fill.classList.remove('tone-tight', 'tone-over');
+      fill.classList.remove('tone-tight', 'tone-over', 'is-charging');
+      if (sum.pct > 0 && sum.pct < 100) fill.classList.add('is-charging');
       if (sum.budgetS > 0 && sum.plannedTotalS > sum.budgetS) fill.classList.add('tone-over');
       else if (sum.budgetS > 0 && sum.plannedTotalS > sum.budgetS * 0.85) fill.classList.add('tone-tight');
       document.getElementById('heroProgressTrack').setAttribute('aria-valuenow', String(sum.pct));
@@ -4684,6 +5107,7 @@
 
       document.getElementById('groupFullCard').hidden = isEmpty;
       document.getElementById('groupMinCard').hidden = isEmpty;
+      document.getElementById('monthPageFoot').hidden = isEmpty;
       document.getElementById('monthHeroCard').hidden = isEmpty;
 
       const paidAcc = document.getElementById('paidAccordion');
@@ -4720,6 +5144,9 @@
             <div class="cc-card" data-tilt-card="1">
               <div class="cc-top">
                 <div>
+                  <span class="cc-chip-svg" aria-hidden="true">
+                    <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="0.5" y="0.5" width="27" height="19" rx="4" fill="rgba(251,191,36,0.28)" stroke="rgba(251,191,36,0.72)"/><line x1="9" y1="0.5" x2="9" y2="19.5" stroke="rgba(251,191,36,0.55)"/><line x1="19" y1="0.5" x2="19" y2="19.5" stroke="rgba(251,191,36,0.55)"/><line x1="0.5" y1="10" x2="27.5" y2="10" stroke="rgba(251,191,36,0.55)"/></svg>
+                  </span>
                   <div class="cc-name">${escapeHtml(c.name)}</div>
                   <div class="cc-last4">•••• ${escapeHtml(c.last4 || '0000')}</div>
                 </div>
@@ -4963,55 +5390,108 @@
     function bindTemplateDragReorder() {
       const list = document.getElementById('templatesList');
       if (!list) return;
+      let activeDrag = false;
       list.querySelectorAll('[data-drag-handle]').forEach((handle) => {
         handle.onpointerdown = (e) => {
+          if (activeDrag) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
           const row = handle.closest('.template-row');
           if (!row) return;
           e.preventDefault();
-          handle.setPointerCapture(e.pointerId);
+          activeDrag = true;
+
+          const rowRect = row.getBoundingClientRect();
           const startY = e.clientY;
+          const pointerId = e.pointerId;
+
+          const placeholder = document.createElement('div');
+          placeholder.className = 'template-drop-placeholder';
+          placeholder.style.height = `${Math.round(rowRect.height)}px`;
+          list.insertBefore(placeholder, row);
+
           row.classList.add('is-dragging');
-          const rows = () => Array.from(list.querySelectorAll('.template-row'));
+          row.style.position = 'fixed';
+          row.style.left = `${Math.round(rowRect.left)}px`;
+          row.style.top = `${Math.round(rowRect.top)}px`;
+          row.style.width = `${Math.round(rowRect.width)}px`;
+          row.style.margin = '0';
+          row.style.zIndex = '75';
+          row.style.pointerEvents = 'none';
+          row.style.transform = 'translate3d(0, 0, 0)';
 
           const onMove = (ev) => {
+            if (ev.pointerId !== pointerId) return;
+            if (ev.cancelable) ev.preventDefault();
             const dy = ev.clientY - startY;
             row.style.transform = `translate3d(0, ${dy}px, 0)`;
-            const siblings = rows().filter(r => r !== row);
-            const rowRect = row.getBoundingClientRect();
-            const mid = rowRect.top + rowRect.height / 2;
+            const midY = rowRect.top + dy + rowRect.height / 2;
+
+            const siblings = Array.from(list.querySelectorAll('.template-row:not(.is-dragging)'));
+            let placed = false;
             for (const sib of siblings) {
               const sr = sib.getBoundingClientRect();
-              if (mid > sr.top && mid < sr.bottom) {
-                if (sib.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING) {
-                  list.insertBefore(row, sib);
-                } else {
-                  list.insertBefore(row, sib.nextSibling);
+              if (midY < sr.top + sr.height / 2) {
+                if (placeholder.nextElementSibling !== sib) {
+                  list.insertBefore(placeholder, sib);
                 }
+                placed = true;
                 break;
+              }
+            }
+            if (!placed) {
+              const lastSib = siblings[siblings.length - 1];
+              if (lastSib && placeholder.previousElementSibling !== lastSib) {
+                list.appendChild(placeholder);
               }
             }
           };
 
-          const onUp = () => {
+          const finish = (ev) => {
+            if (ev && ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', finish);
+            window.removeEventListener('pointercancel', finish);
+            activeDrag = false;
+
+            if (placeholder.parentNode === list) {
+              list.insertBefore(row, placeholder);
+              placeholder.remove();
+            }
             row.classList.remove('is-dragging');
-            row.style.transform = '';
-            handle.removeEventListener('pointermove', onMove);
-            handle.removeEventListener('pointerup', onUp);
-            handle.removeEventListener('pointercancel', onUp);
-            const orderedIds = rows().map(r => r.dataset.tplId);
-            orderedIds.forEach((id, idx) => {
-              const t = state.templates.find(x => x.id === id);
-              if (t) t.order = idx;
-            });
-            state.templates.sort((a, b) => a.order - b.order);
-            saveState();
-            triggerHaptic(6);
-            showToast('บันทึกลำดับแม่แบบแล้ว', 'ok');
+            row.style.cssText = '';
+
+            const orderedIds = Array.from(list.querySelectorAll('.template-row')).map(r => r.dataset.tplId);
+            const prevOrderIds = state.templates
+              .filter(x => x.isActive && !x.isOneTimeMonth)
+              .sort((a, b) => a.order - b.order)
+              .map(x => x.id);
+            const changed = orderedIds.length === prevOrderIds.length && orderedIds.some((id, i) => id !== prevOrderIds[i]);
+            if (changed) {
+              orderedIds.forEach((id, idx) => {
+                const t = state.templates.find(x => x.id === id);
+                if (t) t.order = idx;
+              });
+              state.templates.sort((a, b) => a.order - b.order);
+              const orderMap = new Map(state.templates.map((t, i) => [t.id, i]));
+              Object.values(state.months || {}).forEach((m) => {
+                if (!m || m.isClosed || !Array.isArray(m.items)) return;
+                const indexed = m.items.map((it, origIdx) => ({ it, origIdx }));
+                indexed.sort((a, b) => {
+                  const oa = orderMap.has(a.it.templateId) ? orderMap.get(a.it.templateId) : Number.MAX_SAFE_INTEGER;
+                  const ob = orderMap.has(b.it.templateId) ? orderMap.get(b.it.templateId) : Number.MAX_SAFE_INTEGER;
+                  return oa !== ob ? oa - ob : a.origIdx - b.origIdx;
+                });
+                m.items = indexed.map(x => x.it);
+              });
+              saveState();
+              triggerHaptic(6);
+              showToast('บันทึกลำดับแม่แบบแล้ว', 'ok');
+            }
           };
 
-          handle.addEventListener('pointermove', onMove);
-          handle.addEventListener('pointerup', onUp);
-          handle.addEventListener('pointercancel', onUp);
+          window.addEventListener('pointermove', onMove, { passive: false });
+          window.addEventListener('pointerup', finish);
+          window.addEventListener('pointercancel', finish);
         };
       });
     }
@@ -5033,10 +5513,25 @@
       activeTab = valid;
 
       const indicator = document.getElementById('navIndicator');
-      if (indicator) indicator.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
+      const prevIdx = lastTabIdx;
+      if (indicator) {
+        indicator.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
+        const fillEl = indicator.querySelector('.nav-indicator-fill');
+        if (fillEl && prevIdx !== idx && state.navStyle !== 'C') {
+          fillEl.classList.remove('is-gliding');
+          void fillEl.offsetWidth;
+          fillEl.classList.add('is-gliding');
+        }
+      }
 
       document.querySelectorAll('.nav-btn').forEach((b) => {
-        b.classList.toggle('active', b.dataset.tab === valid);
+        const isMatch = b.dataset.tab === valid;
+        b.classList.toggle('active', isMatch);
+        b.classList.remove('icon-anim');
+        if (isMatch && fromUser) {
+          void b.offsetWidth;
+          b.classList.add('icon-anim');
+        }
       });
       if (fromUser) triggerHaptic(6);
 
@@ -5081,6 +5576,52 @@
     let amountSheetCtx = null; // { mode: 'bill-amt' | 'custom-pay' | 'card-bal', id }
     let cardSheetEditId = null;
     let lpActiveItemId = null;
+    let lastCheckedBillId = null;
+
+    function initSheetDragDismiss() {
+      SHEET_IDS.forEach((id) => {
+        const panel = document.getElementById(id);
+        if (!panel) return;
+        const zone = panel.querySelector('.sheet-head') || panel.querySelector('.sheet-handle');
+        const handle = panel.querySelector('.sheet-handle');
+        const attach = (el) => {
+          if (!el) return;
+          let dragging = false, startY = 0, lastY = 0, startT = 0, pId = 0;
+          el.style.touchAction = 'none';
+          el.addEventListener('pointerdown', (e) => {
+            if (!panel.classList.contains('open')) return;
+            if (e.target.closest('button, input, select')) return;
+            dragging = true; pId = e.pointerId;
+            startY = e.clientY; lastY = e.clientY; startT = performance.now();
+            panel.style.transition = 'none';
+            el.setPointerCapture(pId);
+          });
+          el.addEventListener('pointermove', (e) => {
+            if (!dragging || e.pointerId !== pId) return;
+            const dy = e.clientY - startY;
+            lastY = e.clientY;
+            const y = dy >= 0 ? dy : -Math.pow(Math.abs(dy), 0.72) * 1.4;
+            panel.style.transform = `translate(-50%, ${y.toFixed(1)}px)`;
+          });
+          const end = (e) => {
+            if (!dragging || (e.pointerId !== undefined && e.pointerId !== pId)) return;
+            dragging = false;
+            const dy = lastY - startY;
+            const dt = Math.max(1, performance.now() - startT);
+            const vy = dy / dt;
+            panel.style.transition = '';
+            panel.style.transform = '';
+            if (dy > 85 || (dy > 38 && vy > 0.45)) {
+              closeAllSheets();
+            }
+          };
+          el.addEventListener('pointerup', end);
+          el.addEventListener('pointercancel', end);
+        };
+        attach(handle);
+        if (zone && zone !== handle) attach(zone);
+      });
+    }
 
     function populateCardSelect(selectedId) {
       const sel = document.getElementById('f_itemCard');
@@ -5098,8 +5639,8 @@
       document.getElementById('f_itemAmountLabel').textContent = itemSheetCtx.amountType === 'variable' ? 'ยอดเดือนนี้ (เว้นว่างได้)' : 'ยอดเงิน';
     }
 
-    function openAddItemSheet(defaultScope = 'permanent') {
-      itemSheetCtx = { mode: 'create', scope: defaultScope, group: 'full', amountType: 'fixed', tplId: null };
+    function openAddItemSheet(defaultScope = 'permanent', defaultGroup = 'full') {
+      itemSheetCtx = { mode: 'create', scope: defaultScope, group: defaultGroup === 'min' ? 'min' : 'full', amountType: 'fixed', tplId: null };
       document.getElementById('itemSheetTitle').textContent = '+ เพิ่มรายการ';
       document.getElementById('itemSheetSub').textContent = 'เลือกเพิ่มถาวรทุกเดือน หรือเฉพาะเดือนนี้';
       document.getElementById('itemScopeWrap').hidden = false;
@@ -5293,11 +5834,13 @@
         thumb.style.transform = `translate3d(${x}px,0,0)`;
         fill.style.width = `${x + thumb.clientWidth + 4}px`;
         label.style.opacity = String(Math.max(0.15, 1 - x / maxX));
+        thumb.classList.toggle('is-ready', x >= maxX * 0.82);
       });
 
       const finish = (e) => {
         if (!dragging) return;
         dragging = false;
+        thumb.classList.remove('is-ready');
         const x = Math.max(0, Math.min(maxX, e.clientX - startX));
         if (x >= maxX * 0.82) {
           triggerHaptic(14);
@@ -5489,7 +6032,9 @@
     // Empty State & Final Installment Banner buttons
     document.getElementById('emptyAddBtn').addEventListener('click', () => openAddItemSheet('permanent'));
     document.getElementById('emptyDemoBtn').addEventListener('click', () => loadDemoData());
-    document.getElementById('monthAddBtn').addEventListener('click', () => openAddItemSheet('permanent'));
+    document.getElementById('groupFullAddBtn').addEventListener('click', () => openAddItemSheet('permanent', 'full'));
+    document.getElementById('groupMinAddBtn').addEventListener('click', () => openAddItemSheet('permanent', 'min'));
+    document.getElementById('monthRolloverBtn').addEventListener('click', () => openRolloverSheet());
     document.getElementById('manageAddTemplateBtn').addEventListener('click', () => openAddItemSheet('permanent'));
 
     document.getElementById('finalArchiveYesBtn').addEventListener('click', () => {
@@ -5549,6 +6094,17 @@
         const ok = await copyRawText(raw);
         triggerHaptic(5);
         spawnRipple(btn, e);
+        if (ok) {
+          const origHtml = btn.dataset.origHtml || btn.innerHTML;
+          btn.dataset.origHtml = origHtml;
+          btn.classList.add('is-copied');
+          btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"/></svg>`;
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(() => {
+            btn.classList.remove('is-copied');
+            btn.innerHTML = origHtml;
+          }, 1100);
+        }
         showToast(
           ok
             ? (state.privacyMode ? 'คัดลอกตัวเลขแล้ว' : `คัดลอก ${raw} แล้ว`)
@@ -5614,10 +6170,12 @@
           }
         }
         triggerHaptic(wasDone ? 5 : 10);
+        lastCheckedBillId = wasDone ? null : it.id;
         saveState();
         const afterSum = computeMonthSummary(state, state.activeMonthKey);
         renderMonthView();
         pulseZoneCard('monthHeroCard', 0);
+        setTimeout(() => { if (lastCheckedBillId === it.id) lastCheckedBillId = null; }, 420);
 
         if (beforeSum.completedCount < beforeSum.totalCount && afterSum.totalCount > 0 && afterSum.completedCount === afterSum.totalCount) {
           backupReminderActive = true;
@@ -6062,6 +6620,7 @@
        17. BOOT & SERVICE WORKER
        ============================================================ */
     initRolloverSlider();
+    initSheetDragDismiss();
     applyTheme(state.theme, false);
     applyNavStyle(state.navStyle, false);
     applyFxLevel(state.fxLevel, false);
