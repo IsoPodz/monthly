@@ -985,22 +985,6 @@
       outline: none;
     }
 
-    .hero-floor-line {
-      margin-top: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: var(--muted);
-      padding: 0 2px;
-    }
-    .hero-floor-line strong {
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
     .hero-goal-wrap {
       margin-top: 8px;
       padding-top: 9px;
@@ -1236,20 +1220,11 @@
       user-select: none;
       transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
-    .bill-item.group-full {
-      border-color: rgba(16, 185, 129, 0.26);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.07), var(--surface-soft));
-    }
-    .bill-item.group-min {
-      border-color: rgba(245, 158, 11, 0.28);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.07), var(--surface-soft));
+    .bill-item:hover {
+      border-color: var(--border-strong);
     }
     .bill-item.is-paid {
       opacity: 0.72;
-    }
-    .bill-item.is-partial {
-      border-color: rgba(245, 158, 11, 0.58);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), var(--surface-soft));
     }
     .bill-item.is-skipped {
       opacity: 0.55;
@@ -1311,9 +1286,6 @@
       pointer-events: none;
       animation: chkBurst 0.38s var(--ease-out) forwards;
     }
-    html[data-fx="full"] .bill-item.group-min .check-btn.just-checked .check-box::after {
-      border-color: #f59e0b;
-    }
     @keyframes chkDraw {
       from { stroke-dashoffset: 20; }
       to { stroke-dashoffset: 0; }
@@ -1328,55 +1300,19 @@
       100% { opacity: 0; transform: scale(1.42); }
     }
     .check-btn:active .check-box { transform: scale(0.88); }
-    .bill-item.group-full .check-box {
-      border-color: rgba(16, 185, 129, 0.78);
-      background: rgba(16, 185, 129, 0.08);
-    }
-    .bill-item.group-full .check-btn.is-pending .check-box {
-      border-style: dashed;
-      border-color: #10b981;
-      background: rgba(16, 185, 129, 0.08);
-    }
-    .bill-item.group-full .check-btn.is-checked .check-box {
-      background: #10b981;
-      border-color: #10b981;
-      color: #ffffff;
-    }
-    .bill-item.group-min .check-box {
-      border-color: rgba(245, 158, 11, 0.82);
-      background: rgba(245, 158, 11, 0.09);
-    }
-    .bill-item.group-min .check-btn.is-pending .check-box {
-      border-style: dashed;
-      border-color: #f59e0b;
-      background: rgba(245, 158, 11, 0.09);
-    }
-    .bill-item.group-min .check-btn.is-checked .check-box {
-      background: #f59e0b;
-      border-color: #f59e0b;
-      color: #181208;
-    }
-    .bill-item.group-min .check-btn.is-partial .check-box {
-      background: rgba(245, 158, 11, 0.24);
-      border-color: #f59e0b;
-      color: #b45309;
-    }
-    html[data-theme-mode="dark"] .bill-item.group-min .check-btn.is-partial .check-box {
-      color: #fde68a;
+    .check-box {
+      border-color: rgba(16, 185, 129, 0.72);
+      background: rgba(16, 185, 129, 0.06);
     }
     .check-btn.is-checked .check-box {
       background: #10b981;
       border-color: #10b981;
       color: #ffffff;
     }
-    .check-btn.is-partial .check-box {
-      background: rgba(245, 158, 11, 0.24);
-      border-color: #f59e0b;
-      color: #b45309;
-    }
     .check-btn.is-pending .check-box {
       border-style: dashed;
       border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.08);
     }
 
     .bill-meta {
@@ -1449,36 +1385,6 @@
       transition: transform 0.1s var(--ease-out), filter 0.14s ease;
     }
     button.mini-chip:active { transform: scale(0.95); }
-    .mini-chip.is-mode-full {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.42);
-      color: #065f46;
-    }
-    .mini-chip.is-mode-min {
-      background: rgba(245, 158, 11, 0.16);
-      border-color: rgba(245, 158, 11, 0.46);
-      color: #92400e;
-    }
-    .mini-chip.is-mode-custom {
-      background: rgba(37, 99, 235, 0.13);
-      border-color: rgba(37, 99, 235, 0.38);
-      color: #1e40af;
-    }
-    html[data-theme-mode="dark"] .mini-chip.is-mode-full {
-      background: rgba(16, 185, 129, 0.20);
-      border-color: rgba(52, 211, 153, 0.45);
-      color: #a7f3d0;
-    }
-    html[data-theme-mode="dark"] .mini-chip.is-mode-min {
-      background: rgba(245, 158, 11, 0.22);
-      border-color: rgba(251, 191, 36, 0.48);
-      color: #fde68a;
-    }
-    html[data-theme-mode="dark"] .mini-chip.is-mode-custom {
-      background: rgba(59, 130, 246, 0.22);
-      border-color: rgba(96, 165, 250, 0.48);
-      color: #bfdbfe;
-    }
 
     .bill-right {
       display: flex;
@@ -1507,25 +1413,13 @@
     .amt-copy-btn:active { transform: scale(0.94); border-color: var(--accent); }
     .amt-copy-btn.is-pending {
       border-style: dashed;
-      border-color: var(--amber);
-      color: var(--amber);
-      font-size: 0.76rem;
-      padding: 6px 9px;
-    }
-    .bill-item.group-full .amt-copy-btn.is-pending {
-      border-color: #10b981;
-      color: #059669;
-      background: rgba(16, 185, 129, 0.08);
-    }
-    html[data-theme-mode="dark"] .bill-item.group-full .amt-copy-btn.is-pending {
-      color: #34d399;
-    }
-    .bill-item.group-min .amt-copy-btn.is-pending {
       border-color: #f59e0b;
       color: #b45309;
       background: rgba(245, 158, 11, 0.08);
+      font-size: 0.76rem;
+      padding: 6px 9px;
     }
-    html[data-theme-mode="dark"] .bill-item.group-min .amt-copy-btn.is-pending {
+    html[data-theme-mode="dark"] .amt-copy-btn.is-pending {
       color: #fbbf24;
     }
     .bill-edit-icon {
@@ -1657,72 +1551,6 @@
       border-color: rgba(251, 191, 36, 0.78);
     }
 
-    .partial-strip {
-      padding: 6px 9px;
-      border-radius: 9px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, 0.36);
-      color: var(--amber);
-      font-size: 0.72rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-
-    /* ============================================================
-       3-SEGMENT LIQUID SWITCH (เต็ม | ขั้นต่ำ | เอง)
-       ============================================================ */
-    .ldb-switch {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      align-items: center;
-      width: 100%;
-      padding: 3px;
-      border-radius: 11px;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-    }
-    .ldb-thumb {
-      position: absolute;
-      top: 3px;
-      bottom: 3px;
-      left: 3px;
-      width: calc((100% - 6px) / 3);
-      border-radius: 8px;
-      background: var(--accent);
-      box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.3);
-      z-index: 1;
-      pointer-events: none;
-      transform: translate3d(calc(var(--seg-idx, 0) * 100%), 0, 0);
-      transition: transform 0.16s var(--ease-out), background-color 0.16s ease;
-    }
-    .ldb-switch[data-mode="min"] .ldb-thumb {
-      background: var(--amber);
-      box-shadow: 0 2px 8px var(--amber-glow);
-    }
-    .ldb-switch[data-mode="custom"] .ldb-thumb {
-      background: var(--blue);
-      box-shadow: 0 2px 8px rgba(96, 165, 250, 0.35);
-    }
-    .ldb-opt {
-      position: relative;
-      z-index: 2;
-      min-height: 30px;
-      padding: 5px 6px;
-      text-align: center;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      transition: color 0.14s ease;
-    }
-    .ldb-opt.active { color: #ffffff; }
-    .ldb-switch[data-mode="min"] .ldb-opt.active { color: #181208; }
-    html[data-theme="carbon"] .ldb-switch[data-mode="full"] .ldb-opt.active { color: #181208; }
-
     /* ============================================================
        ACCORDIONS (CSS GRID)
        ============================================================ */
@@ -1840,15 +1668,6 @@
       letter-spacing: 0.08em;
       font-variant-numeric: tabular-nums;
     }
-    .cc-min-chip {
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      white-space: nowrap;
-    }
     .cc-bal-btn {
       width: 100%;
       padding: 8px 10px;
@@ -1865,20 +1684,6 @@
     .cc-bal-btn:active { transform: scale(0.98); }
     .cc-bal-lbl { font-size: 0.70rem; color: #cbd5e1; font-weight: 700; }
     .cc-bal-val { font-size: 1.15rem; font-weight: 800; white-space: nowrap; }
-    .cc-carry-badge {
-      margin-top: 8px;
-      padding: 5px 9px;
-      border-radius: 9px;
-      background: rgba(245, 158, 11, 0.22);
-      border: 1px solid rgba(251, 191, 36, 0.48);
-      color: #fde68a;
-      font-size: 0.72rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
     .cc-acc {
       margin-top: 8px;
       padding-top: 6px;
@@ -2112,12 +1917,15 @@
       border-top: 1px dashed var(--border);
     }
     .bill-linked-inst {
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 4px 8px;
-      padding: 4px 8px;
+      padding: 5px 8px;
       border-radius: 8px;
       background: rgba(168, 85, 247, 0.08);
       border: 1px solid rgba(168, 85, 247, 0.24);
@@ -2126,6 +1934,14 @@
       color: var(--text-secondary);
       line-height: 1.3;
       min-width: 0;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s var(--ease-out);
+    }
+    .bill-linked-inst:hover {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.42);
+    }
+    .bill-linked-inst:active {
+      transform: scale(0.99);
     }
     html[data-theme-mode="light"] .bill-linked-inst {
       background: rgba(168, 85, 247, 0.06);
@@ -2172,6 +1988,25 @@
       min-height: 28px;
       padding: 3px 9px;
       font-size: 0.71rem;
+    }
+    .btn-step {
+      min-width: 30px;
+      min-height: 28px;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-step:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .manage-inst-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
     .inst-item.is-archived {
       opacity: 0.68;
@@ -3334,11 +3169,6 @@
             </div>
           </div>
 
-          <div class="hero-floor-line">
-            <span>ขั้นต่ำกันตาย</span>
-            <strong class="tabular money-sensitive" id="heroMinFloorVal">0.00 ฿</strong>
-          </div>
-
           <div class="hero-goal-wrap">
             <div class="goal-head-row">
               <span id="heroProgressLabel">จ่ายแล้ว 0/0 รายการ</span>
@@ -3469,8 +3299,8 @@
             </div>
           </div>
           <div class="chart-legend">
-            <span class="cl-item"><span class="cl-dot" style="background:rgba(148,163,184,0.45);"></span>ยอดเต็ม</span>
-            <span class="cl-item"><span class="cl-dot" style="background:var(--accent);"></span>แผนจ่าย</span>
+            <span class="cl-item"><span class="cl-dot" style="background:rgba(148,163,184,0.45);"></span>ยอดรวมบิล</span>
+            <span class="cl-item"><span class="cl-dot" style="background:var(--accent);"></span>จ่ายแล้ว</span>
           </div>
           <div class="hist-chart" id="historyBarChart"></div>
           <div class="chart-detail" id="historyChartDetail" hidden>
@@ -3528,6 +3358,18 @@
               <button type="button" class="btn btn-soft btn-sm" id="manageAddCardBtn">+ เพิ่มบัตร</button>
             </div>
             <div class="stack" id="manageCardsList" style="gap:7px;"></div>
+          </section>
+
+          <!-- Installment Management -->
+          <section class="card" id="manageInstallmentsCard" data-zone="installments">
+            <div class="group-head">
+              <div class="group-title-wrap">
+                <span class="group-title">จัดการรายการผ่อนชำระ</span>
+                <span class="count-badge tabular" id="manageInstCount">0</span>
+              </div>
+              <button type="button" class="btn btn-soft btn-sm" id="manageAddInstBtn">+ เพิ่มรายการผ่อน</button>
+            </div>
+            <div class="stack" id="manageInstList" style="gap:7px;"></div>
           </section>
 
           <!-- Theme & Display Accordion -->
@@ -3678,7 +3520,7 @@
     <div class="sheet-head">
       <div>
         <div class="sheet-title" id="itemSheetTitle">+ เพิ่มรายการ</div>
-        <div class="sheet-sub" id="itemSheetSub">เลือกประเภทและกลุ่มการจ่ายเงิน</div>
+        <div class="sheet-sub" id="itemSheetSub">เลือกเพิ่มถาวรทุกเดือน หรือเฉพาะเดือนนี้</div>
       </div>
     </div>
     <form id="itemSheetForm" class="stack" style="gap:10px;">
@@ -3698,14 +3540,6 @@
       <div class="field">
         <label for="f_itemSubtitle">หมายเหตุสั้น (ไม่บังคับ)</label>
         <div class="input-wrap"><input id="f_itemSubtitle" type="text" maxlength="80" placeholder="เช่น ผ่อน iPhone, ตัดบัญชีหลัก" /></div>
-      </div>
-
-      <div class="field">
-        <label>กลุ่มการจ่าย</label>
-        <div class="seg-2" id="itemGroupSeg">
-          <button type="button" class="seg-btn active" data-group="full">● จ่ายเต็มเท่านั้น</button>
-          <button type="button" class="seg-btn" data-group="min">◇ จ่ายขั้นต่ำได้</button>
-        </div>
       </div>
 
       <div class="field">
@@ -3768,24 +3602,6 @@
         </div>
       </div>
       <div class="chip-row" id="amountSheetChips"></div>
-      <div class="field" id="amountPayModeWrap" hidden>
-        <label>รูปแบบการจ่าย</label>
-        <div class="ldb-switch" id="amountPayModeSwitch" data-mode="full" style="--seg-idx:0;">
-          <div class="ldb-thumb"></div>
-          <button type="button" class="ldb-opt active" data-sheet-mode="full">เต็ม</button>
-          <button type="button" class="ldb-opt" data-sheet-mode="min">ขั้นต่ำ</button>
-          <button type="button" class="ldb-opt" data-sheet-mode="custom">เอง</button>
-        </div>
-        <div class="acc-sub tabular money-sensitive" id="amountPayModeHint"></div>
-      </div>
-      <div class="field" id="amountCustomPayWrap" hidden>
-        <label for="f_customPayValue">จำนวนที่จะจ่ายเอง</label>
-        <div class="input-wrap has-suffix">
-          <input id="f_customPayValue" class="money-sensitive tabular" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" />
-          <span class="input-suffix">฿</span>
-        </div>
-        <div class="chip-row" id="amountCustomPresets"></div>
-      </div>
       <div id="amountSheetDeltaPreview" class="acc-sub tabular" style="min-height:16px;"></div>
       <div class="sheet-actions">
         <button type="button" class="btn btn-soft" id="amountSheetCancelBtn">ยกเลิก</button>
@@ -3837,7 +3653,7 @@
     <div class="sheet-head">
       <div>
         <div class="sheet-title" id="cardSheetTitle">+ เพิ่มบัตร</div>
-        <div class="sheet-sub">ตั้งชื่อบัตร เลขท้าย 4 ตัว และ % จ่ายขั้นต่ำ</div>
+        <div class="sheet-sub">ตั้งชื่อบัตร เลขท้าย 4 ตัว และยอดคงเหลือบัตร</div>
       </div>
     </div>
     <form id="cardSheetForm" class="stack" style="gap:10px;">
@@ -3851,18 +3667,8 @@
           <div class="input-wrap"><input id="f_cardLast4" class="tabular" type="text" inputmode="numeric" maxlength="4" placeholder="1234" /></div>
         </div>
         <div class="field">
-          <label for="f_cardMinPct">ขั้นต่ำ (%)</label>
-          <div class="input-wrap has-suffix"><input id="f_cardMinPct" class="tabular" type="number" inputmode="decimal" step="0.1" min="0" max="100" value="8" /><span class="input-suffix">%</span></div>
-        </div>
-      </div>
-      <div class="form-grid">
-        <div class="field">
           <label for="f_cardBalance">ยอดคงเหลือบัตร</label>
           <div class="input-wrap has-suffix"><input id="f_cardBalance" class="money-sensitive tabular" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" /><span class="input-suffix">฿</span></div>
-        </div>
-        <div class="field">
-          <label for="f_cardCarryOver">ยอดค้างทบ</label>
-          <div class="input-wrap has-suffix"><input id="f_cardCarryOver" class="money-sensitive tabular" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" /><span class="input-suffix">฿</span></div>
         </div>
       </div>
       <div class="sheet-actions">
@@ -4349,13 +4155,12 @@
           const id = (typeof t.id === 'string' && t.id.trim()) ? t.id.trim() : makeId('tpl');
           if (seenTplIds.has(id)) return;
           seenTplIds.add(id);
-          const group = t.group === 'min' ? 'min' : 'full';
           const amountType = t.amountType === 'variable' ? 'variable' : 'fixed';
           cleanTemplates.push({
             id,
             name: (typeof t.name === 'string' && t.name.trim()) ? t.name.trim().slice(0, 80) : 'รายการไม่ระบุชื่อ',
             subtitle: (typeof t.subtitle === 'string') ? t.subtitle.trim().slice(0, 80) : '',
-            group,
+            group: 'full',
             amountType,
             defaultAmount: normalizeNullableMoney(t.defaultAmount),
             cardId: (typeof t.cardId === 'string' && t.cardId.trim()) ? t.cardId.trim() : null,
@@ -4383,52 +4188,38 @@
               const id = (typeof it.id === 'string' && it.id.trim()) ? it.id.trim() : makeId('it');
               if (seenItemIds.has(id)) return;
               seenItemIds.add(id);
-              const groupSnapshot = it.groupSnapshot === 'min' ? 'min' : 'full';
               const amountTypeSnapshot = it.amountTypeSnapshot === 'variable' ? 'variable' : 'fixed';
               const amount = normalizeNullableMoney(it.amount);
               const prevAmount = normalizeNullableMoney(it.prevAmount);
-              let payMode = (it.payMode === 'min' || it.payMode === 'custom') ? it.payMode : 'full';
-              if (groupSnapshot === 'full') payMode = 'full';
               let status = ['pending_amount', 'unpaid', 'partial', 'paid', 'skipped'].includes(it.status)
                 ? it.status
                 : (amount === null ? 'pending_amount' : 'unpaid');
               let paidAmount = roundMoney(safeNonNegNum(it.paidAmount, 0));
-              let shortfall = roundMoney(safeNonNegNum(it.shortfall, 0));
               if (status !== 'skipped' && amount === null) {
                 status = 'pending_amount';
                 paidAmount = 0;
-                shortfall = 0;
-              } else if (status === 'paid' && amount !== null) {
+              } else if ((status === 'paid' || status === 'partial') && amount !== null) {
+                status = 'paid';
                 if (paidAmount <= 0) paidAmount = amount;
-                shortfall = roundMoney(Math.max(0, fromSatang(toSatang(amount) - toSatang(paidAmount))));
-                if (shortfall > 0 && groupSnapshot === 'min') status = 'partial';
-              } else if (status === 'partial' && amount !== null) {
-                shortfall = roundMoney(Math.max(0, fromSatang(toSatang(amount) - toSatang(paidAmount))));
-                if (shortfall === 0 && paidAmount > 0) status = 'paid';
               } else if (status === 'unpaid' || status === 'skipped') {
                 paidAmount = 0;
-                shortfall = 0;
-              }
-              let customAmount = normalizeNullableMoney(it.customAmount);
-              if (payMode === 'custom' && customAmount === null) {
-                customAmount = paidAmount > 0 ? paidAmount : amount;
               }
               items.push({
                 id,
                 templateId: (typeof it.templateId === 'string' && it.templateId.trim()) ? it.templateId.trim() : null,
                 nameSnapshot: (typeof it.nameSnapshot === 'string' && it.nameSnapshot.trim()) ? it.nameSnapshot.trim().slice(0, 80) : 'รายการไม่ระบุชื่อ',
                 subtitleSnapshot: (typeof it.subtitleSnapshot === 'string') ? it.subtitleSnapshot.trim().slice(0, 80) : '',
-                groupSnapshot,
+                groupSnapshot: 'full',
                 cardIdSnapshot: (typeof it.cardIdSnapshot === 'string' && it.cardIdSnapshot.trim()) ? it.cardIdSnapshot.trim() : null,
                 amountTypeSnapshot,
                 installmentNo: normalizePosInt(it.installmentNo),
                 installmentTotal: normalizePosInt(it.installmentTotal),
                 prevAmount,
                 amount,
-                payMode,
-                customAmount,
+                payMode: 'full',
+                customAmount: null,
                 paidAmount,
-                shortfall,
+                shortfall: 0,
                 status
               });
             });
@@ -4736,42 +4527,26 @@
             return false;
           });
           if (cardMatches.length > 0) {
-            const statementBill = cardMatches.find(it => it.groupSnapshot === 'min');
+            const statementBill = cardMatches.find(it => !it.installmentTotal) || cardMatches[0];
             if (statementBill) push(statementBill.id, inst);
-            else cardMatches.forEach(it => push(it.id, inst));
           }
         }
       });
       return map;
     }
 
-    function getItemMinSatang(item, cardMap) {
-      if (item.amount === null) return 0;
-      const amtS = toSatang(item.amount);
-      const card = item.cardIdSnapshot ? (cardMap ? cardMap.get(item.cardIdSnapshot) : getCardById(item.cardIdSnapshot)) : null;
-      const minPct = (card && Number.isFinite(card.minPct)) ? card.minPct : 8;
-      return Math.min(amtS, Math.round((amtS * Math.round(minPct * 100)) / 10000));
-    }
-
-    function getItemPlannedSatang(item, cardMap) {
+    function getItemPlannedSatang(item) {
       if (item.amount === null || item.status === 'skipped') return 0;
-      if (item.status === 'paid' || item.status === 'partial') return toSatang(item.paidAmount);
-      const amtS = toSatang(item.amount);
-      if (item.groupSnapshot === 'full' || item.payMode === 'full') return amtS;
-      if (item.payMode === 'min') return getItemMinSatang(item, cardMap);
-      const customS = item.customAmount !== null && item.customAmount !== undefined ? toSatang(item.customAmount) : amtS;
-      return Math.min(amtS, Math.max(0, customS));
+      if (item.status === 'paid') return toSatang(item.paidAmount > 0 ? item.paidAmount : item.amount);
+      return toSatang(item.amount);
     }
 
     function computeMonthSummary(st, monthKey) {
       const m = st.months[monthKey] || { budget: 0, isClosed: false, items: [] };
-      const cardMap = new Map(st.cards.map(c => [c.id, c]));
-      let idealTotalS = 0;
       let plannedTotalS = 0;
-      let minFloorS = 0;
+      let paidTotalS = 0;
       let remainingToPayS = 0;
-      let fullSubtotalS = 0;
-      let minSubtotalS = 0;
+      let openSubtotalS = 0;
       let totalCount = 0;
       let completedCount = 0;
       let pendingCount = 0;
@@ -4780,7 +4555,7 @@
       m.items.forEach((it) => {
         if (it.status === 'skipped') return;
         totalCount += 1;
-        const isDone = it.status === 'paid' || it.status === 'partial';
+        const isDone = it.status === 'paid';
         if (isDone) completedCount += 1;
         if (it.installmentTotal && it.installmentNo === it.installmentTotal) {
           finalInstallmentItems.push(it);
@@ -4790,18 +4565,14 @@
           return;
         }
         const amtS = toSatang(it.amount);
-        const minS = getItemMinSatang(it, cardMap);
-        const floorS = it.groupSnapshot === 'full' ? amtS : minS;
-        const plannedS = getItemPlannedSatang(it, cardMap);
+        const plannedS = getItemPlannedSatang(it);
 
-        idealTotalS += amtS;
-        plannedTotalS += plannedS;
-        minFloorS += floorS;
-        if (it.status === 'unpaid') remainingToPayS += plannedS;
-        if (it.groupSnapshot === 'full') {
-          if (!isDone) fullSubtotalS += plannedS;
+        plannedTotalS += amtS;
+        if (isDone) {
+          paidTotalS += plannedS;
         } else {
-          if (it.status !== 'paid') minSubtotalS += plannedS;
+          remainingToPayS += amtS;
+          openSubtotalS += amtS;
         }
       });
 
@@ -4812,13 +4583,11 @@
       return {
         monthKey,
         budgetS,
-        idealTotalS,
         plannedTotalS,
-        minFloorS,
+        paidTotalS,
         remainingToPayS,
+        openSubtotalS,
         netRemainingS,
-        fullSubtotalS,
-        minSubtotalS,
         totalCount,
         completedCount,
         pendingCount,
@@ -4841,17 +4610,9 @@
       const keys = getSortedMonthKeys(state);
       const sourceKey = keys[keys.length - 1] || state.activeMonthKey;
       const targetKey = nextMonthKey(sourceKey);
-      const sourceMonth = state.months[sourceKey];
-      const carryItems = [];
       let nextCount = 0;
       let omittedInst = [];
       let variableResetCount = 0;
-
-      sourceMonth.items.forEach((it) => {
-        if (it.status === 'partial' && toSatang(it.shortfall) > 0 && it.cardIdSnapshot) {
-          carryItems.push({ name: it.nameSnapshot, shortfall: it.shortfall, cardId: it.cardIdSnapshot });
-        }
-      });
 
       const activeTpls = state.templates
         .filter(t => t.isActive && !t.isOneTimeMonth)
@@ -4881,22 +4642,13 @@
         }
       });
 
-      return { sourceKey, targetKey, nextCount, variableResetCount, carryItems, omittedInst, advancingInsts, completingInsts };
+      return { sourceKey, targetKey, nextCount, variableResetCount, omittedInst, advancingInsts, completingInsts };
     }
 
     function executeRollover() {
       const prev = buildRolloverPreview();
       const sourceMonth = state.months[prev.sourceKey];
       sourceMonth.isClosed = true;
-
-      // Roll prior partial shortfall into linked card.carryOver
-      sourceMonth.items.forEach((it) => {
-        const sfS = toSatang(it.shortfall);
-        if (it.status === 'partial' && sfS > 0 && it.cardIdSnapshot) {
-          const card = getCardById(it.cardIdSnapshot);
-          if (card) card.carryOver = fromSatang(toSatang(card.carryOver) + sfS);
-        }
-      });
 
       const newItems = [];
       const activeTpls = state.templates
@@ -4991,8 +4743,8 @@
         { id: 'demo_t2', name: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitle: 'ยอดเปลี่ยนทุกเดือน', group: 'full', amountType: 'variable', defaultAmount: null, cardId: null, installmentTotal: null, order: 1, isActive: true, isOneTimeMonth: null },
         { id: 'demo_t3', name: 'ผ่อนมือถือ (ตัวอย่าง)', subtitle: 'ตัดผ่านบัตร A', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: 10, order: 2, isActive: true, isOneTimeMonth: null },
         { id: 'demo_t4', name: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitle: 'งวดสุดท้ายแล้ว', group: 'full', amountType: 'fixed', defaultAmount: 990.00, cardId: cardA.id, installmentTotal: 10, order: 3, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t5', name: 'ใบแจ้งหนี้บัตร A', subtitle: 'เลือกเต็ม/ขั้นต่ำ/เองได้', group: 'min', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: null, order: 4, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t6', name: 'ใบแจ้งหนี้บัตร B', subtitle: 'เลือกเต็ม/ขั้นต่ำ/เองได้', group: 'min', amountType: 'variable', defaultAmount: null, cardId: cardB.id, installmentTotal: null, order: 5, isActive: true, isOneTimeMonth: null }
+        { id: 'demo_t5', name: 'ใบแจ้งหนี้บัตร A', subtitle: 'ใบแจ้งหนี้รายเดือน', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: null, order: 4, isActive: true, isOneTimeMonth: null },
+        { id: 'demo_t6', name: 'ใบแจ้งหนี้บัตร B', subtitle: 'ใบแจ้งหนี้รายเดือน', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardB.id, installmentTotal: null, order: 5, isActive: true, isOneTimeMonth: null }
       ];
 
       state = {
@@ -5045,7 +4797,7 @@
           { id: 'd2_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: 'ยอดเปลี่ยนทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1420, amount: 1580.50, payMode: 'full', customAmount: null, paidAmount: 1580.50, shortfall: 0, status: 'paid' },
           { id: 'd2_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 5, installmentTotal: 10, prevAmount: 3011, amount: 3011, payMode: 'full', customAmount: null, paidAmount: 3011, shortfall: 0, status: 'paid' },
           { id: 'd2_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 8, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
-          { id: 'd2_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'เลือกเต็ม/ขั้นต่ำ/เองได้', groupSnapshot: 'min', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7500, amount: 8200, payMode: 'full', customAmount: null, paidAmount: 8200, shortfall: 0, status: 'paid' }
+          { id: 'd2_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7500, amount: 8200, payMode: 'full', customAmount: null, paidAmount: 8200, shortfall: 0, status: 'paid' }
         ]
       };
 
@@ -5056,8 +4808,8 @@
           { id: 'd1_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: 'ยอดเปลี่ยนทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1580.50, amount: 1495.25, payMode: 'full', customAmount: null, paidAmount: 1495.25, shortfall: 0, status: 'paid' },
           { id: 'd1_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 6, installmentTotal: 10, prevAmount: 3011, amount: 2937, payMode: 'full', customAmount: null, paidAmount: 2937, shortfall: 0, status: 'paid' },
           { id: 'd1_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 9, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
-          { id: 'd1_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'เลือกเต็ม/ขั้นต่ำ/เองได้', groupSnapshot: 'min', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 8200, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 7913.80, shortfall: 0, status: 'paid' },
-          { id: 'd1_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'เลือกเต็ม/ขั้นต่ำ/เองได้', groupSnapshot: 'min', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3200, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 3032.84, shortfall: 0, status: 'paid' }
+          { id: 'd1_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 8200, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 7913.80, shortfall: 0, status: 'paid' },
+          { id: 'd1_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3200, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 3032.84, shortfall: 0, status: 'paid' }
         ]
       };
 
@@ -5068,8 +4820,8 @@
           { id: 'd0_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: 'ยอดเปลี่ยนทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1495.25, amount: null, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'pending_amount' },
           { id: 'd0_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 7, installmentTotal: 10, prevAmount: 2937, amount: 3011.00, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
           { id: 'd0_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'งวดสุดท้ายแล้ว', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 10, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
-          { id: 'd0_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'เลือกเต็ม/ขั้นต่ำ/เองได้', groupSnapshot: 'min', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7913.80, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
-          { id: 'd0_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'เลือกเต็ม/ขั้นต่ำ/เองได้', groupSnapshot: 'min', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3032.84, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' }
+          { id: 'd0_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7913.80, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
+          { id: 'd0_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3032.84, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' }
         ]
       };
 
@@ -5564,14 +5316,10 @@
        ============================================================ */
     function renderBillItemHtml(it, cardMap, linkedInstsMap) {
       const card = it.cardIdSnapshot ? cardMap.get(it.cardIdSnapshot) : null;
-      const isDone = it.status === 'paid' || it.status === 'partial';
-      const isPartial = it.status === 'partial';
+      const isDone = it.status === 'paid';
       const isPending = it.status === 'pending_amount' || it.amount === null;
       const isSkipped = it.status === 'skipped';
       const isFinal = Boolean(it.installmentTotal && it.installmentNo === it.installmentTotal);
-
-      const plannedS = getItemPlannedSatang(it, cardMap);
-      const amtS = it.amount !== null ? toSatang(it.amount) : 0;
 
       let subChips = '';
       if (it.subtitleSnapshot) subChips += `<span>${escapeHtml(it.subtitleSnapshot)}</span>`;
@@ -5579,17 +5327,12 @@
       if (it.installmentTotal) {
         subChips += `<span class="mini-chip${isFinal ? ' is-final' : ''}">${it.installmentNo || 1}/${it.installmentTotal}${isFinal ? ' • งวดสุดท้าย' : ''}</span>`;
       }
-      if (it.groupSnapshot === 'min' && !isSkipped && !isPending) {
-        const mode = it.payMode === 'min' ? 'min' : (it.payMode === 'custom' ? 'custom' : 'full');
-        const modeLabel = mode === 'min' ? 'ขั้นต่ำ' : (mode === 'custom' ? 'จ่ายเอง' : 'จ่ายเต็ม');
-        subChips += `<button type="button" class="mini-chip is-mode-${mode}" data-act="edit-amt" data-id="${escapeHtml(it.id)}" title="แตะเพื่อเปลี่ยนรูปแบบการจ่ายหรือแก้ไขยอด">${modeLabel}</button>`;
-      }
       if (isSkipped) subChips += `<span class="mini-chip">ข้ามเดือนนี้</span>`;
 
       let rightTopHtml = '';
       let deltaHtml = '';
       let amtSubHtml = '';
-      const displayVal = (it.groupSnapshot === 'min' && !isSkipped && !isPending) ? fromSatang(plannedS) : it.amount;
+      const displayVal = it.amount;
 
       if (isPending) {
         rightTopHtml = `<button type="button" class="amt-copy-btn is-pending" data-act="edit-amt" data-id="${escapeHtml(it.id)}">ระบุยอด</button>`;
@@ -5604,21 +5347,11 @@
             deltaHtml = `<span class="mini-chip ${d.diffS < 0 ? 'is-delta-down' : 'is-delta-up'} tabular">${d.text}</span>`;
           }
         }
-        if (it.groupSnapshot === 'min' && plannedS < amtS && !isSkipped) {
-          amtSubHtml = `<div class="bill-amt-sub money-sensitive tabular">เต็ม ${fmtMoney(it.amount, 2)}</div>`;
-        }
       }
 
-      let partialHtml = '';
-      if (isPartial) {
-        partialHtml = `<div class="partial-strip tabular"><span>จ่ายแล้ว ${fmtShortNum(it.paidAmount)} / ค้างทบ ${fmtShortNum(it.shortfall)}</span><span>◇</span></div>`;
-      }
-
-      const checkCls = isPartial ? 'is-partial' : (isDone ? 'is-checked' : (isPending ? 'is-pending' : ''));
-      const checkGlyph = isPartial ? '◐' : (isDone ? '<svg class="chk-svg" viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 6.5"/></svg>' : '');
+      const checkCls = isDone ? 'is-checked' : (isPending ? 'is-pending' : '');
+      const checkGlyph = isDone ? '<svg class="chk-svg" viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 6.5"/></svg>' : '';
       const justCheckedCls = (it.id === lastCheckedBillId && isDone) ? ' just-checked' : '';
-
-      const grpCls = it.groupSnapshot === 'min' ? 'group-min' : 'group-full';
 
       const linkedInsts = linkedInstsMap && linkedInstsMap.get(it.id);
       let linkedInstHtml = '';
@@ -5627,20 +5360,21 @@
           const isInstFinal = inst.currentNo === inst.totalNo;
           const headline = formatInstallmentHeadline(inst);
           return `
-            <div class="bill-linked-inst">
+            <button type="button" class="bill-linked-inst" data-act="edit-inst" data-id="${escapeHtml(inst.id)}" title="แตะเพื่อแก้ไขหรือจัดการรายการผ่อน">
               <span class="bill-linked-inst-name">↳ ${escapeHtml(headline)}</span>
               <span class="bill-linked-inst-right">
                 <span class="money-sensitive tabular">${fmtMoney(inst.monthlyAmount, 2)} ฿</span>
                 ${!inst.includedInBill ? '<span class="mini-chip is-inst-separate">จ่ายแยก</span>' : ''}
                 ${isInstFinal ? '<span class="mini-chip is-final">งวดสุดท้าย</span>' : ''}
+                <span aria-hidden="true" style="opacity:0.65;">✎</span>
               </span>
-            </div>
+            </button>
           `;
         }).join('')}</div>`;
       }
 
       return `
-        <article class="bill-item ${grpCls}${it.status === 'paid' ? ' is-paid' : ''}${isPartial ? ' is-partial' : ''}${isSkipped ? ' is-skipped' : ''}" data-bill-id="${escapeHtml(it.id)}">
+        <article class="bill-item${isDone ? ' is-paid' : ''}${isSkipped ? ' is-skipped' : ''}" data-bill-id="${escapeHtml(it.id)}">
           <div class="bill-row-main">
             ${isSkipped
               ? `<button type="button" class="check-btn" data-act="unskip" data-id="${escapeHtml(it.id)}" aria-label="ยกเลิกข้ามเดือนนี้"><span class="check-box">↺</span></button>`
@@ -5661,7 +5395,6 @@
             </div>
           </div>
           ${linkedInstHtml}
-          ${partialHtml}
         </article>
       `;
     }
@@ -5716,7 +5449,6 @@
       netValEl.classList.toggle('tone-neg', sum.netRemainingS < 0);
       netBox.classList.toggle('is-deficit', sum.netRemainingS < 0);
 
-      document.getElementById('heroMinFloorVal').textContent = `${fmtMoney(fromSatang(sum.minFloorS), 2)} ฿`;
       document.getElementById('heroProgressLabel').textContent = `จ่ายแล้ว ${sum.completedCount}/${sum.totalCount} รายการ`;
       const pctBadge = document.getElementById('heroProgressPct');
       pctBadge.textContent = `${sum.pct}%`;
@@ -5776,7 +5508,7 @@
       const linkedInstsMap = matchLinkedInstallmentsForMonth(state, month.items);
       const openItems = month.items.filter(it => it.status !== 'paid' && it.status !== 'skipped');
       const paidDone = month.items.filter(it => it.status === 'paid' || it.status === 'skipped');
-      const openSubtotalS = sum.fullSubtotalS + sum.minSubtotalS;
+      const openSubtotalS = sum.openSubtotalS;
 
       document.getElementById('billsOpenCount').textContent = String(openItems.length);
       document.getElementById('billsOpenSubtotal').textContent = `${fmtMoney(fromSatang(openSubtotalS), 2)} ฿`;
@@ -5817,7 +5549,6 @@
         cardsListEl.innerHTML = activeCards.map((c) => {
           const linked = month.items.filter(it => it.cardIdSnapshot === c.id && it.status !== 'skipped');
           const insts = linked.filter(it => it.installmentTotal);
-          const carryS = toSatang(c.carryOver);
           return `
             <div class="cc-card" data-tilt-card="1">
               <div class="cc-top">
@@ -5828,7 +5559,6 @@
                   <div class="cc-name">${escapeHtml(c.name)}</div>
                   <div class="cc-last4">•••• ${escapeHtml(c.last4 || '0000')}</div>
                 </div>
-                <span class="cc-min-chip">ขั้นต่ำ ${c.minPct}%</span>
               </div>
               <button type="button" class="cc-bal-btn" data-act="edit-card-bal" data-id="${escapeHtml(c.id)}">
                 <div>
@@ -5837,7 +5567,6 @@
                 </div>
                 <span style="font-size:0.75rem;color:#cbd5e1;">✎</span>
               </button>
-              ${carryS > 0 ? `<div class="cc-carry-badge tabular"><span>ยอดค้างทบจากเดือนก่อน</span><span class="money-sensitive">${fmtMoney(c.carryOver, 2)} ฿</span></div>` : ''}
               ${linked.length ? `
                 <div class="cc-acc accordion">
                   <button type="button" class="accordion-header" data-act="toggle-local-acc" aria-expanded="false">
@@ -5911,6 +5640,8 @@
             <div class="inst-foot">
               <span class="money-sensitive tabular" style="font-size:0.78rem;font-weight:800;color:var(--text);">${fmtMoney(inst.monthlyAmount, 2)}${prevStr} ฿/เดือน</span>
               <div class="inst-actions">
+                <button type="button" class="btn btn-soft btn-sm btn-step" data-inst-act="dec" data-id="${escapeHtml(inst.id)}"${curNo <= 1 ? ' disabled' : ''} title="ลดงวด" aria-label="ลดงวด">-1</button>
+                <button type="button" class="btn btn-soft btn-sm btn-step" data-inst-act="inc" data-id="${escapeHtml(inst.id)}"${curNo >= tot ? ' disabled' : ''} title="เพิ่มงวด" aria-label="เพิ่มงวด">+1</button>
                 <button type="button" class="btn btn-soft btn-sm" data-inst-act="edit" data-id="${escapeHtml(inst.id)}">แก้ไข</button>
                 <button type="button" class="btn btn-soft btn-sm" data-inst-act="archive" data-id="${escapeHtml(inst.id)}">${isFinal ? 'ครบแล้ว' : 'พัก/ครบ'}</button>
                 <button type="button" class="btn btn-danger-soft btn-sm" data-inst-act="delete" data-id="${escapeHtml(inst.id)}">ลบ</button>
@@ -5927,6 +5658,7 @@
         const isFinal = curNo === tot;
         const curStr = it.amount !== null ? fmtShortNum(it.amount) : 'รอระบุ';
         const prevStr = it.prevAmount !== null ? ` ← ${fmtShortNum(it.prevAmount)}` : '';
+        const isClosed = Boolean(month.isClosed);
         instCardsHtml.push(`
           <div class="inst-item">
             <div class="inst-head">
@@ -5937,6 +5669,16 @@
             <div class="inst-meta">
               <span>${card ? `${escapeHtml(card.name)} •${escapeHtml(card.last4)}` : 'ไม่ผูกบัตร'}</span>
               <span class="money-sensitive tabular">${curStr}${prevStr} ฿</span>
+            </div>
+            <div class="inst-foot">
+              <span class="mini-chip">บิลเดือนนี้</span>
+              <div class="inst-actions">
+                <button type="button" class="btn btn-soft btn-sm btn-step" data-bill-inst-act="dec-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed || curNo <= 1) ? ' disabled' : ''} title="ลดงวด" aria-label="ลดงวด">-1</button>
+                <button type="button" class="btn btn-soft btn-sm btn-step" data-bill-inst-act="inc-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed || curNo >= tot) ? ' disabled' : ''} title="เพิ่มงวด" aria-label="เพิ่มงวด">+1</button>
+                <button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="edit-bill-inst" data-id="${escapeHtml(it.id)}">แก้ไข</button>
+                ${it.templateId ? `<button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="archive-bill-inst" data-id="${escapeHtml(it.id)}">เก็บเข้ากรุ</button>` : ''}
+                <button type="button" class="btn btn-danger-soft btn-sm" data-bill-inst-act="delete-bill-inst" data-id="${escapeHtml(it.id)}">ลบ</button>
+              </div>
             </div>
           </div>
         `);
@@ -5963,6 +5705,7 @@
               <div class="inst-foot">
                 <span class="money-sensitive tabular" style="font-size:0.74rem;font-weight:700;color:var(--muted);">${fmtMoney(inst.monthlyAmount, 2)} ฿/เดือน</span>
                 <div class="inst-actions">
+                  <button type="button" class="btn btn-soft btn-sm" data-inst-act="edit" data-id="${escapeHtml(inst.id)}">แก้ไข</button>
                   <button type="button" class="btn btn-emerald btn-sm" data-inst-act="restore" data-id="${escapeHtml(inst.id)}">กู้คืน</button>
                   <button type="button" class="btn btn-danger-soft btn-sm" data-inst-act="delete" data-id="${escapeHtml(inst.id)}">ลบถาวร</button>
                 </div>
@@ -6026,7 +5769,7 @@
       const chartKeys = allKeys.slice(-12);
       document.getElementById('chartMonthsCount').textContent = `${chartKeys.length} เดือน`;
       const summaries = chartKeys.map(k => computeMonthSummary(state, k));
-      const maxS = Math.max(100, ...summaries.map(s => Math.max(s.idealTotalS, s.plannedTotalS)));
+      const maxS = Math.max(100, ...summaries.map(s => Math.max(s.plannedTotalS, s.paidTotalS)));
 
       if (!lastSelectedChartMonth || !chartKeys.includes(lastSelectedChartMonth)) {
         lastSelectedChartMonth = chartKeys.includes(mk) ? mk : (chartKeys[chartKeys.length - 1] || null);
@@ -6034,8 +5777,8 @@
 
       const chartEl = document.getElementById('historyBarChart');
       chartEl.innerHTML = summaries.map((s) => {
-        const ih = s.idealTotalS > 0 ? Math.max(6, Math.round((s.idealTotalS / maxS) * 100)) : 3;
-        const ph = s.plannedTotalS > 0 ? Math.max(6, Math.round((s.plannedTotalS / maxS) * 100)) : 3;
+        const ih = s.plannedTotalS > 0 ? Math.max(6, Math.round((s.plannedTotalS / maxS) * 100)) : 3;
+        const ph = s.paidTotalS > 0 ? Math.max(6, Math.round((s.paidTotalS / maxS) * 100)) : 3;
         const sel = s.monthKey === lastSelectedChartMonth;
         const shortM = fmtMonthLabel(s.monthKey).split(' ')[0];
         return `
@@ -6055,7 +5798,7 @@
         detailBox.hidden = false;
         document.getElementById('chartDetailText').innerHTML =
           `<div>${escapeHtml(fmtMonthLabel(selSum.monthKey))}</div>` +
-          `<div class="acc-sub money-sensitive">เต็ม ${fmtMoney(fromSatang(selSum.idealTotalS), 2)} • แผนจ่าย ${fmtMoney(fromSatang(selSum.plannedTotalS), 2)} ฿</div>`;
+          `<div class="acc-sub money-sensitive">ยอดรวม ${fmtMoney(fromSatang(selSum.plannedTotalS), 2)} • จ่ายแล้ว ${fmtMoney(fromSatang(selSum.paidTotalS), 2)} ฿</div>`;
         document.getElementById('chartJumpMonthBtn').dataset.jumpMonth = selSum.monthKey;
       } else {
         detailBox.hidden = true;
@@ -6112,8 +5855,7 @@
               <div class="tpl-meta">
                 <div class="tpl-name">${escapeHtml(t.name)}</div>
                 <div class="tpl-sub">
-                  <span>${t.group === 'min' ? '◇ ขั้นต่ำได้' : '● จ่ายเต็ม'}</span>
-                  <span>• ${t.amountType === 'variable' ? 'ยอดเปลี่ยน' : `คงที่ ${t.defaultAmount !== null ? fmtShortNum(t.defaultAmount) + ' ฿' : '-'}`}</span>
+                  <span>${t.amountType === 'variable' ? 'ยอดเปลี่ยน' : `คงที่ ${t.defaultAmount !== null ? fmtShortNum(t.defaultAmount) + ' ฿' : '-'}`}</span>
                   ${card ? `<span>• •${escapeHtml(card.last4)}</span>` : ''}
                   ${t.installmentTotal ? `<span>• ผ่อน ${t.installmentTotal} งวด</span>` : ''}
                 </div>
@@ -6142,7 +5884,7 @@
             <div class="template-row">
               <div class="tpl-meta">
                 <div class="tpl-name">${escapeHtml(t.name)}</div>
-                <div class="tpl-sub"><span>${t.group === 'min' ? '◇ ขั้นต่ำได้' : '● จ่ายเต็ม'}</span>${t.installmentTotal ? `<span>• ${t.installmentTotal} งวด</span>` : ''}</div>
+                <div class="tpl-sub"><span>${t.amountType === 'variable' ? 'ยอดเปลี่ยน' : 'ยอดคงที่'}</span>${t.installmentTotal ? `<span>• ${t.installmentTotal} งวด</span>` : ''}</div>
               </div>
               <div class="tpl-actions" style="gap:6px;">
                 <button type="button" class="btn btn-emerald btn-sm" data-act="restore-tpl" data-id="${escapeHtml(t.id)}">กู้คืน</button>
@@ -6163,8 +5905,7 @@
               <div class="tpl-meta">
                 <div class="tpl-name">${escapeHtml(c.name)} ${c.last4 ? `<span class="mini-chip is-card">•${escapeHtml(c.last4)}</span>` : ''}</div>
                 <div class="tpl-sub">
-                  <span>ขั้นต่ำ ${c.minPct}%</span>
-                  <span class="money-sensitive">• คงเหลือ ${fmtMoney(c.balance, 2)} ฿</span>
+                  <span class="money-sensitive">คงเหลือ ${fmtMoney(c.balance, 2)} ฿</span>
                   ${!c.isActive ? '<span>• เก็บเข้ากรุ</span>' : ''}
                 </div>
               </div>
@@ -6177,6 +5918,54 @@
             </div>
           `).join('')
         : `<div class="acc-sub" style="text-align:center;padding:8px 0;">ยังไม่มีบัตรเครดิตหรือสินเชื่อ</div>`;
+
+      // Installments Management
+      const allInsts = Array.isArray(state.installments) ? state.installments : [];
+      const sortedManageInsts = allInsts.slice().sort((a, b) => Number(Boolean(b.isActive)) - Number(Boolean(a.isActive)));
+      const manageInstCountEl = document.getElementById('manageInstCount');
+      const manageInstListEl = document.getElementById('manageInstList');
+      if (manageInstCountEl) manageInstCountEl.textContent = String(allInsts.length);
+      if (manageInstListEl) {
+        manageInstListEl.innerHTML = sortedManageInsts.length
+          ? sortedManageInsts.map((inst) => {
+              const curNo = inst.currentNo || 1;
+              const tot = inst.totalNo || 1;
+              const isComplete = curNo >= tot;
+              const headline = formatInstallmentHeadline(inst);
+              const badge = !inst.isActive
+                ? ` <span class="mini-chip is-rem-done">${isComplete ? 'ครบแล้ว' : 'พักไว้'}</span>`
+                : (isComplete ? ` <span class="mini-chip is-final">งวดสุดท้าย</span>` : '');
+              return `
+                <div class="template-row" style="${inst.isActive ? '' : 'opacity:0.65;'}">
+                  <div class="tpl-meta">
+                    <div class="tpl-name">${escapeHtml(headline)}${badge}</div>
+                    <div class="tpl-sub">
+                      <span class="tabular">งวดที่ ${curNo}/${tot}</span>
+                      <span class="money-sensitive tabular">• ${fmtMoney(inst.monthlyAmount, 2)} ฿/เดือน</span>
+                      <span>• ${inst.includedInBill ? 'รวมในบิลแล้ว' : 'จ่ายแยก'}</span>
+                    </div>
+                    <div class="inst-actions" style="margin-top:5px;">
+                      ${inst.isActive ? `
+                        <button type="button" class="btn btn-soft btn-sm btn-step" data-inst-act="dec" data-id="${escapeHtml(inst.id)}"${curNo <= 1 ? ' disabled' : ''} aria-label="ลดงวด ${escapeHtml(inst.name)}">-1</button>
+                        <button type="button" class="btn btn-soft btn-sm btn-step" data-inst-act="inc" data-id="${escapeHtml(inst.id)}"${curNo >= tot ? ' disabled' : ''} aria-label="เพิ่มงวด ${escapeHtml(inst.name)}">+1</button>
+                      ` : ''}
+                      <button type="button" class="icon-action" data-inst-act="edit" data-id="${escapeHtml(inst.id)}" title="แก้ไข" aria-label="แก้ไข ${escapeHtml(inst.name)}">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      </button>
+                      ${inst.isActive
+                        ? `<button type="button" class="btn btn-soft btn-sm" data-inst-act="archive" data-id="${escapeHtml(inst.id)}">${isComplete ? 'ครบแล้ว' : 'พัก/ครบ'}</button>`
+                        : `<button type="button" class="btn btn-emerald btn-sm" data-inst-act="restore" data-id="${escapeHtml(inst.id)}">กู้คืน</button>`
+                      }
+                      <button type="button" class="icon-action is-danger" data-inst-act="delete" data-id="${escapeHtml(inst.id)}" title="ลบ" aria-label="ลบ ${escapeHtml(inst.name)}">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')
+          : `<div class="acc-sub" style="text-align:center;padding:8px 0;">ยังไม่มีรายการผ่อนชำระแยก — กด "+ เพิ่มรายการผ่อน"</div>`;
+      }
 
       bindTemplateDragReorder();
     }
@@ -6364,8 +6153,8 @@
     /* ============================================================
        14. SHEET CONTROLLERS
        ============================================================ */
-    let itemSheetCtx = null; // { mode: 'create' | 'edit-tpl', scope, group, amountType, tplId }
-    let amountSheetCtx = null; // { mode: 'bill-amt' | 'custom-pay' | 'card-bal', id }
+    let itemSheetCtx = null; // { mode: 'create' | 'edit-tpl' | 'edit-item', scope, amountType, tplId, itemId }
+    let amountSheetCtx = null; // { mode: 'bill-amt' | 'card-bal', id }
     let cardSheetEditId = null;
     let remSheetEditId = null;
     let remSheetRecurrence = 'yearly';
@@ -6427,15 +6216,114 @@
       sel.innerHTML = opts.join('');
     }
 
+    function deleteTemplateWithCascade(tplId) {
+      const idx = state.templates.findIndex(x => x.id === tplId);
+      if (idx < 0) return;
+      const removed = state.templates.splice(idx, 1)[0];
+      const removedMonthItems = [];
+      Object.keys(state.months || {}).forEach((mk) => {
+        const m = state.months[mk];
+        if (!m || m.isClosed || !Array.isArray(m.items)) return;
+        for (let i = m.items.length - 1; i >= 0; i -= 1) {
+          if (m.items[i].templateId === removed.id) {
+            removedMonthItems.push({ monthKey: mk, index: i, item: m.items.splice(i, 1)[0] });
+          }
+        }
+      });
+      if (pendingFinalArchive && pendingFinalArchive.templateId === removed.id) {
+        pendingFinalArchive = null;
+      }
+      saveState();
+      renderAll();
+      const toastMsg = removedMonthItems.length > 0
+        ? `ลบ "${removed.name}" และรายการในเดือนที่เปิดอยู่แล้ว`
+        : `ลบแม่แบบ "${removed.name}" แล้ว`;
+      showToast(toastMsg, 'ok', {
+        onUndo: () => {
+          const safeTplIdx = Math.min(Math.max(0, idx), state.templates.length);
+          state.templates.splice(safeTplIdx, 0, removed);
+          removedMonthItems
+            .slice()
+            .sort((a, b) => a.monthKey.localeCompare(b.monthKey) || a.index - b.index)
+            .forEach(({ monthKey, index, item }) => {
+              const m = state.months[monthKey];
+              if (!m || !Array.isArray(m.items)) return;
+              const safeIdx = Math.min(Math.max(0, index), m.items.length);
+              m.items.splice(safeIdx, 0, item);
+            });
+          saveState();
+          renderAll();
+        }
+      });
+    }
+
+    function handleCustomInstallmentAction(instAct, instId) {
+      const list = state.installments || [];
+      const idx = list.findIndex(x => x.id === instId);
+      if (idx < 0) return;
+      const inst = list[idx];
+      if (instAct === 'edit') {
+        openInstallmentSheet(instId);
+        return;
+      }
+      if (instAct === 'dec') {
+        if (inst.currentNo > 1) {
+          inst.currentNo -= 1;
+          saveState();
+          renderAll();
+          showToast(`${inst.name} → งวดที่ ${inst.currentNo}/${inst.totalNo}`, 'ok');
+        }
+        return;
+      }
+      if (instAct === 'inc') {
+        if (inst.currentNo < inst.totalNo) {
+          inst.currentNo += 1;
+          saveState();
+          renderAll();
+          showToast(inst.currentNo === inst.totalNo ? `${inst.name} ครบงวดสุดท้ายแล้ว (${inst.currentNo}/${inst.totalNo})` : `${inst.name} → งวดที่ ${inst.currentNo}/${inst.totalNo}`, 'ok');
+        }
+        return;
+      }
+      if (instAct === 'archive') {
+        const prevActive = inst.isActive;
+        inst.isActive = false;
+        saveState();
+        renderAll();
+        showToast(`เก็บ "${inst.name}" เข้ากรุแล้ว`, 'ok', {
+          onUndo: () => { inst.isActive = prevActive; saveState(); renderAll(); }
+        });
+        return;
+      }
+      if (instAct === 'restore') {
+        inst.isActive = true;
+        saveState();
+        renderAll();
+        showToast(`กู้คืน "${inst.name}" แล้ว`, 'ok');
+        return;
+      }
+      if (instAct === 'delete') {
+        const removed = list.splice(idx, 1)[0];
+        saveState();
+        renderAll();
+        showToast(`ลบรายการผ่อน "${removed.name}" แล้ว`, 'ok', {
+          onUndo: () => {
+            const safeIdx = Math.min(Math.max(0, idx), state.installments.length);
+            state.installments.splice(safeIdx, 0, removed);
+            saveState();
+            renderAll();
+          }
+        });
+      }
+    }
+
     function syncItemSheetSegs() {
       document.querySelectorAll('#itemScopeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === itemSheetCtx.scope));
-      document.querySelectorAll('#itemGroupSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.group === itemSheetCtx.group));
       document.querySelectorAll('#itemAmountTypeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.amtType === itemSheetCtx.amountType));
       document.getElementById('f_itemAmountLabel').textContent = itemSheetCtx.amountType === 'variable' ? 'ยอดเดือนนี้ (เว้นว่างได้)' : 'ยอดเงิน';
     }
 
-    function openAddItemSheet(defaultScope = 'permanent', defaultGroup = 'full') {
-      itemSheetCtx = { mode: 'create', scope: defaultScope, group: defaultGroup === 'min' ? 'min' : 'full', amountType: 'fixed', tplId: null };
+    function openAddItemSheet(defaultScope = 'permanent') {
+      itemSheetCtx = { mode: 'create', scope: defaultScope, amountType: 'fixed', tplId: null, itemId: null };
       document.getElementById('itemSheetTitle').textContent = '+ เพิ่มรายการ';
       document.getElementById('itemSheetSub').textContent = 'เลือกเพิ่มถาวรทุกเดือน หรือเฉพาะเดือนนี้';
       document.getElementById('itemScopeWrap').hidden = false;
@@ -6448,84 +6336,49 @@
     function openEditTemplateSheet(tplId) {
       const t = state.templates.find(x => x.id === tplId);
       if (!t) return;
-      itemSheetCtx = { mode: 'edit-tpl', scope: 'permanent', group: t.group, amountType: t.amountType, tplId: t.id };
+      const curMonth = state.months[state.activeMonthKey];
+      const curItem = (curMonth && !curMonth.isClosed)
+        ? curMonth.items.find(x => x.templateId === t.id)
+        : null;
+      itemSheetCtx = { mode: 'edit-tpl', scope: 'permanent', amountType: t.amountType, tplId: t.id, itemId: null };
       document.getElementById('itemSheetTitle').textContent = 'แก้ไขแม่แบบ';
-      document.getElementById('itemSheetSub').textContent = 'การแก้ไขมีผลตั้งแต่เดือนถัดไป (ไม่แตะเดือนเก่า)';
+      document.getElementById('itemSheetSub').textContent = 'อัปเดตแม่แบบและซิงค์ชื่อ/งวดผ่อนในเดือนที่เปิดอยู่ (ไม่แตะเดือนเก่า)';
       document.getElementById('itemScopeWrap').hidden = true;
       document.getElementById('f_itemName').value = t.name;
       document.getElementById('f_itemSubtitle').value = t.subtitle || '';
       document.getElementById('f_itemAmount').value = t.defaultAmount !== null ? fmtRawDecimal(t.defaultAmount) : '';
-      document.getElementById('f_instNo').value = '';
+      document.getElementById('f_instNo').value = (curItem && curItem.installmentNo) ? String(curItem.installmentNo) : '';
       document.getElementById('f_instTotal').value = t.installmentTotal || '';
       populateCardSelect(t.cardId || '');
       syncItemSheetSegs();
       openSheet('itemSheetPanel');
     }
 
-    function computeMinFromSatang(amtS, minPct) {
-      const pct = Number.isFinite(minPct) ? minPct : 8;
-      return Math.min(amtS, Math.round((amtS * Math.round(pct * 100)) / 10000));
-    }
-
-    function syncAmountPayModeUI() {
-      const payWrap = document.getElementById('amountPayModeWrap');
-      const customWrap = document.getElementById('amountCustomPayWrap');
-      const hintEl = document.getElementById('amountPayModeHint');
-      const sw = document.getElementById('amountPayModeSwitch');
-      const presetRow = document.getElementById('amountCustomPresets');
-      if (!payWrap || !customWrap) return;
-
-      const showPayMode = Boolean(amountSheetCtx && amountSheetCtx.mode === 'bill-amt' && amountSheetCtx.isMinGroup);
-      payWrap.hidden = !showPayMode;
-      if (!showPayMode) {
-        customWrap.hidden = true;
-        if (presetRow) presetRow.innerHTML = '';
-        return;
-      }
-
-      const mode = (amountSheetCtx.payMode === 'min' || amountSheetCtx.payMode === 'custom') ? amountSheetCtx.payMode : 'full';
-      amountSheetCtx.payMode = mode;
-      const segIdx = mode === 'min' ? 1 : (mode === 'custom' ? 2 : 0);
-      if (sw) {
-        sw.dataset.mode = mode;
-        sw.style.setProperty('--seg-idx', String(segIdx));
-        sw.querySelectorAll('[data-sheet-mode]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.sheetMode === mode);
-        });
-      }
-
-      const amtVal = safeNonNegNum(document.getElementById('f_amountValue').value, 0);
-      const amtS = toSatang(amtVal);
-      const minPct = Number.isFinite(amountSheetCtx.cardMinPct) ? amountSheetCtx.cardMinPct : 8;
-      const minS = computeMinFromSatang(amtS, minPct);
-      if (hintEl) {
-        hintEl.textContent = `ขั้นต่ำ ${minPct}% = ${fmtMoney(fromSatang(minS), 2)} ฿`;
-      }
-
-      const showCustom = mode === 'custom';
-      customWrap.hidden = !showCustom;
-      if (showCustom && presetRow) {
-        const presets = [
-          { lbl: `ขั้นต่ำ (${fmtShortNum(fromSatang(minS))})`, val: fromSatang(minS) },
-          { lbl: '25%', val: fromSatang(Math.round(amtS * 0.25)) },
-          { lbl: '50%', val: fromSatang(Math.round(amtS * 0.5)) },
-          { lbl: 'เต็มยอด', val: fromSatang(amtS) }
-        ];
-        presetRow.innerHTML = presets.map(p => `<button type="button" class="preset-chip" data-fill-custom="${fmtRawDecimal(p.val)}">${p.lbl}</button>`).join('');
-      } else if (presetRow) {
-        presetRow.innerHTML = '';
-      }
+    function openEditOneTimeItemSheet(itemId) {
+      const month = state.months[state.activeMonthKey];
+      const it = month && month.items.find(x => x.id === itemId);
+      if (!it) return;
+      itemSheetCtx = { mode: 'edit-item', scope: 'onetime', amountType: it.amountTypeSnapshot, tplId: null, itemId: it.id };
+      document.getElementById('itemSheetTitle').textContent = 'แก้ไขรายการผ่อน / บิล';
+      document.getElementById('itemSheetSub').textContent = 'แก้ไขรายละเอียดและงวดผ่อนเฉพาะเดือนนี้';
+      document.getElementById('itemScopeWrap').hidden = true;
+      document.getElementById('f_itemName').value = it.nameSnapshot;
+      document.getElementById('f_itemSubtitle').value = it.subtitleSnapshot || '';
+      document.getElementById('f_itemAmount').value = it.amount !== null ? fmtRawDecimal(it.amount) : '';
+      document.getElementById('f_instNo').value = it.installmentNo ? String(it.installmentNo) : '';
+      document.getElementById('f_instTotal').value = it.installmentTotal ? String(it.installmentTotal) : '';
+      populateCardSelect(it.cardIdSnapshot || '');
+      syncItemSheetSegs();
+      openSheet('itemSheetPanel');
     }
 
     function openAmountSheet(mode, id) {
       const inp = document.getElementById('f_amountValue');
-      const customInp = document.getElementById('f_customPayValue');
       const chips = document.getElementById('amountSheetChips');
       const deltaPrev = document.getElementById('amountSheetDeltaPreview');
       chips.innerHTML = '';
       deltaPrev.textContent = '';
-      if (customInp) customInp.value = '';
-      amountSheetCtx = { mode, id, isMinGroup: false, payMode: 'full', cardMinPct: 8 };
+      amountSheetCtx = { mode, id };
 
       if (mode === 'card-bal') {
         const card = getCardById(id);
@@ -6534,10 +6387,6 @@
         document.getElementById('amountSheetSub').textContent = `${card.name}${card.last4 ? ` •${card.last4}` : ''}`;
         document.getElementById('amountSheetInputLbl').textContent = 'ยอดคงเหลือจริงตามแอปธนาคาร';
         inp.value = fmtRawDecimal(card.balance);
-        if (toSatang(card.carryOver) > 0) {
-          chips.innerHTML = `<button type="button" class="preset-chip" data-clear-carry="${escapeHtml(card.id)}">ล้างยอดค้างทบ (${fmtShortNum(card.carryOver)})</button>`;
-        }
-        syncAmountPayModeUI();
         openSheet('amountSheetPanel');
         setTimeout(() => inp.select(), 180);
         return;
@@ -6547,41 +6396,13 @@
       const it = month && month.items.find(x => x.id === id);
       if (!it) return;
 
-      if (mode === 'custom-pay') {
-        const amtS = toSatang(it.amount || 0);
-        const minS = getItemMinSatang(it);
-        const cur = it.customAmount !== null ? it.customAmount : (it.paidAmount > 0 ? it.paidAmount : it.amount);
-        document.getElementById('amountSheetTitle').textContent = 'จ่ายเอง';
-        document.getElementById('amountSheetSub').textContent = `${it.nameSnapshot} • ยอดเต็ม ${fmtMoney(it.amount || 0, 2)} ฿`;
-        document.getElementById('amountSheetInputLbl').textContent = 'ระบุจำนวนที่จะจ่าย';
-        inp.value = cur !== null ? fmtRawDecimal(cur) : '';
-        const presets = [
-          { lbl: `ขั้นต่ำ (${fmtShortNum(fromSatang(minS))})`, val: fromSatang(minS) },
-          { lbl: '25%', val: fromSatang(Math.round(amtS * 0.25)) },
-          { lbl: '50%', val: fromSatang(Math.round(amtS * 0.5)) },
-          { lbl: 'เต็มยอด', val: fromSatang(amtS) }
-        ];
-        chips.innerHTML = presets.map(p => `<button type="button" class="preset-chip" data-fill-amt="${fmtRawDecimal(p.val)}">${p.lbl}</button>`).join('');
-      } else {
-        const card = it.cardIdSnapshot ? getCardById(it.cardIdSnapshot) : null;
-        amountSheetCtx.isMinGroup = it.groupSnapshot === 'min';
-        amountSheetCtx.cardMinPct = (card && Number.isFinite(card.minPct)) ? card.minPct : 8;
-        amountSheetCtx.payMode = amountSheetCtx.isMinGroup
-          ? ((it.payMode === 'min' || it.payMode === 'custom') ? it.payMode : 'full')
-          : 'full';
-        document.getElementById('amountSheetTitle').textContent = 'แก้ไขยอด';
-        document.getElementById('amountSheetSub').textContent = `${it.nameSnapshot}${it.prevAmount !== null ? ` • ครั้งก่อน ${fmtMoney(it.prevAmount, 2)} ฿` : ''}`;
-        document.getElementById('amountSheetInputLbl').textContent = 'ยอดบิลเดือนนี้';
-        inp.value = it.amount !== null ? fmtRawDecimal(it.amount) : '';
-        if (customInp && amountSheetCtx.isMinGroup) {
-          const curCustom = it.customAmount !== null ? it.customAmount : (it.paidAmount > 0 ? it.paidAmount : it.amount);
-          customInp.value = curCustom !== null ? fmtRawDecimal(curCustom) : '';
-        }
-        if (it.prevAmount !== null) {
-          chips.innerHTML = `<button type="button" class="preset-chip" data-fill-amt="${fmtRawDecimal(it.prevAmount)}">ใช้ยอดครั้งก่อน (${fmtShortNum(it.prevAmount)})</button>`;
-        }
+      document.getElementById('amountSheetTitle').textContent = 'แก้ไขยอด';
+      document.getElementById('amountSheetSub').textContent = `${it.nameSnapshot}${it.prevAmount !== null ? ` • ครั้งก่อน ${fmtMoney(it.prevAmount, 2)} ฿` : ''}`;
+      document.getElementById('amountSheetInputLbl').textContent = 'ยอดบิลเดือนนี้';
+      inp.value = it.amount !== null ? fmtRawDecimal(it.amount) : '';
+      if (it.prevAmount !== null) {
+        chips.innerHTML = `<button type="button" class="preset-chip" data-fill-amt="${fmtRawDecimal(it.prevAmount)}">ใช้ยอดครั้งก่อน (${fmtShortNum(it.prevAmount)})</button>`;
       }
-      syncAmountPayModeUI();
       openSheet('amountSheetPanel');
       setTimeout(() => inp.focus(), 180);
     }
@@ -6617,7 +6438,7 @@
       if (!it) return;
       lpActiveItemId = itemId;
       document.getElementById('lpMenuTitle').textContent = it.nameSnapshot;
-      document.getElementById('lpMenuSub').textContent = it.subtitleSnapshot || (it.groupSnapshot === 'min' ? '◇ จ่ายขั้นต่ำได้' : '● จ่ายเต็มเท่านั้น');
+      document.getElementById('lpMenuSub').textContent = it.subtitleSnapshot || (it.amountTypeSnapshot === 'variable' ? 'ยอดเปลี่ยนทุกเดือน' : 'ยอดคงที่');
       document.getElementById('lpSkipLabel').textContent = it.status === 'skipped' ? 'ยกเลิกข้ามเดือนนี้' : 'ข้ามเดือนนี้';
       const histBox = document.getElementById('lpHistoryBox');
       histBox.hidden = true;
@@ -6635,12 +6456,9 @@
         document.getElementById('cardSheetTitle').textContent = 'แก้ไขบัตร';
         document.getElementById('f_cardName').value = c.name;
         document.getElementById('f_cardLast4').value = c.last4 || '';
-        document.getElementById('f_cardMinPct').value = c.minPct;
         document.getElementById('f_cardBalance').value = fmtRawDecimal(c.balance);
-        document.getElementById('f_cardCarryOver').value = fmtRawDecimal(c.carryOver);
       } else {
         document.getElementById('cardSheetTitle').textContent = '+ เพิ่มบัตร';
-        document.getElementById('f_cardMinPct').value = '8';
       }
       openSheet('cardSheetPanel');
     }
@@ -6760,10 +6578,6 @@
       if (prev.completingInsts && prev.completingInsts.length) {
         const cmpTxt = prev.completingInsts.map(x => `${escapeHtml(x.name)} (${x.totalNo}/${x.totalNo})`).join(', ');
         lines.push(`<div style="color:var(--accent);">ผ่อนครบแล้ว (เก็บเข้ากรุอัตโนมัติ): <b>${cmpTxt}</b></div>`);
-      }
-      if (prev.carryItems.length) {
-        const totCarryS = prev.carryItems.reduce((a, x) => a + toSatang(x.shortfall), 0);
-        lines.push(`<div style="color:var(--amber);">ยอดค้างทบเข้าบัตร: <b class="money-sensitive tabular">${fmtMoney(fromSatang(totCarryS), 2)} ฿</b></div>`);
       }
       lines.push(`<div class="acc-sub" style="margin-top:4px;">ข้อมูลเดือนเก่าจะถูกปิดรอบและไม่เปลี่ยนแปลง</div>`);
       document.getElementById('rolloverSummaryBox').innerHTML = `<div class="stack" style="gap:4px;font-size:0.8rem;">${lines.join('')}</div>`;
@@ -7111,6 +6925,10 @@
       if (!btn) return;
       const act = btn.dataset.act;
       const id = btn.dataset.id;
+      if (act === 'edit-inst') {
+        openInstallmentSheet(id);
+        return;
+      }
       const month = state.months[state.activeMonthKey];
       const it = month && month.items.find(x => x.id === id);
       if (!it) return;
@@ -7153,26 +6971,6 @@
         return;
       }
 
-      if (act === 'paymode') {
-        const mode = btn.dataset.mode;
-        if (mode === 'custom') {
-          openAmountSheet('custom-pay', id);
-          return;
-        }
-        it.payMode = mode;
-        const amtS = toSatang(it.amount || 0);
-        if (it.status === 'paid' || it.status === 'partial') {
-          const payS = mode === 'min' ? getItemMinSatang(it) : amtS;
-          it.paidAmount = fromSatang(payS);
-          it.shortfall = fromSatang(Math.max(0, amtS - payS));
-          it.status = payS < amtS ? 'partial' : 'paid';
-        }
-        triggerHaptic(6);
-        saveState();
-        renderMonthView();
-        return;
-      }
-
       if (act === 'toggle-check') {
         if (it.amount === null) {
           showToast('กรุณาระบุยอดบิลเดือนนี้ก่อนติ๊กจ่าย');
@@ -7180,17 +6978,15 @@
           return;
         }
         const beforeSum = computeMonthSummary(state, state.activeMonthKey);
-        const wasDone = it.status === 'paid' || it.status === 'partial';
+        const wasDone = it.status === 'paid';
         if (wasDone) {
           it.status = 'unpaid';
           it.paidAmount = 0;
           it.shortfall = 0;
         } else {
-          const amtS = toSatang(it.amount);
-          const payS = getItemPlannedSatang(it);
-          it.paidAmount = fromSatang(payS);
-          it.shortfall = fromSatang(Math.max(0, amtS - payS));
-          it.status = payS < amtS ? 'partial' : 'paid';
+          it.paidAmount = it.amount;
+          it.shortfall = 0;
+          it.status = 'paid';
 
           if (it.installmentTotal && it.installmentNo === it.installmentTotal && it.templateId) {
             const tpl = state.templates.find(t => t.id === it.templateId);
@@ -7297,7 +7093,6 @@
 
     // Item Sheet Events
     document.querySelectorAll('#itemScopeSeg .seg-btn').forEach(b => b.addEventListener('click', () => { itemSheetCtx.scope = b.dataset.scope; syncItemSheetSegs(); }));
-    document.querySelectorAll('#itemGroupSeg .seg-btn').forEach(b => b.addEventListener('click', () => { itemSheetCtx.group = b.dataset.group; syncItemSheetSegs(); }));
     document.querySelectorAll('#itemAmountTypeSeg .seg-btn').forEach(b => b.addEventListener('click', () => { itemSheetCtx.amountType = b.dataset.amtType; syncItemSheetSegs(); }));
     document.getElementById('itemSheetCancelBtn').addEventListener('click', () => closeAllSheets());
     document.getElementById('itemSheetForm').addEventListener('submit', (e) => {
@@ -7316,13 +7111,55 @@
         if (t) {
           t.name = name;
           t.subtitle = subtitle;
-          t.group = itemSheetCtx.group;
+          t.group = 'full';
           t.amountType = itemSheetCtx.amountType;
           t.defaultAmount = amt;
           t.cardId = cardId;
           t.installmentTotal = instTotal;
+          const curMonth = state.months[state.activeMonthKey];
+          if (curMonth && !curMonth.isClosed) {
+            curMonth.items.forEach((it) => {
+              if (it.templateId === t.id) {
+                it.nameSnapshot = name;
+                it.subtitleSnapshot = subtitle;
+                it.groupSnapshot = 'full';
+                it.cardIdSnapshot = cardId;
+                it.amountTypeSnapshot = itemSheetCtx.amountType;
+                it.installmentTotal = instTotal;
+                it.installmentNo = instTotal ? Math.min(instTotal, instNo || it.installmentNo || 1) : null;
+              }
+            });
+          }
           saveState();
           showToast('อัปเดตแม่แบบแล้ว (ไม่กระทบเดือนเก่า)', 'ok');
+        }
+      } else if (itemSheetCtx.mode === 'edit-item') {
+        const month = state.months[state.activeMonthKey];
+        const it = month && month.items.find(x => x.id === itemSheetCtx.itemId);
+        if (it) {
+          it.nameSnapshot = name;
+          it.subtitleSnapshot = subtitle;
+          it.groupSnapshot = 'full';
+          it.amountTypeSnapshot = itemSheetCtx.amountType;
+          it.cardIdSnapshot = cardId;
+          it.installmentTotal = instTotal;
+          it.installmentNo = instTotal ? Math.min(instTotal, instNo || 1) : null;
+          it.amount = amt;
+          it.payMode = 'full';
+          it.customAmount = null;
+          it.shortfall = 0;
+          if (it.status !== 'skipped') {
+            if (amt === null) {
+              it.status = 'pending_amount';
+              it.paidAmount = 0;
+            } else if (it.status === 'pending_amount') {
+              it.status = 'unpaid';
+            } else if (it.status === 'paid') {
+              it.paidAmount = amt;
+            }
+          }
+          saveState();
+          showToast('อัปเดตรายการแล้ว', 'ok');
         }
       } else {
         const isOneTime = itemSheetCtx.scope === 'onetime';
@@ -7334,7 +7171,7 @@
             id: tplId,
             name,
             subtitle,
-            group: itemSheetCtx.group,
+            group: 'full',
             amountType: itemSheetCtx.amountType,
             defaultAmount: itemSheetCtx.amountType === 'fixed' ? amt : null,
             cardId,
@@ -7350,10 +7187,10 @@
           templateId: tplId,
           nameSnapshot: name,
           subtitleSnapshot: subtitle,
-          groupSnapshot: itemSheetCtx.group,
+          groupSnapshot: 'full',
           cardIdSnapshot: cardId,
           amountTypeSnapshot: itemSheetCtx.amountType,
-          installmentNo: instTotal ? (instNo || 1) : null,
+          installmentNo: instTotal ? Math.min(instTotal, instNo || 1) : null,
           installmentTotal: instTotal,
           prevAmount: null,
           amount: amt,
@@ -7370,41 +7207,12 @@
       renderAll();
     });
 
-    // Amount / Custom Pay / Card Balance Sheet Events
+    // Amount / Card Balance Sheet Events
     document.getElementById('amountSheetCancelBtn').addEventListener('click', () => closeAllSheets());
-    document.getElementById('f_amountValue').addEventListener('input', () => syncAmountPayModeUI());
-    document.getElementById('amountPayModeSwitch').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-sheet-mode]');
-      if (!btn || !amountSheetCtx || !amountSheetCtx.isMinGroup) return;
-      const mode = btn.dataset.sheetMode;
-      amountSheetCtx.payMode = (mode === 'min' || mode === 'custom') ? mode : 'full';
-      const customInp = document.getElementById('f_customPayValue');
-      if (amountSheetCtx.payMode === 'custom' && customInp && customInp.value === '' && document.getElementById('f_amountValue').value !== '') {
-        customInp.value = fmtRawDecimal(safeNonNegNum(document.getElementById('f_amountValue').value, 0));
-      }
-      triggerHaptic(6);
-      syncAmountPayModeUI();
-      if (amountSheetCtx.payMode === 'custom' && customInp) {
-        setTimeout(() => customInp.focus(), 60);
-      }
-    });
-    document.getElementById('amountCustomPresets').addEventListener('click', (e) => {
-      const fillBtn = e.target.closest('[data-fill-custom]');
-      if (!fillBtn) return;
-      document.getElementById('f_customPayValue').value = fillBtn.dataset.fillCustom;
-      triggerHaptic(5);
-    });
     document.getElementById('amountSheetChips').addEventListener('click', (e) => {
       const fillBtn = e.target.closest('[data-fill-amt]');
       if (fillBtn) {
         document.getElementById('f_amountValue').value = fillBtn.dataset.fillAmt;
-        syncAmountPayModeUI();
-        return;
-      }
-      const clearBtn = e.target.closest('[data-clear-carry]');
-      if (clearBtn) {
-        const card = getCardById(clearBtn.dataset.clearCarry);
-        if (card) { card.carryOver = 0; saveState(); closeAllSheets(); renderAll(); showToast('ล้างยอดค้างทบแล้ว', 'ok'); }
       }
     });
     document.getElementById('amountSheetForm').addEventListener('submit', (e) => {
@@ -7423,56 +7231,15 @@
         const month = state.months[state.activeMonthKey];
         const it = month && month.items.find(x => x.id === amountSheetCtx.id);
         if (it) {
-          if (amountSheetCtx.mode === 'custom-pay') {
-            const amtS = toSatang(it.amount || 0);
-            const clampedS = Math.min(amtS, Math.max(0, toSatang(val)));
-            it.payMode = 'custom';
-            it.customAmount = fromSatang(clampedS);
-            if (it.status === 'paid' || it.status === 'partial') {
-              it.paidAmount = it.customAmount;
-              it.shortfall = fromSatang(Math.max(0, amtS - clampedS));
-              it.status = clampedS < amtS ? 'partial' : 'paid';
-            }
-          } else {
-            const amtS = toSatang(val);
-            it.amount = val;
-            if (it.groupSnapshot === 'min') {
-              const mode = (amountSheetCtx.payMode === 'min' || amountSheetCtx.payMode === 'custom') ? amountSheetCtx.payMode : 'full';
-              it.payMode = mode;
-              if (mode === 'custom') {
-                const customRaw = document.getElementById('f_customPayValue').value;
-                const customVal = customRaw === '' ? val : safeNonNegNum(customRaw, 0);
-                const clampedS = Math.min(amtS, Math.max(0, toSatang(customVal)));
-                it.customAmount = fromSatang(clampedS);
-              } else if (it.customAmount !== null && toSatang(it.customAmount) > amtS) {
-                it.customAmount = fromSatang(amtS);
-              }
-            } else {
-              it.payMode = 'full';
-            }
-
-            if (it.status === 'pending_amount') {
-              it.status = 'unpaid';
-            } else if (it.status === 'paid' && it.groupSnapshot === 'full') {
-              it.paidAmount = val;
-              it.shortfall = 0;
-            } else if (it.status === 'paid' || it.status === 'partial') {
-              let payS;
-              if (it.groupSnapshot === 'min') {
-                if (it.payMode === 'min') payS = getItemMinSatang(it);
-                else if (it.payMode === 'custom') {
-                  const rawCS = it.customAmount !== null ? toSatang(it.customAmount) : amtS;
-                  payS = Math.min(amtS, Math.max(0, rawCS));
-                } else {
-                  payS = amtS;
-                }
-              } else {
-                payS = Math.min(amtS, toSatang(it.paidAmount));
-              }
-              it.paidAmount = fromSatang(payS);
-              it.shortfall = fromSatang(Math.max(0, amtS - payS));
-              it.status = payS < amtS ? 'partial' : 'paid';
-            }
+          it.amount = val;
+          it.payMode = 'full';
+          it.customAmount = null;
+          it.shortfall = 0;
+          if (it.status === 'pending_amount') {
+            it.status = 'unpaid';
+          } else if (it.status === 'paid' || it.status === 'partial') {
+            it.status = 'paid';
+            it.paidAmount = val;
           }
           saveState();
           showToast('บันทึกยอดแล้ว', 'ok');
@@ -7506,6 +7273,7 @@
     document.getElementById('overviewAddCardBtn').addEventListener('click', () => openCardSheet(null));
     document.getElementById('manageAddCardBtn').addEventListener('click', () => openCardSheet(null));
     document.getElementById('overviewAddInstBtn').addEventListener('click', () => openInstallmentSheet(null));
+    document.getElementById('manageAddInstBtn').addEventListener('click', () => openInstallmentSheet(null));
     document.getElementById('overviewAddReminderBtn').addEventListener('click', () => openReminderSheet(null));
     document.getElementById('overviewArchivedInstBtn').addEventListener('click', (e) => {
       const acc = document.getElementById('overviewArchivedInstAcc');
@@ -7515,45 +7283,74 @@
     document.getElementById('view-overview').addEventListener('click', (e) => {
       const instBtn = e.target.closest('[data-inst-act]');
       if (instBtn) {
-        const instAct = instBtn.dataset.instAct;
-        const instId = instBtn.dataset.id;
-        const list = state.installments || [];
-        const idx = list.findIndex(x => x.id === instId);
+        handleCustomInstallmentAction(instBtn.dataset.instAct, instBtn.dataset.id);
+        return;
+      }
+      const billInstBtn = e.target.closest('[data-bill-inst-act]');
+      if (billInstBtn) {
+        const bAct = billInstBtn.dataset.billInstAct;
+        const bId = billInstBtn.dataset.id;
+        const month = state.months[state.activeMonthKey];
+        if (!month || !Array.isArray(month.items)) return;
+        const idx = month.items.findIndex(x => x.id === bId);
         if (idx < 0) return;
-        const inst = list[idx];
-        if (instAct === 'edit') {
-          openInstallmentSheet(instId);
+        const it = month.items[idx];
+        if (bAct === 'dec-bill-inst') {
+          if (month.isClosed) { showToast('เดือนนี้ปิดรอบแล้ว', 'err'); return; }
+          if ((it.installmentNo || 1) > 1) {
+            it.installmentNo = (it.installmentNo || 1) - 1;
+            saveState();
+            renderAll();
+            showToast(`${it.nameSnapshot} → งวดที่ ${it.installmentNo}/${it.installmentTotal}`, 'ok');
+          }
           return;
         }
-        if (instAct === 'archive') {
-          const prevActive = inst.isActive;
-          inst.isActive = false;
+        if (bAct === 'inc-bill-inst') {
+          if (month.isClosed) { showToast('เดือนนี้ปิดรอบแล้ว', 'err'); return; }
+          if ((it.installmentNo || 1) < it.installmentTotal) {
+            it.installmentNo = (it.installmentNo || 1) + 1;
+            saveState();
+            renderAll();
+            showToast(it.installmentNo === it.installmentTotal ? `${it.nameSnapshot} ครบงวดสุดท้ายแล้ว (${it.installmentNo}/${it.installmentTotal})` : `${it.nameSnapshot} → งวดที่ ${it.installmentNo}/${it.installmentTotal}`, 'ok');
+          }
+          return;
+        }
+        if (bAct === 'edit-bill-inst') {
+          if (it.templateId && state.templates.some(t => t.id === it.templateId)) {
+            openEditTemplateSheet(it.templateId);
+          } else {
+            openEditOneTimeItemSheet(it.id);
+          }
+          return;
+        }
+        if (bAct === 'archive-bill-inst') {
+          const tpl = it.templateId ? state.templates.find(t => t.id === it.templateId) : null;
+          if (!tpl) { showToast('รายการนี้ไม่มีแม่แบบประจำ (เพิ่มเฉพาะเดือนนี้)'); return; }
+          tpl.isActive = false;
           saveState();
           renderAll();
-          showToast(`เก็บ "${inst.name}" เข้ากรุแล้ว`, 'ok', {
-            onUndo: () => { inst.isActive = prevActive; saveState(); renderAll(); }
+          showToast(`เก็บ "${tpl.name}" เข้ากรุแล้ว`, 'ok', {
+            onUndo: () => { tpl.isActive = true; saveState(); renderAll(); }
           });
           return;
         }
-        if (instAct === 'restore') {
-          inst.isActive = true;
-          saveState();
-          renderAll();
-          showToast(`กู้คืน "${inst.name}" แล้ว`, 'ok');
-          return;
-        }
-        if (instAct === 'delete') {
-          const removed = list.splice(idx, 1)[0];
-          saveState();
-          renderAll();
-          showToast(`ลบรายการผ่อน "${removed.name}" แล้ว`, 'ok', {
-            onUndo: () => {
-              const safeIdx = Math.min(Math.max(0, idx), state.installments.length);
-              state.installments.splice(safeIdx, 0, removed);
-              saveState();
-              renderAll();
-            }
-          });
+        if (bAct === 'delete-bill-inst') {
+          if (it.templateId && state.templates.some(t => t.id === it.templateId)) {
+            deleteTemplateWithCascade(it.templateId);
+          } else {
+            if (month.isClosed) { showToast('เดือนนี้ปิดรอบแล้ว', 'err'); return; }
+            const removed = month.items.splice(idx, 1)[0];
+            saveState();
+            renderAll();
+            showToast(`ลบ "${removed.nameSnapshot}" แล้ว`, 'ok', {
+              onUndo: () => {
+                const safeIdx = Math.min(Math.max(0, idx), month.items.length);
+                month.items.splice(safeIdx, 0, removed);
+                saveState();
+                renderAll();
+              }
+            });
+          }
           return;
         }
       }
@@ -7639,6 +7436,11 @@
 
     // Manage Events
     document.getElementById('view-manage').addEventListener('click', (e) => {
+      const instBtn = e.target.closest('[data-inst-act]');
+      if (instBtn) {
+        handleCustomInstallmentAction(instBtn.dataset.instAct, instBtn.dataset.id);
+        return;
+      }
       const btn = e.target.closest('[data-act]');
       if (!btn) return;
       const act = btn.dataset.act;
@@ -7666,44 +7468,7 @@
         return;
       }
       if (act === 'delete-tpl' || act === 'perm-delete-tpl') {
-        const idx = state.templates.findIndex(x => x.id === id);
-        if (idx < 0) return;
-        const removed = state.templates.splice(idx, 1)[0];
-        const removedMonthItems = [];
-        Object.keys(state.months || {}).forEach((mk) => {
-          const m = state.months[mk];
-          if (!m || m.isClosed || !Array.isArray(m.items)) return;
-          for (let i = m.items.length - 1; i >= 0; i -= 1) {
-            if (m.items[i].templateId === removed.id) {
-              removedMonthItems.push({ monthKey: mk, index: i, item: m.items.splice(i, 1)[0] });
-            }
-          }
-        });
-        if (pendingFinalArchive && pendingFinalArchive.templateId === removed.id) {
-          pendingFinalArchive = null;
-        }
-        saveState();
-        renderAll();
-        const toastMsg = removedMonthItems.length > 0
-          ? `ลบ "${removed.name}" และรายการในเดือนที่เปิดอยู่แล้ว`
-          : `ลบแม่แบบ "${removed.name}" แล้ว`;
-        showToast(toastMsg, 'ok', {
-          onUndo: () => {
-            const safeTplIdx = Math.min(Math.max(0, idx), state.templates.length);
-            state.templates.splice(safeTplIdx, 0, removed);
-            removedMonthItems
-              .slice()
-              .sort((a, b) => a.monthKey.localeCompare(b.monthKey) || a.index - b.index)
-              .forEach(({ monthKey, index, item }) => {
-                const m = state.months[monthKey];
-                if (!m || !Array.isArray(m.items)) return;
-                const safeIdx = Math.min(Math.max(0, index), m.items.length);
-                m.items.splice(safeIdx, 0, item);
-              });
-            saveState();
-            renderAll();
-          }
-        });
+        deleteTemplateWithCascade(id);
         return;
       }
       if (act === 'edit-card') { openCardSheet(id); return; }
@@ -7724,16 +7489,13 @@
       const name = document.getElementById('f_cardName').value.trim();
       if (!name) return;
       const last4 = document.getElementById('f_cardLast4').value.replace(/\D/g, '').slice(0, 4);
-      const minPctRaw = Number(document.getElementById('f_cardMinPct').value);
-      const minPct = Number.isFinite(minPctRaw) ? Math.min(100, Math.max(0, Math.round(minPctRaw * 100) / 100)) : 8;
       const balance = roundMoney(safeNonNegNum(document.getElementById('f_cardBalance').value, 0));
-      const carryOver = roundMoney(safeNonNegNum(document.getElementById('f_cardCarryOver').value, 0));
 
       if (cardSheetEditId) {
         const c = getCardById(cardSheetEditId);
-        if (c) { c.name = name; c.last4 = last4; c.minPct = minPct; c.balance = balance; c.carryOver = carryOver; }
+        if (c) { c.name = name; c.last4 = last4; c.balance = balance; }
       } else {
-        state.cards.push({ id: makeId('card'), name, last4, minPct, balance, carryOver, isActive: true });
+        state.cards.push({ id: makeId('card'), name, last4, minPct: 8, balance, carryOver: 0, isActive: true });
       }
       saveState();
       closeAllSheets();
