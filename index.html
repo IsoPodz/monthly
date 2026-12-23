@@ -7,13 +7,13 @@
   <meta name="color-scheme" content="dark" />
   <meta name="supported-color-schemes" content="light dark" />
   <meta name="darkreader-lock" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#0b0d12" />
   <script>
     (function () {
       try {
         var TM = {
-          light:    { mode: 'light', color: '#f1f5f9' },
-          dark:     { mode: 'dark',  color: '#0f172a' },
+          light:    { mode: 'light', color: '#f6f4ef' },
+          dark:     { mode: 'dark',  color: '#0b0d12' },
           matcha:   { mode: 'light', color: '#eef7f2' },
           lavender: { mode: 'light', color: '#f3f0ff' },
           sakura:   { mode: 'light', color: '#fdf2f6' },
@@ -67,42 +67,44 @@
       forced-color-adjust: none;
       --font-sans: 'Sarabun', 'Noto Sans Thai', 'Sukhumvit Set', 'Leelawadee UI', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
 
-      /* Light Surface Palette */
-      --bg: #f1f5f9;
-      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.12), transparent 46%),
-                 radial-gradient(circle at 92% 4%, rgba(59, 130, 246, 0.10), transparent 42%);
+      /* Light Surface Palette — Warm Alabaster & Antique Gold */
+      --bg: #f6f4ef;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(154, 114, 40, 0.09), transparent 46%),
+                 radial-gradient(circle at 92% 4%, rgba(100, 116, 139, 0.07), transparent 42%);
       --surface: #ffffff;
-      --surface-soft: rgba(255, 255, 255, 0.62);
-      --surface-card: rgba(255, 255, 255, 0.72);
-      --surface-glass: rgba(255, 255, 255, 0.58);
+      --surface-soft: rgba(255, 255, 255, 0.84);
+      --surface-card: rgba(255, 255, 255, 0.88);
+      --surface-glass: rgba(255, 255, 255, 0.78);
       --surface-nav: rgba(255, 255, 255, 0.78);
       --surface-nav-scrolled: rgba(255, 255, 255, 0.94);
       --header-shadow: 0 8px 22px rgba(15, 23, 42, 0.09);
       --dock-shadow: 0 12px 30px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       --spec-line: rgba(255, 255, 255, 0.85);
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --muted: #64748b;
-      --border: rgba(15, 23, 42, 0.09);
-      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #161513;
+      --text-secondary: #4c4943;
+      --muted: #78736a;
+      --border: rgba(22, 21, 19, 0.09);
+      --border-strong: rgba(22, 21, 19, 0.17);
       --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
       --shadow-md: 0 8px 26px rgba(15, 23, 42, 0.08);
       --shadow-hero: 0 12px 32px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 
       /* Brand & Status Accents */
-      --accent: #059669;
-      --accent-rgb: 5, 150, 105;
-      --accent-2: #34d399;
+      --accent: #9a7228;
+      --accent-rgb: 154, 114, 40;
+      --accent-2: #c59b4b;
       --accent-fg: #ffffff;
-      --accent-soft: rgba(16, 185, 129, 0.12);
-      --accent-glow: rgba(16, 185, 129, 0.36);
-      --amber: #d97706;
-      --amber-soft: rgba(245, 158, 11, 0.16);
-      --amber-glow: rgba(245, 158, 11, 0.42);
-      --blue: #2563eb;
-      --blue-soft: rgba(37, 99, 235, 0.12);
-      --danger: #dc2626;
-      --danger-soft: rgba(220, 38, 38, 0.11);
+      --accent-soft: rgba(154, 114, 40, 0.11);
+      --accent-glow: rgba(154, 114, 40, 0.24);
+      --positive: #15803d;
+      --positive-soft: rgba(21, 128, 61, 0.11);
+      --amber: #c27803;
+      --amber-soft: rgba(194, 120, 3, 0.14);
+      --amber-glow: rgba(194, 120, 3, 0.34);
+      --blue: #3b63a8;
+      --blue-soft: rgba(59, 99, 168, 0.11);
+      --danger: #be123c;
+      --danger-soft: rgba(190, 18, 60, 0.10);
 
       /* Layout & Motion */
       --nav-h: 66px;
@@ -111,10 +113,10 @@
       --radius-sm: 10px;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
       --ease-nav-spring: cubic-bezier(0.22, 1.28, 0.36, 1);
-      --zh-a1: 0.12;
-      --zh-a2: 0.05;
-      --zh-bdr: 0.24;
-      --zh-top: 0.50;
+      --zh-a1: 0.06;
+      --zh-a2: 0.02;
+      --zh-bdr: 0.14;
+      --zh-top: 0.35;
       --zh-scale: 1;
     }
 
@@ -128,43 +130,45 @@
 
     html[data-theme-mode="dark"] {
       color-scheme: dark;
-      --bg: #0f172a;
-      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.16), transparent 48%),
-                 radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.14), transparent 44%);
-      --surface: #18233c;
-      --surface-soft: rgba(30, 44, 74, 0.58);
-      --surface-card: rgba(20, 31, 56, 0.56);
-      --surface-glass: rgba(22, 34, 62, 0.48);
-      --surface-nav: rgba(15, 23, 42, 0.80);
-      --surface-nav-scrolled: rgba(15, 23, 42, 0.94);
-      --header-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
-      --dock-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      --spec-line: rgba(255, 255, 255, 0.14);
-      --text: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.20);
-      --border-strong: rgba(148, 163, 184, 0.32);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
-      --shadow-hero: 0 14px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      --accent: #10b981;
-      --accent-rgb: 16, 185, 129;
-      --accent-2: #34d399;
-      --accent-fg: #ffffff;
-      --accent-soft: rgba(16, 185, 129, 0.18);
-      --accent-glow: rgba(16, 185, 129, 0.44);
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.20);
-      --amber-glow: rgba(251, 191, 36, 0.50);
-      --blue: #60a5fa;
-      --blue-soft: rgba(96, 165, 250, 0.18);
-      --danger: #f87171;
-      --danger-soft: rgba(248, 113, 113, 0.16);
-      --zh-a1: 0.18;
-      --zh-a2: 0.07;
-      --zh-bdr: 0.30;
-      --zh-top: 0.56;
+      --bg: #0b0d12;
+      --bg-grad: radial-gradient(circle at 14% 0%, rgba(212, 175, 106, 0.09), transparent 46%),
+                 radial-gradient(circle at 88% 8%, rgba(148, 163, 184, 0.06), transparent 44%);
+      --surface: #131720;
+      --surface-soft: rgba(24, 29, 41, 0.74);
+      --surface-card: rgba(16, 20, 29, 0.84);
+      --surface-glass: rgba(16, 20, 29, 0.78);
+      --surface-nav: rgba(11, 13, 18, 0.88);
+      --surface-nav-scrolled: rgba(11, 13, 18, 0.96);
+      --header-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --dock-shadow: 0 14px 36px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      --spec-line: rgba(255, 255, 255, 0.10);
+      --text: #f5f5f7;
+      --text-secondary: #cbd2dc;
+      --muted: #8a94a6;
+      --border: rgba(226, 232, 240, 0.09);
+      --border-strong: rgba(226, 232, 240, 0.17);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.30);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --shadow-hero: 0 14px 36px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      --accent: #d4af6a;
+      --accent-rgb: 212, 175, 106;
+      --accent-2: #e7cb92;
+      --accent-fg: #14110b;
+      --accent-soft: rgba(212, 175, 106, 0.14);
+      --accent-glow: rgba(212, 175, 106, 0.28);
+      --positive: #34d399;
+      --positive-soft: rgba(52, 211, 153, 0.14);
+      --amber: #e2a74b;
+      --amber-soft: rgba(226, 167, 75, 0.16);
+      --amber-glow: rgba(226, 167, 75, 0.36);
+      --blue: #7ea8e8;
+      --blue-soft: rgba(126, 168, 232, 0.15);
+      --danger: #f07484;
+      --danger-soft: rgba(240, 116, 132, 0.14);
+      --zh-a1: 0.08;
+      --zh-a2: 0.03;
+      --zh-bdr: 0.18;
+      --zh-top: 0.40;
     }
 
     /* Pastel Themes */
@@ -266,30 +270,30 @@
     /* Dark Collection Variants */
     html[data-theme="amoled"] {
       --bg: #000000;
-      --bg-grad: radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.10), transparent 46%),
-                 radial-gradient(circle at 90% 8%, rgba(56, 189, 248, 0.07), transparent 42%);
-      --surface: #111318;
-      --surface-soft: rgba(22, 25, 32, 0.88);
-      --surface-card: rgba(15, 17, 22, 0.90);
-      --surface-glass: rgba(14, 16, 21, 0.84);
+      --bg-grad: radial-gradient(circle at 14% 0%, rgba(212, 175, 106, 0.08), transparent 46%),
+                 radial-gradient(circle at 88% 8%, rgba(148, 163, 184, 0.05), transparent 42%);
+      --surface: #0e1015;
+      --surface-soft: rgba(20, 23, 31, 0.88);
+      --surface-card: rgba(13, 15, 21, 0.92);
+      --surface-glass: rgba(12, 14, 19, 0.86);
       --surface-nav: rgba(6, 7, 10, 0.90);
       --surface-nav-scrolled: rgba(0, 0, 0, 0.98);
-      --spec-line: rgba(255, 255, 255, 0.12);
+      --spec-line: rgba(255, 255, 255, 0.10);
       --text: #f8fafc;
       --text-secondary: #cbd5e1;
       --muted: #8b96a8;
-      --border: rgba(255, 255, 255, 0.12);
-      --border-strong: rgba(255, 255, 255, 0.22);
-      --accent: #10b981;
-      --accent-rgb: 16, 185, 129;
-      --accent-2: #34d399;
-      --accent-fg: #ffffff;
-      --accent-soft: rgba(16, 185, 129, 0.18);
-      --accent-glow: rgba(16, 185, 129, 0.46);
-      --zh-a1: 0.12;
-      --zh-a2: 0.04;
-      --zh-bdr: 0.24;
-      --zh-top: 0.45;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.20);
+      --accent: #d4af6a;
+      --accent-rgb: 212, 175, 106;
+      --accent-2: #e7cb92;
+      --accent-fg: #14110b;
+      --accent-soft: rgba(212, 175, 106, 0.15);
+      --accent-glow: rgba(212, 175, 106, 0.30);
+      --zh-a1: 0.06;
+      --zh-a2: 0.02;
+      --zh-bdr: 0.16;
+      --zh-top: 0.40;
     }
 
     html[data-theme="carbon"] {
@@ -365,7 +369,7 @@
       touch-action: manipulation;
     }
 
-    button:focus-visible, input:focus-visible, select:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -396,22 +400,22 @@
     }
     .aurora-orb.orb-1 {
       top: -10%; left: -14%;
-      background: radial-gradient(circle at center, rgba(16, 185, 129, 0.56) 0%, rgba(52, 211, 153, 0.26) 32%, rgba(16, 185, 129, 0.08) 58%, transparent 74%);
+      background: radial-gradient(circle at center, rgba(212, 175, 106, 0.22) 0%, rgba(184, 144, 74, 0.08) 34%, transparent 72%);
       animation: auroraDrift1 8s ease-in-out infinite alternate;
     }
     .aurora-orb.orb-2 {
       top: 24%; right: -20%;
-      background: radial-gradient(circle at center, rgba(56, 189, 248, 0.50) 0%, rgba(14, 165, 233, 0.22) 32%, rgba(56, 189, 248, 0.07) 58%, transparent 74%);
+      background: radial-gradient(circle at center, rgba(126, 168, 232, 0.15) 0%, rgba(100, 116, 139, 0.06) 34%, transparent 72%);
       animation: auroraDrift2 10s ease-in-out infinite alternate;
     }
     .aurora-orb.orb-3 {
       bottom: -8%; left: 6%;
-      background: radial-gradient(circle at center, rgba(192, 132, 252, 0.40) 0%, rgba(236, 72, 153, 0.16) 34%, transparent 74%);
+      background: radial-gradient(circle at center, rgba(166, 132, 92, 0.12) 0%, transparent 72%);
       animation: auroraDrift3 12s ease-in-out infinite alternate;
     }
-    html[data-theme-mode="light"] .aurora-orb { opacity: 0.58; }
-    html[data-theme-mode="dark"] .aurora-orb { opacity: 0.72; }
-    html[data-theme="amoled"] .aurora-orb { opacity: 0.22; }
+    html[data-theme-mode="light"] .aurora-orb { opacity: 0.40; }
+    html[data-theme-mode="dark"] .aurora-orb { opacity: 0.54; }
+    html[data-theme="amoled"] .aurora-orb { opacity: 0.16; }
     html[data-theme="matcha"] .aurora-orb.orb-1 { background: radial-gradient(circle, rgba(52, 211, 153, 0.44), transparent 72%); }
     html[data-theme="lavender"] .aurora-orb.orb-1 { background: radial-gradient(circle, rgba(167, 139, 250, 0.44), transparent 72%); }
     html[data-theme="sakura"] .aurora-orb.orb-1 { background: radial-gradient(circle, rgba(249, 168, 212, 0.48), transparent 72%); }
@@ -672,7 +676,7 @@
       height: 36px;
       padding: 0 12px;
       border-radius: 999px;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
       color: var(--accent-fg);
       font-size: 0.78rem;
       font-weight: 800;
@@ -783,16 +787,16 @@
     }
 
     [data-zone="hero"]         { --zone-rgb: var(--accent-rgb); }
-    [data-zone="full"]         { --zone-rgb: 16, 185, 129; }
-    [data-zone="min"]          { --zone-rgb: 245, 158, 11; }
-    [data-zone="paid"]         { --zone-rgb: 100, 116, 139; --zone-k: 0.7; }
-    [data-zone="cards"]        { --zone-rgb: 56, 189, 248; }
-    [data-zone="installments"] { --zone-rgb: 168, 85, 247; }
-    [data-zone="chart"]        { --zone-rgb: 99, 102, 241; }
+    [data-zone="full"]         { --zone-rgb: var(--accent-rgb); }
+    [data-zone="min"]          { --zone-rgb: 226, 167, 75; }
+    [data-zone="paid"]         { --zone-rgb: 100, 116, 139; --zone-k: 0.65; }
+    [data-zone="cards"]        { --zone-rgb: 126, 168, 232; }
+    [data-zone="installments"] { --zone-rgb: 212, 175, 106; }
+    [data-zone="chart"]        { --zone-rgb: 148, 163, 184; }
     [data-zone="templates"]    { --zone-rgb: var(--accent-rgb); }
-    [data-zone="archive"]      { --zone-rgb: 148, 163, 184; --zone-k: 0.7; }
-    [data-zone="theme"]        { --zone-rgb: 217, 70, 239; }
-    [data-zone="data"]         { --zone-rgb: 20, 184, 166; }
+    [data-zone="archive"]      { --zone-rgb: 148, 163, 184; --zone-k: 0.65; }
+    [data-zone="theme"]        { --zone-rgb: 196, 164, 120; }
+    [data-zone="data"]         { --zone-rgb: 148, 163, 184; }
 
     .card[data-zone],
     .hero-card[data-zone] {
@@ -866,7 +870,7 @@
     }
     .btn:active { transform: scale(0.96); }
     .btn-emerald {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
       color: var(--accent-fg);
       box-shadow: 0 5px 16px var(--accent-glow);
     }
@@ -927,8 +931,8 @@
       gap: 3px;
     }
     .hstat.is-accent {
-      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0.05));
-      border-color: rgba(var(--accent-rgb), 0.38);
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.13), rgba(var(--accent-rgb), 0.03));
+      border-color: rgba(var(--accent-rgb), 0.32);
     }
     .hstat.is-deficit {
       background: var(--danger-soft);
@@ -958,7 +962,7 @@
       color: var(--muted);
       margin-left: 2px;
     }
-    .hstat-val.tone-ok { color: var(--accent); }
+    .hstat-val.tone-ok { color: var(--positive); }
     .hstat-val.tone-neg { color: var(--danger); }
     .hstat-val.tone-amber { color: var(--amber); }
 
@@ -1039,7 +1043,7 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #10b981, #34d399);
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
       transition: width 0.28s var(--ease-out), background 0.24s ease;
       forced-color-adjust: none;
     }
@@ -1171,14 +1175,14 @@
 
     #billListCard {
       padding: 16px 14px;
-      border-color: rgba(16, 185, 129, 0.36);
-      border-color: color-mix(in srgb, var(--accent) 36%, var(--border));
-      box-shadow: 0 12px 30px -14px rgba(2, 6, 23, 0.48), 0 0 0 1px rgba(16, 185, 129, 0.12);
-      box-shadow: 0 12px 30px -14px rgba(2, 6, 23, 0.48), 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+      border-color: rgba(212, 175, 106, 0.28);
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+      box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(212, 175, 106, 0.10);
+      box-shadow: 0 16px 38px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
     }
     html[data-theme-mode="light"] #billListCard {
-      box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(5, 150, 105, 0.16);
-      box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.14), 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+      box-shadow: 0 12px 28px -12px rgba(22, 21, 19, 0.12), 0 0 0 1px rgba(154, 114, 40, 0.14);
+      box-shadow: 0 12px 28px -12px rgba(22, 21, 19, 0.12), 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
     }
     #billListCard .group-head {
       margin-bottom: 12px;
@@ -1191,10 +1195,10 @@
       letter-spacing: -0.01em;
     }
     #billListCard #billsOpenCount {
-      background: rgba(16, 185, 129, 0.16);
-      background: color-mix(in srgb, var(--accent) 16%, var(--surface-soft));
-      border-color: rgba(16, 185, 129, 0.36);
-      border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+      background: rgba(212, 175, 106, 0.14);
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface-soft));
+      border-color: rgba(212, 175, 106, 0.32);
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
       color: var(--accent);
     }
     #billListCard .group-subtotal {
@@ -1229,6 +1233,81 @@
     .bill-item.is-skipped {
       opacity: 0.55;
       border-style: dashed;
+    }
+    .bill-item.is-type-variable {
+      background: var(--surface);
+      border-color: rgba(22, 21, 19, 0.09);
+    }
+    html[data-theme-mode="dark"] .bill-item.is-type-variable {
+      background: rgba(23, 28, 41, 0.78);
+      border-color: rgba(203, 213, 225, 0.11);
+    }
+    .bill-item.is-type-fixed {
+      background: #faf4e8;
+      background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+      border-color: rgba(154, 114, 40, 0.28);
+      border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+    }
+    .bill-item.is-type-fixed:hover {
+      border-color: color-mix(in srgb, var(--accent) 46%, var(--border));
+    }
+    html[data-theme-mode="dark"] .bill-item.is-type-fixed {
+      background: #1d1914;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 13%, #171410), color-mix(in srgb, var(--accent) 5%, var(--surface)));
+      border-color: rgba(212, 175, 106, 0.30);
+      border-color: color-mix(in srgb, var(--accent) 32%, var(--border));
+    }
+    html[data-theme-mode="dark"] .bill-item.is-type-fixed:hover {
+      border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+    }
+    .bill-type-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 3px 1px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: var(--text-secondary);
+    }
+    .bill-type-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .bill-type-head.is-variable .bill-type-dot {
+      background: #94a3b8;
+    }
+    .bill-type-head.is-fixed {
+      color: var(--accent);
+    }
+    html[data-theme-mode="dark"] .bill-type-head.is-fixed {
+      color: var(--accent-2);
+    }
+    .bill-type-head.is-fixed .bill-type-dot {
+      background: var(--accent);
+    }
+    .bill-type-cnt {
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .bill-type-head.is-fixed .bill-type-cnt {
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface-soft));
+      border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+      color: var(--accent);
+    }
+    .bill-type-divider {
+      height: 0;
+      margin: 7px 4px 5px;
+      border-top: 1px dashed var(--border-strong);
+      opacity: 0.72;
     }
     .bill-row-main {
       display: flex;
@@ -1281,7 +1360,7 @@
       position: absolute;
       inset: -4px;
       border-radius: 11px;
-      border: 2px solid #10b981;
+      border: 2px solid var(--positive);
       opacity: 0;
       pointer-events: none;
       animation: chkBurst 0.38s var(--ease-out) forwards;
@@ -1301,13 +1380,23 @@
     }
     .check-btn:active .check-box { transform: scale(0.88); }
     .check-box {
-      border-color: rgba(16, 185, 129, 0.72);
-      background: rgba(16, 185, 129, 0.06);
+      border-color: rgba(22, 21, 19, 0.24);
+      background: rgba(22, 21, 19, 0.02);
+    }
+    html[data-theme-mode="dark"] .check-box {
+      border-color: rgba(203, 213, 225, 0.34);
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .check-btn:hover .check-box {
+      border-color: var(--accent);
     }
     .check-btn.is-checked .check-box {
-      background: #10b981;
-      border-color: #10b981;
+      background: var(--positive);
+      border-color: var(--positive);
       color: #ffffff;
+    }
+    html[data-theme-mode="dark"] .check-btn.is-checked .check-box {
+      color: #06281c;
     }
     .check-btn.is-pending .check-box {
       border-style: dashed;
@@ -1385,6 +1474,24 @@
       transition: transform 0.1s var(--ease-out), filter 0.14s ease;
     }
     button.mini-chip:active { transform: scale(0.95); }
+    .bill-remark {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      opacity: 0.86;
+      line-height: 1.32;
+      margin-top: 1px;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .bill-remark::before {
+      content: '• ';
+      color: var(--accent);
+      font-weight: 800;
+    }
 
     .bill-right {
       display: flex;
@@ -1435,8 +1542,8 @@
     .bill-edit-icon:hover { background: var(--surface); color: var(--text); }
     .bill-edit-icon:disabled { opacity: 0.28; pointer-events: none; cursor: default; }
     .bill-edit-icon.is-copied {
-      color: #10b981;
-      background: rgba(16, 185, 129, 0.14);
+      color: var(--positive);
+      background: var(--positive-soft);
       animation: copyPop 0.22s var(--ease-nav-spring);
     }
     @keyframes copyPop {
@@ -1465,8 +1572,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      border: 1px solid rgba(var(--accent-rgb), 0.45);
-      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.40);
+      background: rgba(var(--accent-rgb), 0.10);
       color: var(--accent);
       transition: transform 0.12s var(--ease-out), filter 0.14s ease;
     }
@@ -1482,9 +1589,9 @@
       border-radius: var(--radius-md);
       font-size: 0.82rem;
       font-weight: 800;
-      background: #d1fae5;
-      border: 1.5px solid #10b981;
-      color: #065f46;
+      background: #f5ebd6;
+      border: 1.5px solid #9a7228;
+      color: #4d360d;
       box-shadow: var(--shadow-sm);
       display: inline-flex;
       align-items: center;
@@ -1493,7 +1600,7 @@
     }
     .rollover-box-btn:hover,
     .rollover-box-btn:active {
-      background: #a7f3d0;
+      background: #ebdcba;
     }
     .rollover-box-btn:active { transform: scale(0.96); }
     html[data-theme="matcha"] .rollover-box-btn {
@@ -1531,14 +1638,14 @@
       background: color-mix(in srgb, var(--accent) 26%, var(--surface));
     }
     html[data-theme-mode="dark"] .rollover-box-btn {
-      background: #14362d;
-      border-color: rgba(52, 211, 153, 0.55);
-      color: #d1fae5;
+      background: #2b2316;
+      border-color: rgba(212, 175, 106, 0.56);
+      color: #f5e4be;
     }
     html[data-theme-mode="dark"] .rollover-box-btn:hover,
     html[data-theme-mode="dark"] .rollover-box-btn:active {
-      background: #1b473b;
-      border-color: rgba(52, 211, 153, 0.78);
+      background: #372c1c;
+      border-color: rgba(212, 175, 106, 0.78);
     }
     html[data-theme="carbon"] .rollover-box-btn {
       background: #382914;
@@ -1619,16 +1726,16 @@
       position: relative;
       border-radius: 18px;
       padding: 14px;
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: linear-gradient(135deg, #1b1e28 0%, #0d0f15 62%, #1d1711 100%);
+      border: 1px solid rgba(212, 175, 106, 0.28);
       color: #f8fafc;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
       overflow: hidden;
       transform-style: preserve-3d;
       transition: transform 0.18s var(--ease-out);
     }
     html[data-theme-mode="light"] .cc-card {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
+      background: linear-gradient(135deg, #1f222c 0%, #0e1017 65%, #231b12 100%);
     }
     .cc-card::before {
       content: '';
@@ -1769,15 +1876,15 @@
       border-color: rgba(245, 158, 11, 0.28);
     }
     .month-reminder-card .rem-actions .btn-emerald {
-      background: rgba(16, 185, 129, 0.14);
-      color: #065f46;
-      border: 1px solid rgba(16, 185, 129, 0.36);
+      background: rgba(var(--accent-rgb), 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), 0.36);
       box-shadow: none;
     }
     html[data-theme-mode="dark"] .month-reminder-card .rem-actions .btn-emerald {
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border-color: rgba(52, 211, 153, 0.38);
+      background: rgba(var(--accent-rgb), 0.15);
+      color: var(--accent-2);
+      border-color: rgba(var(--accent-rgb), 0.40);
     }
     .rem-item {
       padding: 10px 11px;
@@ -1927,8 +2034,8 @@
       gap: 4px 8px;
       padding: 5px 8px;
       border-radius: 8px;
-      background: rgba(168, 85, 247, 0.08);
-      border: 1px solid rgba(168, 85, 247, 0.24);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 106, 0.24);
       font-size: 0.71rem;
       font-weight: 700;
       color: var(--text-secondary);
@@ -1937,15 +2044,15 @@
       transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s var(--ease-out);
     }
     .bill-linked-inst:hover {
-      background: rgba(168, 85, 247, 0.14);
-      border-color: rgba(168, 85, 247, 0.42);
+      background: rgba(212, 175, 106, 0.10);
+      border-color: rgba(212, 175, 106, 0.42);
     }
     .bill-linked-inst:active {
       transform: scale(0.99);
     }
     html[data-theme-mode="light"] .bill-linked-inst {
-      background: rgba(168, 85, 247, 0.06);
-      border-color: rgba(147, 51, 234, 0.22);
+      background: rgba(154, 114, 40, 0.06);
+      border-color: rgba(154, 114, 40, 0.22);
     }
     .bill-linked-inst-name {
       flex: 1 1 150px;
@@ -2883,7 +2990,7 @@
       from { stroke-dashoffset: 0; }
       to { stroke-dashoffset: 56.55; }
     }
-    .toast-item.ok { border-color: rgba(16, 185, 129, 0.55); color: #d1fae5; }
+    .toast-item.ok { border-color: rgba(var(--accent-rgb), 0.52); color: #f5e4be; }
     .toast-item.err { border-color: rgba(248, 113, 113, 0.65); color: #fecaca; }
     .toast-item.leaving { opacity: 0; transform: translateY(8px) scale(0.95); transition: opacity 0.16s ease, transform 0.16s ease; }
     .toast-undo-btn {
@@ -3377,7 +3484,7 @@
             <button class="accordion-header" id="themeCardToggleBtn" type="button" aria-expanded="false">
               <div class="acc-title-wrap">
                 <span class="acc-title">ธีมและการแสดงผล</span>
-                <span class="acc-sub" id="settingsThemeSummary">ธีม: Dark • แถบ: สไตล์ B • เอฟเฟกต์: เต็ม</span>
+                <span class="acc-sub" id="settingsThemeSummary">ธีม: Obsidian Gold • แถบ: สไตล์ B • เอฟเฟกต์: เต็ม</span>
               </div>
               <span class="acc-chevron" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
@@ -3389,15 +3496,15 @@
                   <div class="theme-group-lbl">มาตรฐาน &amp; โทนมืด</div>
                   <div class="theme-picker-grid">
                     <button type="button" class="theme-swatch-card" data-theme-pick="dark" aria-pressed="true">
-                      <span class="ts-dots" style="--sw-bg:#0f172a;--sw-card:#18233c;--sw-acc:#10b981;"><span class="ts-card"><span class="ts-accent"></span></span></span>
-                      <span class="ts-meta"><span class="ts-name">Dark</span><span class="ts-desc">น้ำเงินเข้มค่าเริ่มต้น</span></span>
+                      <span class="ts-dots" style="--sw-bg:#0b0d12;--sw-card:#131720;--sw-acc:#d4af6a;"><span class="ts-card"><span class="ts-accent"></span></span></span>
+                      <span class="ts-meta"><span class="ts-name">Obsidian Gold</span><span class="ts-desc">ดำออบซิเดียนตัดทองหรู</span></span>
                     </button>
                     <button type="button" class="theme-swatch-card" data-theme-pick="light" aria-pressed="false">
-                      <span class="ts-dots" style="--sw-bg:#f1f5f9;--sw-card:#ffffff;--sw-acc:#059669;"><span class="ts-card"><span class="ts-accent"></span></span></span>
-                      <span class="ts-meta"><span class="ts-name">Light</span><span class="ts-desc">สว่างสบายตา</span></span>
+                      <span class="ts-dots" style="--sw-bg:#f6f4ef;--sw-card:#ffffff;--sw-acc:#9a7228;"><span class="ts-card"><span class="ts-accent"></span></span></span>
+                      <span class="ts-meta"><span class="ts-name">Ivory Gold</span><span class="ts-desc">งาช้างสว่างตัดทอง</span></span>
                     </button>
                     <button type="button" class="theme-swatch-card" data-theme-pick="amoled" aria-pressed="false">
-                      <span class="ts-dots" style="--sw-bg:#000000;--sw-card:#111318;--sw-acc:#10b981;"><span class="ts-card"><span class="ts-accent"></span></span></span>
+                      <span class="ts-dots" style="--sw-bg:#000000;--sw-card:#0e1015;--sw-acc:#d4af6a;"><span class="ts-card"><span class="ts-accent"></span></span></span>
                       <span class="ts-meta"><span class="ts-name">OLED Black</span><span class="ts-desc">ดำสนิทประหยัดแบต</span></span>
                     </button>
                     <button type="button" class="theme-swatch-card" data-theme-pick="carbon" aria-pressed="false">
@@ -3602,6 +3709,12 @@
         </div>
       </div>
       <div class="chip-row" id="amountSheetChips"></div>
+      <div class="field" id="amountRemarkWrap">
+        <label for="f_amountRemark">หมายเหตุ / Remark (ไม่บังคับ)</label>
+        <div class="input-wrap">
+          <input id="f_amountRemark" type="text" maxlength="120" placeholder="เช่น รวมค่าซ่อม, จ่ายผ่านแอป, หักส่วนลด..." />
+        </div>
+      </div>
       <div id="amountSheetDeltaPreview" class="acc-sub tabular" style="min-height:16px;"></div>
       <div class="sheet-actions">
         <button type="button" class="btn btn-soft" id="amountSheetCancelBtn">ยกเลิก</button>
@@ -3903,9 +4016,9 @@
     <div class="settings-divider" style="margin:7px 0;"></div>
     <div class="tp-group-lbl">เปลี่ยนธีมเร็ว</div>
     <div class="tp-grid">
-      <button type="button" class="tp-item" data-theme-pick="dark"><span class="tp-dot" style="--sw-bg:#0f172a;--sw-acc:#10b981;"></span><span>Dark</span></button>
-      <button type="button" class="tp-item" data-theme-pick="light"><span class="tp-dot" style="--sw-bg:#f1f5f9;--sw-acc:#059669;"></span><span>Light</span></button>
-      <button type="button" class="tp-item" data-theme-pick="amoled"><span class="tp-dot" style="--sw-bg:#000000;--sw-acc:#10b981;"></span><span>OLED</span></button>
+      <button type="button" class="tp-item" data-theme-pick="dark"><span class="tp-dot" style="--sw-bg:#0b0d12;--sw-acc:#d4af6a;"></span><span>Obsidian</span></button>
+      <button type="button" class="tp-item" data-theme-pick="light"><span class="tp-dot" style="--sw-bg:#f6f4ef;--sw-acc:#9a7228;"></span><span>Ivory</span></button>
+      <button type="button" class="tp-item" data-theme-pick="amoled"><span class="tp-dot" style="--sw-bg:#000000;--sw-acc:#d4af6a;"></span><span>OLED</span></button>
       <button type="button" class="tp-item" data-theme-pick="carbon"><span class="tp-dot" style="--sw-bg:#141416;--sw-acc:#f59e0b;"></span><span>Carbon</span></button>
       <button type="button" class="tp-item" data-theme-pick="matcha"><span class="tp-dot" style="--sw-bg:#eef7f2;--sw-acc:#10b981;"></span><span>Matcha</span></button>
       <button type="button" class="tp-item" data-theme-pick="lavender"><span class="tp-dot" style="--sw-bg:#f3f0ff;--sw-acc:#7c3aed;"></span><span>Lavender</span></button>
@@ -3947,8 +4060,8 @@
     const MONTH_KEY_RE = /^(\d{4})-(0[1-9]|1[0-2])$/;
 
     const THEME_META = {
-      dark:     { mode: 'dark',  color: '#0f172a', label: 'Dark' },
-      light:    { mode: 'light', color: '#f1f5f9', label: 'Light' },
+      dark:     { mode: 'dark',  color: '#0b0d12', label: 'Obsidian Gold' },
+      light:    { mode: 'light', color: '#f6f4ef', label: 'Ivory Gold' },
       amoled:   { mode: 'dark',  color: '#000000', label: 'OLED Black' },
       carbon:   { mode: 'dark',  color: '#141416', label: 'Carbon Amber' },
       matcha:   { mode: 'light', color: '#eef7f2', label: 'Matcha' },
@@ -4204,16 +4317,19 @@
               } else if (status === 'unpaid' || status === 'skipped') {
                 paidAmount = 0;
               }
+              const instTotal = normalizePosInt(it.installmentTotal);
+              const instNo = instTotal ? Math.min(instTotal, normalizePosInt(it.installmentNo) || 1) : null;
               items.push({
                 id,
                 templateId: (typeof it.templateId === 'string' && it.templateId.trim()) ? it.templateId.trim() : null,
                 nameSnapshot: (typeof it.nameSnapshot === 'string' && it.nameSnapshot.trim()) ? it.nameSnapshot.trim().slice(0, 80) : 'รายการไม่ระบุชื่อ',
                 subtitleSnapshot: (typeof it.subtitleSnapshot === 'string') ? it.subtitleSnapshot.trim().slice(0, 80) : '',
+                remark: (typeof it.remark === 'string') ? it.remark.trim().slice(0, 120) : '',
                 groupSnapshot: 'full',
                 cardIdSnapshot: (typeof it.cardIdSnapshot === 'string' && it.cardIdSnapshot.trim()) ? it.cardIdSnapshot.trim() : null,
                 amountTypeSnapshot,
-                installmentNo: normalizePosInt(it.installmentNo),
-                installmentTotal: normalizePosInt(it.installmentTotal),
+                installmentNo: instNo,
+                installmentTotal: instTotal,
                 prevAmount,
                 amount,
                 payMode: 'full',
@@ -4466,6 +4582,9 @@
 
     function resolveInstallmentLinkLabel(inst, st = state) {
       if (!inst) return '';
+      if (inst.linkedLabel && inst.linkedLabel.trim()) {
+        return inst.linkedLabel.trim().replace(/\s+/g, ' ');
+      }
       if (inst.linkedCardId) {
         const card = (st && Array.isArray(st.cards) ? st.cards : []).find(c => c.id === inst.linkedCardId);
         if (card && card.name && card.name.trim()) {
@@ -4476,9 +4595,6 @@
       if (inst.linkedTemplateId) {
         const tpl = (st && Array.isArray(st.templates) ? st.templates : []).find(t => t.id === inst.linkedTemplateId);
         if (tpl && tpl.name && tpl.name.trim()) return tpl.name.trim().replace(/\s+/g, ' ');
-      }
-      if (inst.linkedLabel && inst.linkedLabel.trim()) {
-        return inst.linkedLabel.trim().replace(/\s+/g, ' ');
       }
       return '';
     }
@@ -4660,7 +4776,10 @@
         let instNo = null;
         if (t.installmentTotal) {
           instNo = (prior && prior.item.installmentNo) ? prior.item.installmentNo + 1 : 1;
-          if (instNo > t.installmentTotal) return; // omit past installmentTotal
+          if (instNo > t.installmentTotal) {
+            t.isActive = false;
+            return; // auto-archive completed installment template
+          }
         }
         let prevAmount = null;
         let amount = null;
@@ -4683,6 +4802,7 @@
           templateId: t.id,
           nameSnapshot: t.name,
           subtitleSnapshot: t.subtitle,
+          remark: '',
           groupSnapshot: t.group,
           cardIdSnapshot: t.cardId,
           amountTypeSnapshot: t.amountType,
@@ -4740,7 +4860,7 @@
 
       const tpls = [
         { id: 'demo_t1', name: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitle: 'จ่ายคงที่ทุกเดือน', group: 'full', amountType: 'fixed', defaultAmount: 6500.00, cardId: null, installmentTotal: null, order: 0, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t2', name: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitle: 'ยอดเปลี่ยนทุกเดือน', group: 'full', amountType: 'variable', defaultAmount: null, cardId: null, installmentTotal: null, order: 1, isActive: true, isOneTimeMonth: null },
+        { id: 'demo_t2', name: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitle: '', group: 'full', amountType: 'variable', defaultAmount: null, cardId: null, installmentTotal: null, order: 1, isActive: true, isOneTimeMonth: null },
         { id: 'demo_t3', name: 'ผ่อนมือถือ (ตัวอย่าง)', subtitle: 'ตัดผ่านบัตร A', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: 10, order: 2, isActive: true, isOneTimeMonth: null },
         { id: 'demo_t4', name: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitle: 'งวดสุดท้ายแล้ว', group: 'full', amountType: 'fixed', defaultAmount: 990.00, cardId: cardA.id, installmentTotal: 10, order: 3, isActive: true, isOneTimeMonth: null },
         { id: 'demo_t5', name: 'ใบแจ้งหนี้บัตร A', subtitle: 'ใบแจ้งหนี้รายเดือน', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: null, order: 4, isActive: true, isOneTimeMonth: null },
@@ -4794,7 +4914,7 @@
         budget: 25000, isClosed: true,
         items: [
           { id: 'd2_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 6500, shortfall: 0, status: 'paid' },
-          { id: 'd2_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: 'ยอดเปลี่ยนทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1420, amount: 1580.50, payMode: 'full', customAmount: null, paidAmount: 1580.50, shortfall: 0, status: 'paid' },
+          { id: 'd2_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1420, amount: 1580.50, payMode: 'full', customAmount: null, paidAmount: 1580.50, shortfall: 0, status: 'paid' },
           { id: 'd2_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 5, installmentTotal: 10, prevAmount: 3011, amount: 3011, payMode: 'full', customAmount: null, paidAmount: 3011, shortfall: 0, status: 'paid' },
           { id: 'd2_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 8, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
           { id: 'd2_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7500, amount: 8200, payMode: 'full', customAmount: null, paidAmount: 8200, shortfall: 0, status: 'paid' }
@@ -4805,7 +4925,7 @@
         budget: 25000, isClosed: true,
         items: [
           { id: 'd1_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 6500, shortfall: 0, status: 'paid' },
-          { id: 'd1_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: 'ยอดเปลี่ยนทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1580.50, amount: 1495.25, payMode: 'full', customAmount: null, paidAmount: 1495.25, shortfall: 0, status: 'paid' },
+          { id: 'd1_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1580.50, amount: 1495.25, payMode: 'full', customAmount: null, paidAmount: 1495.25, shortfall: 0, status: 'paid' },
           { id: 'd1_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 6, installmentTotal: 10, prevAmount: 3011, amount: 2937, payMode: 'full', customAmount: null, paidAmount: 2937, shortfall: 0, status: 'paid' },
           { id: 'd1_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 9, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
           { id: 'd1_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 8200, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 7913.80, shortfall: 0, status: 'paid' },
@@ -4817,7 +4937,7 @@
         budget: 25000, isClosed: false,
         items: [
           { id: 'd0_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
-          { id: 'd0_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: 'ยอดเปลี่ยนทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1495.25, amount: null, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'pending_amount' },
+          { id: 'd0_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1495.25, amount: null, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'pending_amount' },
           { id: 'd0_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 7, installmentTotal: 10, prevAmount: 2937, amount: 3011.00, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
           { id: 'd0_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'งวดสุดท้ายแล้ว', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 10, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
           { id: 'd0_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7913.80, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
@@ -4825,6 +4945,11 @@
         ]
       };
 
+      state = normalizeState(state);
+      pendingFinalArchive = null;
+      dismissedFinalBannerIds.clear();
+      backupReminderActive = false;
+      lastSelectedChartMonth = null;
       displayedRemainingS = null;
       saveState();
       renderAll();
@@ -4959,8 +5084,8 @@
       document.body.appendChild(canvas);
 
       const colors = palette === 'gold'
-        ? ['#f59e0b', '#fde047', '#10b981', '#ffffff']
-        : ['#10b981', '#34d399', '#38bdf8', '#fde047', '#ffffff'];
+        ? ['#d4af6a', '#f3dfb2', '#cbd5e1', '#ffffff']
+        : ['#d4af6a', '#f3dfb2', '#cbd5e1', '#34d399', '#ffffff'];
       const parts = Array.from({ length: 56 }, (_, i) => {
         const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
         const spd = 6.5 + Math.random() * 9;
@@ -5322,7 +5447,8 @@
       const isFinal = Boolean(it.installmentTotal && it.installmentNo === it.installmentTotal);
 
       let subChips = '';
-      if (it.subtitleSnapshot) subChips += `<span>${escapeHtml(it.subtitleSnapshot)}</span>`;
+      const cleanSub = (it.subtitleSnapshot || '').trim();
+      if (cleanSub && cleanSub !== 'ยอดเปลี่ยนทุกเดือน') subChips += `<span>${escapeHtml(cleanSub)}</span>`;
       if (card) subChips += `<span class="mini-chip is-card">•${escapeHtml(card.last4 || card.name.slice(0, 6))}</span>`;
       if (it.installmentTotal) {
         subChips += `<span class="mini-chip${isFinal ? ' is-final' : ''}">${it.installmentNo || 1}/${it.installmentTotal}${isFinal ? ' • งวดสุดท้าย' : ''}</span>`;
@@ -5344,7 +5470,7 @@
         if (it.prevAmount !== null && it.amount !== null) {
           const d = fmtDelta(it.amount, it.prevAmount);
           if (d.diffS !== 0) {
-            deltaHtml = `<span class="mini-chip ${d.diffS < 0 ? 'is-delta-down' : 'is-delta-up'} tabular">${d.text}</span>`;
+            deltaHtml = `<span class="mini-chip ${d.diffS < 0 ? 'is-delta-down' : 'is-delta-up'} money-sensitive tabular">${d.text}</span>`;
           }
         }
       }
@@ -5361,7 +5487,7 @@
           const headline = formatInstallmentHeadline(inst);
           return `
             <button type="button" class="bill-linked-inst" data-act="edit-inst" data-id="${escapeHtml(inst.id)}" title="แตะเพื่อแก้ไขหรือจัดการรายการผ่อน">
-              <span class="bill-linked-inst-name">↳ ${escapeHtml(headline)}</span>
+              <span class="bill-linked-inst-name">${escapeHtml(headline)}</span>
               <span class="bill-linked-inst-right">
                 <span class="money-sensitive tabular">${fmtMoney(inst.monthlyAmount, 2)} ฿</span>
                 ${!inst.includedInBill ? '<span class="mini-chip is-inst-separate">จ่ายแยก</span>' : ''}
@@ -5373,8 +5499,9 @@
         }).join('')}</div>`;
       }
 
+      const typeCls = it.amountTypeSnapshot === 'variable' ? 'is-type-variable' : 'is-type-fixed';
       return `
-        <article class="bill-item${isDone ? ' is-paid' : ''}${isSkipped ? ' is-skipped' : ''}" data-bill-id="${escapeHtml(it.id)}">
+        <article class="bill-item ${typeCls}${isDone ? ' is-paid' : ''}${isSkipped ? ' is-skipped' : ''}" data-bill-id="${escapeHtml(it.id)}">
           <div class="bill-row-main">
             ${isSkipped
               ? `<button type="button" class="check-btn" data-act="unskip" data-id="${escapeHtml(it.id)}" aria-label="ยกเลิกข้ามเดือนนี้"><span class="check-box">↺</span></button>`
@@ -5382,7 +5509,8 @@
             }
             <div class="bill-meta">
               <div class="bill-name">${escapeHtml(it.nameSnapshot)}</div>
-              <div class="bill-sub-row">${subChips}${deltaHtml}</div>
+              ${(subChips || deltaHtml) ? `<div class="bill-sub-row">${subChips}${deltaHtml}</div>` : ''}
+              ${it.remark ? `<div class="bill-remark" title="${escapeHtml(it.remark)}">${escapeHtml(it.remark)}</div>` : ''}
             </div>
             <div class="bill-right">
               <div class="bill-amt-line">
@@ -5512,9 +5640,27 @@
 
       document.getElementById('billsOpenCount').textContent = String(openItems.length);
       document.getElementById('billsOpenSubtotal').textContent = `${fmtMoney(fromSatang(openSubtotalS), 2)} ฿`;
-      document.getElementById('billItemsList').innerHTML = openItems.length
-        ? openItems.map(it => renderBillItemHtml(it, cardMap, linkedInstsMap)).join('')
-        : `<div class="acc-sub" style="text-align:center;padding:8px 0;">${isEmpty ? 'ยังไม่มีรายการ' : 'จ่ายครบหมดแล้ว ✓'}</div>`;
+      let openBillsHtml = '';
+      if (openItems.length) {
+        const variableOpenItems = openItems.filter(it => it.amountTypeSnapshot === 'variable');
+        const fixedOpenItems = openItems.filter(it => it.amountTypeSnapshot !== 'variable');
+        const parts = [];
+        if (variableOpenItems.length > 0) {
+          parts.push(`<div class="bill-type-head is-variable"><span class="bill-type-dot" aria-hidden="true"></span><span>ยอดเปลี่ยนทุกเดือน</span><span class="bill-type-cnt tabular">${variableOpenItems.length}</span></div>`);
+          parts.push(variableOpenItems.map(it => renderBillItemHtml(it, cardMap, linkedInstsMap)).join(''));
+        }
+        if (variableOpenItems.length > 0 && fixedOpenItems.length > 0) {
+          parts.push(`<div class="bill-type-divider" role="separator" aria-label="แบ่งรายการยอดเปลี่ยนทุกเดือนกับยอดคงที่"></div>`);
+        }
+        if (fixedOpenItems.length > 0) {
+          parts.push(`<div class="bill-type-head is-fixed"><span class="bill-type-dot" aria-hidden="true"></span><span>ยอดคงที่</span><span class="bill-type-cnt tabular">${fixedOpenItems.length}</span></div>`);
+          parts.push(fixedOpenItems.map(it => renderBillItemHtml(it, cardMap, linkedInstsMap)).join(''));
+        }
+        openBillsHtml = parts.join('');
+      } else {
+        openBillsHtml = `<div class="acc-sub" style="text-align:center;padding:8px 0;">${isEmpty ? 'ยังไม่มีรายการ' : 'จ่ายครบหมดแล้ว ✓'}</div>`;
+      }
+      document.getElementById('billItemsList').innerHTML = openBillsHtml;
 
       document.getElementById('billListCard').hidden = isEmpty;
       document.getElementById('monthPageFoot').hidden = isEmpty;
@@ -5577,7 +5723,7 @@
                     <span class="acc-chevron"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"/></svg></span>
                   </button>
                   <div class="accordion-body"><div class="accordion-inner"><div class="acc-content" style="border-top-color:rgba(255,255,255,0.16);">
-                    ${linked.map(it => `<div class="cc-acc-item"><span>${escapeHtml(it.nameSnapshot)}${it.installmentTotal ? ` (${it.installmentNo || 1}/${it.installmentTotal})` : ''}</span><span class="money-sensitive tabular">${it.amount === null ? 'รอระบุ' : fmtMoney(it.amount, 2) + ' ฿'}</span></div>`).join('')}
+                    ${linked.map((it, i) => `<div class="cc-acc-item" style="--stagger-i:${i};"><span>${escapeHtml(it.nameSnapshot)}${it.installmentTotal ? ` (${it.installmentNo || 1}/${it.installmentTotal})` : ''}</span><span class="money-sensitive tabular">${it.amount === null ? 'รอระบุ' : fmtMoney(it.amount, 2) + ' ฿'}</span></div>`).join('')}
                   </div></div></div>
                 </div>
               ` : ''}
@@ -5667,7 +5813,7 @@
             </div>
             <div class="goal-track"><div class="goal-fill${isFinal ? ' tone-tight' : ''}" style="width:${pct}%;"></div></div>
             <div class="inst-meta">
-              <span>${card ? `${escapeHtml(card.name)} •${escapeHtml(card.last4)}` : 'ไม่ผูกบัตร'}</span>
+              <span>${card ? `${escapeHtml(card.name)}${card.last4 ? ` •${escapeHtml(card.last4)}` : ''}` : 'ไม่ผูกบัตร'}</span>
               <span class="money-sensitive tabular">${curStr}${prevStr} ฿</span>
             </div>
             <div class="inst-foot">
@@ -5675,7 +5821,7 @@
               <div class="inst-actions">
                 <button type="button" class="btn btn-soft btn-sm btn-step" data-bill-inst-act="dec-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed || curNo <= 1) ? ' disabled' : ''} title="ลดงวด" aria-label="ลดงวด">-1</button>
                 <button type="button" class="btn btn-soft btn-sm btn-step" data-bill-inst-act="inc-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed || curNo >= tot) ? ' disabled' : ''} title="เพิ่มงวด" aria-label="เพิ่มงวด">+1</button>
-                <button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="edit-bill-inst" data-id="${escapeHtml(it.id)}">แก้ไข</button>
+                <button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="edit-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed && !it.templateId) ? ' disabled title="เดือนนี้ปิดรอบแล้ว"' : ''}>แก้ไข</button>
                 ${it.templateId ? `<button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="archive-bill-inst" data-id="${escapeHtml(it.id)}">เก็บเข้ากรุ</button>` : ''}
                 <button type="button" class="btn btn-danger-soft btn-sm" data-bill-inst-act="delete-bill-inst" data-id="${escapeHtml(it.id)}">ลบ</button>
               </div>
@@ -5855,8 +6001,8 @@
               <div class="tpl-meta">
                 <div class="tpl-name">${escapeHtml(t.name)}</div>
                 <div class="tpl-sub">
-                  <span>${t.amountType === 'variable' ? 'ยอดเปลี่ยน' : `คงที่ ${t.defaultAmount !== null ? fmtShortNum(t.defaultAmount) + ' ฿' : '-'}`}</span>
-                  ${card ? `<span>• •${escapeHtml(card.last4)}</span>` : ''}
+                  <span>${t.amountType === 'variable' ? 'ยอดเปลี่ยน' : `คงที่ <span class="money-sensitive tabular">${t.defaultAmount !== null ? fmtShortNum(t.defaultAmount) + ' ฿' : '-'}</span>`}</span>
+                  ${card ? `<span>• ${escapeHtml(card.last4 ? `•${card.last4}` : card.name)}</span>` : ''}
                   ${t.installmentTotal ? `<span>• ผ่อน ${t.installmentTotal} งวด</span>` : ''}
                 </div>
               </div>
@@ -6034,6 +6180,7 @@
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', finish);
             window.removeEventListener('pointercancel', finish);
+            window.removeEventListener('blur', finish);
             activeDrag = false;
 
             if (placeholder.parentNode === list) {
@@ -6050,9 +6197,16 @@
               .map(x => x.id);
             const changed = orderedIds.length === prevOrderIds.length && orderedIds.some((id, i) => id !== prevOrderIds[i]);
             if (changed) {
+              const orderedSet = new Set(orderedIds);
               orderedIds.forEach((id, idx) => {
                 const t = state.templates.find(x => x.id === id);
                 if (t) t.order = idx;
+              });
+              let tailIdx = orderedIds.length;
+              state.templates.forEach((t) => {
+                if (!orderedSet.has(t.id)) {
+                  t.order = tailIdx++;
+                }
               });
               state.templates.sort((a, b) => a.order - b.order);
               const orderMap = new Map(state.templates.map((t, i) => [t.id, i]));
@@ -6075,6 +6229,7 @@
           window.addEventListener('pointermove', onMove, { passive: false });
           window.addEventListener('pointerup', finish);
           window.addEventListener('pointercancel', finish);
+          window.addEventListener('blur', finish);
         };
       });
     }
@@ -6092,11 +6247,11 @@
       const order = ['month', 'overview', 'manage'];
       const valid = order.includes(tab) ? tab : 'month';
       const idx = order.indexOf(valid);
+      const prevIdx = lastTabIdx;
       lastTabIdx = idx;
       activeTab = valid;
 
       const indicator = document.getElementById('navIndicator');
-      const prevIdx = lastTabIdx;
       if (indicator) {
         indicator.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
         const fillEl = indicator.querySelector('.nav-indicator-fill');
@@ -6216,6 +6371,16 @@
       sel.innerHTML = opts.join('');
     }
 
+    function getOpenMonthForSync() {
+      const cur = state.months[state.activeMonthKey];
+      if (cur && !cur.isClosed) return cur;
+      const keys = getSortedMonthKeys(state).reverse();
+      for (const k of keys) {
+        if (state.months[k] && !state.months[k].isClosed) return state.months[k];
+      }
+      return null;
+    }
+
     function deleteTemplateWithCascade(tplId) {
       const idx = state.templates.findIndex(x => x.id === tplId);
       if (idx < 0) return;
@@ -6230,6 +6395,13 @@
           }
         }
       });
+      const unlinkedInsts = [];
+      (state.installments || []).forEach((inst) => {
+        if (inst && inst.linkedTemplateId === removed.id) {
+          unlinkedInsts.push(inst);
+          inst.linkedTemplateId = null;
+        }
+      });
       if (pendingFinalArchive && pendingFinalArchive.templateId === removed.id) {
         pendingFinalArchive = null;
       }
@@ -6242,6 +6414,9 @@
         onUndo: () => {
           const safeTplIdx = Math.min(Math.max(0, idx), state.templates.length);
           state.templates.splice(safeTplIdx, 0, removed);
+          unlinkedInsts.forEach((inst) => {
+            if (!inst.linkedTemplateId) inst.linkedTemplateId = removed.id;
+          });
           removedMonthItems
             .slice()
             .sort((a, b) => a.monthKey.localeCompare(b.monthKey) || a.index - b.index)
@@ -6336,17 +6511,18 @@
     function openEditTemplateSheet(tplId) {
       const t = state.templates.find(x => x.id === tplId);
       if (!t) return;
-      const curMonth = state.months[state.activeMonthKey];
-      const curItem = (curMonth && !curMonth.isClosed)
-        ? curMonth.items.find(x => x.templateId === t.id)
-        : null;
-      itemSheetCtx = { mode: 'edit-tpl', scope: 'permanent', amountType: t.amountType, tplId: t.id, itemId: null };
+      const openMonth = getOpenMonthForSync();
+      const curItem = openMonth ? openMonth.items.find(x => x.templateId === t.id) : null;
+      const initialAmt = t.amountType === 'fixed'
+        ? t.defaultAmount
+        : (curItem && curItem.amount !== null ? curItem.amount : null);
+      itemSheetCtx = { mode: 'edit-tpl', scope: 'permanent', amountType: t.amountType, tplId: t.id, itemId: null, initialAmt };
       document.getElementById('itemSheetTitle').textContent = 'แก้ไขแม่แบบ';
       document.getElementById('itemSheetSub').textContent = 'อัปเดตแม่แบบและซิงค์ชื่อ/งวดผ่อนในเดือนที่เปิดอยู่ (ไม่แตะเดือนเก่า)';
       document.getElementById('itemScopeWrap').hidden = true;
       document.getElementById('f_itemName').value = t.name;
       document.getElementById('f_itemSubtitle').value = t.subtitle || '';
-      document.getElementById('f_itemAmount').value = t.defaultAmount !== null ? fmtRawDecimal(t.defaultAmount) : '';
+      document.getElementById('f_itemAmount').value = initialAmt !== null ? fmtRawDecimal(initialAmt) : '';
       document.getElementById('f_instNo').value = (curItem && curItem.installmentNo) ? String(curItem.installmentNo) : '';
       document.getElementById('f_instTotal').value = t.installmentTotal || '';
       populateCardSelect(t.cardId || '');
@@ -6356,6 +6532,10 @@
 
     function openEditOneTimeItemSheet(itemId) {
       const month = state.months[state.activeMonthKey];
+      if (month && month.isClosed) {
+        showToast('เดือนนี้ปิดรอบแล้ว ไม่สามารถแก้ไขรายการได้', 'err');
+        return;
+      }
       const it = month && month.items.find(x => x.id === itemId);
       if (!it) return;
       itemSheetCtx = { mode: 'edit-item', scope: 'onetime', amountType: it.amountTypeSnapshot, tplId: null, itemId: it.id };
@@ -6372,12 +6552,47 @@
       openSheet('itemSheetPanel');
     }
 
+    function updateAmountDeltaPreview() {
+      const deltaPrev = document.getElementById('amountSheetDeltaPreview');
+      if (!deltaPrev) return;
+      if (!amountSheetCtx || amountSheetCtx.mode !== 'bill-amt') {
+        deltaPrev.hidden = true;
+        deltaPrev.textContent = '';
+        return;
+      }
+      const month = state.months[state.activeMonthKey];
+      const it = month && month.items.find(x => x.id === amountSheetCtx.id);
+      if (!it || it.prevAmount === null) {
+        deltaPrev.hidden = true;
+        deltaPrev.textContent = '';
+        return;
+      }
+      const raw = document.getElementById('f_amountValue').value;
+      const curVal = normalizeNullableMoney(raw);
+      if (curVal === null) {
+        deltaPrev.hidden = false;
+        deltaPrev.innerHTML = `ครั้งก่อน <span class="money-sensitive tabular">${fmtMoney(it.prevAmount, 2)} ฿</span>`;
+        return;
+      }
+      const d = fmtDelta(curVal, it.prevAmount);
+      deltaPrev.hidden = false;
+      if (d.diffS === 0) {
+        deltaPrev.textContent = 'เท่ากับยอดครั้งก่อน';
+      } else {
+        const cls = d.diffS < 0 ? 'color:var(--positive);' : 'color:var(--danger);';
+        deltaPrev.innerHTML = `เทียบครั้งก่อน: <strong class="money-sensitive tabular" style="${cls}">${d.text} ฿</strong>`;
+      }
+    }
+
     function openAmountSheet(mode, id) {
       const inp = document.getElementById('f_amountValue');
       const chips = document.getElementById('amountSheetChips');
       const deltaPrev = document.getElementById('amountSheetDeltaPreview');
+      const remarkWrap = document.getElementById('amountRemarkWrap');
+      const remarkInp = document.getElementById('f_amountRemark');
       chips.innerHTML = '';
       deltaPrev.textContent = '';
+      deltaPrev.hidden = true;
       amountSheetCtx = { mode, id };
 
       if (mode === 'card-bal') {
@@ -6387,6 +6602,8 @@
         document.getElementById('amountSheetSub').textContent = `${card.name}${card.last4 ? ` •${card.last4}` : ''}`;
         document.getElementById('amountSheetInputLbl').textContent = 'ยอดคงเหลือจริงตามแอปธนาคาร';
         inp.value = fmtRawDecimal(card.balance);
+        if (remarkWrap) remarkWrap.hidden = true;
+        if (remarkInp) remarkInp.value = '';
         openSheet('amountSheetPanel');
         setTimeout(() => inp.select(), 180);
         return;
@@ -6397,12 +6614,15 @@
       if (!it) return;
 
       document.getElementById('amountSheetTitle').textContent = 'แก้ไขยอด';
-      document.getElementById('amountSheetSub').textContent = `${it.nameSnapshot}${it.prevAmount !== null ? ` • ครั้งก่อน ${fmtMoney(it.prevAmount, 2)} ฿` : ''}`;
+      document.getElementById('amountSheetSub').innerHTML = `${escapeHtml(it.nameSnapshot)}${it.prevAmount !== null ? ` • ครั้งก่อน <span class="money-sensitive tabular">${fmtMoney(it.prevAmount, 2)} ฿</span>` : ''}`;
       document.getElementById('amountSheetInputLbl').textContent = 'ยอดบิลเดือนนี้';
       inp.value = it.amount !== null ? fmtRawDecimal(it.amount) : '';
+      if (remarkWrap) remarkWrap.hidden = false;
+      if (remarkInp) remarkInp.value = it.remark || '';
       if (it.prevAmount !== null) {
-        chips.innerHTML = `<button type="button" class="preset-chip" data-fill-amt="${fmtRawDecimal(it.prevAmount)}">ใช้ยอดครั้งก่อน (${fmtShortNum(it.prevAmount)})</button>`;
+        chips.innerHTML = `<button type="button" class="preset-chip" data-fill-amt="${fmtRawDecimal(it.prevAmount)}">ใช้ยอดครั้งก่อน (<span class="money-sensitive tabular">${fmtShortNum(it.prevAmount)}</span>)</button>`;
       }
+      updateAmountDeltaPreview();
       openSheet('amountSheetPanel');
       setTimeout(() => inp.focus(), 180);
     }
@@ -6591,10 +6811,12 @@
       const thumb = document.getElementById('rolloverSlideThumb');
       const fill = document.getElementById('rolloverSlideFill');
       const label = document.getElementById('rolloverSlideLabel');
-      let dragging = false, startX = 0, maxX = 0;
+      let dragging = false, startX = 0, maxX = 0, activePointerId = null;
 
       resetRolloverSlider = () => {
         dragging = false;
+        activePointerId = null;
+        thumb.classList.remove('is-ready');
         thumb.style.transition = 'transform 0.2s ease';
         fill.style.transition = 'width 0.2s ease';
         thumb.style.transform = 'translate3d(0,0,0)';
@@ -6603,17 +6825,19 @@
       };
 
       thumb.addEventListener('pointerdown', (e) => {
+        if (dragging) return;
         e.preventDefault();
         dragging = true;
+        activePointerId = e.pointerId;
         startX = e.clientX;
         maxX = Math.max(10, track.clientWidth - thumb.clientWidth - 8);
         thumb.style.transition = 'none';
         fill.style.transition = 'none';
-        thumb.setPointerCapture(e.pointerId);
+        try { thumb.setPointerCapture(e.pointerId); } catch (err) {}
       });
 
       thumb.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
+        if (!dragging || e.pointerId !== activePointerId) return;
         const x = Math.max(0, Math.min(maxX, e.clientX - startX));
         thumb.style.transform = `translate3d(${x}px,0,0)`;
         fill.style.width = `${x + thumb.clientWidth + 4}px`;
@@ -6622,8 +6846,9 @@
       });
 
       const finish = (e) => {
-        if (!dragging) return;
+        if (!dragging || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
         dragging = false;
+        activePointerId = null;
         thumb.classList.remove('is-ready');
         const x = Math.max(0, Math.min(maxX, e.clientX - startX));
         if (x >= maxX * 0.82) {
@@ -6635,7 +6860,9 @@
         }
       };
       thumb.addEventListener('pointerup', finish);
-      thumb.addEventListener('pointercancel', () => resetRolloverSlider());
+      thumb.addEventListener('pointercancel', (e) => {
+        if (e.pointerId === undefined || e.pointerId === activePointerId) resetRolloverSlider();
+      });
     }
 
     /* ============================================================
@@ -6670,6 +6897,9 @@
           const keepSeen = state.lastSeenUpdateVer;
           state = normalizeState(parsed);
           state.lastSeenUpdateVer = keepSeen;
+          pendingFinalArchive = null;
+          dismissedFinalBannerIds.clear();
+          lastSelectedChartMonth = null;
           displayedRemainingS = null;
           backupReminderActive = false;
           saveState();
@@ -6704,6 +6934,7 @@
       const idx = keys.indexOf(state.activeMonthKey);
       if (idx > 0) {
         state.activeMonthKey = keys[idx - 1];
+        pendingFinalArchive = null;
         displayedRemainingS = null;
         saveState();
         renderMonthView();
@@ -6714,6 +6945,7 @@
       const idx = keys.indexOf(state.activeMonthKey);
       if (idx >= 0 && idx < keys.length - 1) {
         state.activeMonthKey = keys[idx + 1];
+        pendingFinalArchive = null;
         displayedRemainingS = null;
         saveState();
         renderMonthView();
@@ -6815,7 +7047,7 @@
     // Empty State & Final Installment Banner buttons
     document.getElementById('emptyAddBtn').addEventListener('click', () => openAddItemSheet('permanent'));
     document.getElementById('emptyDemoBtn').addEventListener('click', () => loadDemoData());
-    document.getElementById('billListAddBtn').addEventListener('click', () => openAddItemSheet('permanent', 'full'));
+    document.getElementById('billListAddBtn').addEventListener('click', () => openAddItemSheet('permanent'));
     document.getElementById('monthRolloverBtn').addEventListener('click', () => openRolloverSheet());
     document.getElementById('manageAddTemplateBtn').addEventListener('click', () => openAddItemSheet('permanent'));
 
@@ -6893,6 +7125,7 @@
             templateId: null,
             nameSnapshot: r.title,
             subtitleSnapshot: r.note ? r.note.slice(0, 80) : fmtReminderDueText(r),
+            remark: '',
             groupSnapshot: 'full',
             cardIdSnapshot: null,
             amountTypeSnapshot: 'fixed',
@@ -6983,6 +7216,9 @@
           it.status = 'unpaid';
           it.paidAmount = 0;
           it.shortfall = 0;
+          if (pendingFinalArchive && it.templateId && pendingFinalArchive.templateId === it.templateId) {
+            pendingFinalArchive = null;
+          }
         } else {
           it.paidAmount = it.amount;
           it.shortfall = 0;
@@ -7068,6 +7304,7 @@
       } else if (act === 'archive') {
         const tpl = it.templateId ? state.templates.find(t => t.id === it.templateId) : null;
         if (!tpl) { showToast('รายการนี้ไม่มีแม่แบบประจำ (เพิ่มเฉพาะเดือนนี้)'); return; }
+        if (!tpl.isActive) { showToast(`"${tpl.name}" เก็บเข้ากรุไว้แล้ว`); closeAllSheets(); return; }
         tpl.isActive = false;
         saveState();
         closeAllSheets();
@@ -7105,20 +7342,31 @@
       const cardId = document.getElementById('f_itemCard').value || null;
       const instNo = normalizePosInt(document.getElementById('f_instNo').value);
       const instTotal = normalizePosInt(document.getElementById('f_instTotal').value);
+      if (instNo && !instTotal) {
+        showToast('กรุณาระบุจำนวนงวดทั้งหมดด้วย', 'err');
+        return;
+      }
+      if (instNo && instTotal && instNo > instTotal) {
+        showToast('งวดปัจจุบันต้องไม่เกินจำนวนงวดทั้งหมด', 'err');
+        return;
+      }
 
       if (itemSheetCtx.mode === 'edit-tpl') {
         const t = state.templates.find(x => x.id === itemSheetCtx.tplId);
         if (t) {
+          const prevInitialAmt = itemSheetCtx.initialAmt !== undefined ? itemSheetCtx.initialAmt : t.defaultAmount;
+          const amountChanged = (prevInitialAmt === null) !== (amt === null) ||
+            (prevInitialAmt !== null && amt !== null && toSatang(prevInitialAmt) !== toSatang(amt));
           t.name = name;
           t.subtitle = subtitle;
           t.group = 'full';
           t.amountType = itemSheetCtx.amountType;
-          t.defaultAmount = amt;
+          t.defaultAmount = itemSheetCtx.amountType === 'fixed' ? amt : null;
           t.cardId = cardId;
           t.installmentTotal = instTotal;
-          const curMonth = state.months[state.activeMonthKey];
-          if (curMonth && !curMonth.isClosed) {
-            curMonth.items.forEach((it) => {
+          Object.values(state.months || {}).forEach((m) => {
+            if (!m || m.isClosed || !Array.isArray(m.items)) return;
+            m.items.forEach((it) => {
               if (it.templateId === t.id) {
                 it.nameSnapshot = name;
                 it.subtitleSnapshot = subtitle;
@@ -7127,15 +7375,23 @@
                 it.amountTypeSnapshot = itemSheetCtx.amountType;
                 it.installmentTotal = instTotal;
                 it.installmentNo = instTotal ? Math.min(instTotal, instNo || it.installmentNo || 1) : null;
+                if (amountChanged && (it.status === 'unpaid' || it.status === 'pending_amount')) {
+                  it.amount = amt;
+                  it.status = amt === null ? 'pending_amount' : 'unpaid';
+                }
               }
             });
-          }
+          });
           saveState();
           showToast('อัปเดตแม่แบบแล้ว (ไม่กระทบเดือนเก่า)', 'ok');
         }
       } else if (itemSheetCtx.mode === 'edit-item') {
         const month = state.months[state.activeMonthKey];
-        const it = month && month.items.find(x => x.id === itemSheetCtx.itemId);
+        if (!month || month.isClosed) {
+          showToast('เดือนนี้ปิดรอบแล้ว ไม่สามารถแก้ไขรายการได้', 'err');
+          return;
+        }
+        const it = month.items.find(x => x.id === itemSheetCtx.itemId);
         if (it) {
           it.nameSnapshot = name;
           it.subtitleSnapshot = subtitle;
@@ -7163,9 +7419,33 @@
         }
       } else {
         const isOneTime = itemSheetCtx.scope === 'onetime';
-        let tplId = null;
-        if (!isOneTime) {
-          tplId = makeId('tpl');
+        if (isOneTime) {
+          const activeMonth = state.months[state.activeMonthKey];
+          if (!activeMonth || activeMonth.isClosed) {
+            showToast('เดือนนี้ปิดรอบแล้ว ไม่สามารถเพิ่มรายการเฉพาะเดือนนี้ได้', 'err');
+            return;
+          }
+          activeMonth.items.push({
+            id: makeId('it'),
+            templateId: null,
+            nameSnapshot: name,
+            subtitleSnapshot: subtitle,
+            remark: '',
+            groupSnapshot: 'full',
+            cardIdSnapshot: cardId,
+            amountTypeSnapshot: itemSheetCtx.amountType,
+            installmentNo: instTotal ? Math.min(instTotal, instNo || 1) : null,
+            installmentTotal: instTotal,
+            prevAmount: null,
+            amount: amt,
+            payMode: 'full',
+            customAmount: null,
+            paidAmount: 0,
+            shortfall: 0,
+            status: amt === null ? 'pending_amount' : 'unpaid'
+          });
+        } else {
+          const tplId = makeId('tpl');
           const maxOrder = state.templates.reduce((m, t) => Math.max(m, t.order), -1);
           state.templates.push({
             id: tplId,
@@ -7180,26 +7460,29 @@
             isActive: true,
             isOneTimeMonth: null
           });
+          Object.values(state.months || {}).forEach((m) => {
+            if (!m || m.isClosed || !Array.isArray(m.items)) return;
+            m.items.push({
+              id: makeId('it'),
+              templateId: tplId,
+              nameSnapshot: name,
+              subtitleSnapshot: subtitle,
+              remark: '',
+              groupSnapshot: 'full',
+              cardIdSnapshot: cardId,
+              amountTypeSnapshot: itemSheetCtx.amountType,
+              installmentNo: instTotal ? Math.min(instTotal, instNo || 1) : null,
+              installmentTotal: instTotal,
+              prevAmount: null,
+              amount: amt,
+              payMode: 'full',
+              customAmount: null,
+              paidAmount: 0,
+              shortfall: 0,
+              status: amt === null ? 'pending_amount' : 'unpaid'
+            });
+          });
         }
-        const month = state.months[state.activeMonthKey];
-        month.items.push({
-          id: makeId('it'),
-          templateId: tplId,
-          nameSnapshot: name,
-          subtitleSnapshot: subtitle,
-          groupSnapshot: 'full',
-          cardIdSnapshot: cardId,
-          amountTypeSnapshot: itemSheetCtx.amountType,
-          installmentNo: instTotal ? Math.min(instTotal, instNo || 1) : null,
-          installmentTotal: instTotal,
-          prevAmount: null,
-          amount: amt,
-          payMode: 'full',
-          customAmount: null,
-          paidAmount: 0,
-          shortfall: 0,
-          status: amt === null ? 'pending_amount' : 'unpaid'
-        });
         saveState();
         showToast(isOneTime ? 'เพิ่มรายการเฉพาะเดือนนี้แล้ว' : 'เพิ่มรายการถาวรแล้ว', 'ok');
       }
@@ -7209,10 +7492,12 @@
 
     // Amount / Card Balance Sheet Events
     document.getElementById('amountSheetCancelBtn').addEventListener('click', () => closeAllSheets());
+    document.getElementById('f_amountValue').addEventListener('input', updateAmountDeltaPreview);
     document.getElementById('amountSheetChips').addEventListener('click', (e) => {
       const fillBtn = e.target.closest('[data-fill-amt]');
       if (fillBtn) {
         document.getElementById('f_amountValue').value = fillBtn.dataset.fillAmt;
+        updateAmountDeltaPreview();
       }
     });
     document.getElementById('amountSheetForm').addEventListener('submit', (e) => {
@@ -7232,6 +7517,8 @@
         const it = month && month.items.find(x => x.id === amountSheetCtx.id);
         if (it) {
           it.amount = val;
+          const remarkInp = document.getElementById('f_amountRemark');
+          it.remark = remarkInp ? remarkInp.value.trim().slice(0, 120) : (it.remark || '');
           it.payMode = 'full';
           it.customAmount = null;
           it.shortfall = 0;
@@ -7254,14 +7541,26 @@
     document.getElementById('quickFillForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const month = state.months[state.activeMonthKey];
+      if (!month) return;
       let updated = 0;
       document.querySelectorAll('#quickFillList [data-qf-id]').forEach((inp) => {
-        if (inp.value === '') return;
+        const raw = inp.value.trim();
+        if (raw === '' || !Number.isFinite(Number(raw))) return;
         const it = month.items.find(x => x.id === inp.dataset.qfId);
         if (!it) return;
-        it.amount = roundMoney(safeNonNegNum(inp.value, 0));
-        if (it.status === 'pending_amount') it.status = 'unpaid';
-        updated += 1;
+        const newAmt = roundMoney(safeNonNegNum(raw, 0));
+        const changed = it.amount === null || toSatang(it.amount) !== toSatang(newAmt);
+        it.amount = newAmt;
+        it.payMode = 'full';
+        it.customAmount = null;
+        it.shortfall = 0;
+        if (it.status === 'pending_amount') {
+          it.status = 'unpaid';
+        } else if (it.status === 'paid' || it.status === 'partial') {
+          it.status = 'paid';
+          it.paidAmount = newAmt;
+        }
+        if (changed) updated += 1;
       });
       saveState();
       closeAllSheets();
@@ -7416,6 +7715,7 @@
         const mk = barCol.dataset.chartMonth;
         if (lastSelectedChartMonth === mk) {
           state.activeMonthKey = mk;
+          pendingFinalArchive = null;
           displayedRemainingS = null;
           saveState();
           switchTab('month', true);
@@ -7425,10 +7725,18 @@
         }
       }
     });
+    document.getElementById('historyBarChart').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const barCol = e.target.closest('[data-chart-month]');
+      if (!barCol) return;
+      e.preventDefault();
+      barCol.click();
+    });
     document.getElementById('chartJumpMonthBtn').addEventListener('click', (e) => {
       const mk = e.currentTarget.dataset.jumpMonth;
       if (!mk) return;
       state.activeMonthKey = mk;
+      pendingFinalArchive = null;
       displayedRemainingS = null;
       saveState();
       switchTab('month', true);
@@ -7605,7 +7913,12 @@
       const name = document.getElementById('f_instName').value.trim();
       if (!name) return;
       const totalNo = normalizePosInt(document.getElementById('f_instTotalNo').value) || 1;
-      const currentNo = Math.min(totalNo, normalizePosInt(document.getElementById('f_instCurNo').value) || 1);
+      const rawCurNo = normalizePosInt(document.getElementById('f_instCurNo').value) || 1;
+      if (rawCurNo > totalNo) {
+        showToast('งวดปัจจุบันต้องไม่เกินจำนวนงวดทั้งหมด', 'err');
+        return;
+      }
+      const currentNo = rawCurNo;
       const monthlyAmount = roundMoney(safeNonNegNum(document.getElementById('f_instMonthlyAmt').value, 0));
       const linkVal = document.getElementById('f_instLink').value || '';
       let linkedCardId = null;
@@ -7673,7 +7986,9 @@
       state = createInitialState();
       state.theme = keepTheme; state.navStyle = keepNav; state.fxLevel = keepFx;
       pendingFinalArchive = null;
+      dismissedFinalBannerIds.clear();
       backupReminderActive = false;
+      lastSelectedChartMonth = null;
       displayedRemainingS = null;
       saveState();
       renderAll();
@@ -7741,9 +8056,16 @@
        ============================================================ */
     initRolloverSlider();
     initSheetDragDismiss();
-    applyTheme(state.theme, false);
-    applyNavStyle(state.navStyle, false);
-    applyFxLevel(state.fxLevel, false);
+    const bootParams = new URLSearchParams(location.search);
+    const bootThemeParam = bootParams.get('theme');
+    const bootStyleParam = bootParams.get('style');
+    const bootFxParam = bootParams.get('fx');
+    const initTheme = (bootThemeParam && Object.prototype.hasOwnProperty.call(THEME_META, bootThemeParam)) ? bootThemeParam : state.theme;
+    const initNavStyle = (bootStyleParam === 'classic' || bootStyleParam === 'B' || bootStyleParam === 'C') ? bootStyleParam : state.navStyle;
+    const initFxLevel = (bootFxParam === 'full' || bootFxParam === 'lite' || bootFxParam === 'off') ? bootFxParam : state.fxLevel;
+    applyTheme(initTheme, false);
+    applyNavStyle(initNavStyle, false);
+    applyFxLevel(initFxLevel, false);
     applyPrivacyMode(state.privacyMode, false);
     syncInstallUI();
 

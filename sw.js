@@ -1,7 +1,7 @@
 /* sw.js | Service Worker | Offline Cache (Sub-Path Safe for GitHub Pages) */
 'use strict';
 
-const CACHE_NAME = 'monthly-bills-pwa-v1.2';
+const CACHE_NAME = 'monthly-bills-pwa-v1.3';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -94,7 +94,12 @@ self.addEventListener('fetch', (event) => {
         if (res && res.status === 200 && res.type === 'basic' && !res.redirected) {
           const clone = res.clone();
           const cacheKey = (req.mode === 'navigate' && url.search) ? './index.html' : req;
-          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, clone)).catch(() => {});
+          const syncIndex = req.mode === 'navigate' && !url.search && url.pathname.endsWith('/');
+          const cloneIdx = syncIndex ? res.clone() : null;
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(cacheKey, clone).catch(() => {});
+            if (cloneIdx) cache.put('./index.html', cloneIdx).catch(() => {});
+          }).catch(() => {});
         }
         return res;
       })
