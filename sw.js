@@ -1,7 +1,7 @@
 /* sw.js | Service Worker | Offline Cache (Sub-Path Safe for GitHub Pages) */
 'use strict';
 
-const CACHE_NAME = 'monthly-bills-pwa-v1.0';
+const CACHE_NAME = 'monthly-bills-pwa-v1.1';
 const CORE_ASSETS = [
   './',
   './index.html',
