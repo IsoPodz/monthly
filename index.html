@@ -725,6 +725,7 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     #updateBellBtn.is-unread .bell-dot { opacity: 1; transform: scale(1); }
+    #updateBellBtn.has-count .bell-dot { opacity: 0; transform: scale(0.4); }
     .bell-count {
       position: absolute;
       top: -3px;
@@ -2035,7 +2036,7 @@
       padding: 5px 8px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 175, 106, 0.24);
+      border: 1px solid rgba(var(--accent-rgb), 0.24);
       font-size: 0.71rem;
       font-weight: 700;
       color: var(--text-secondary);
@@ -2044,15 +2045,15 @@
       transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s var(--ease-out);
     }
     .bill-linked-inst:hover {
-      background: rgba(212, 175, 106, 0.10);
-      border-color: rgba(212, 175, 106, 0.42);
+      background: rgba(var(--accent-rgb), 0.10);
+      border-color: rgba(var(--accent-rgb), 0.42);
     }
     .bill-linked-inst:active {
       transform: scale(0.99);
     }
     html[data-theme-mode="light"] .bill-linked-inst {
-      background: rgba(154, 114, 40, 0.06);
-      border-color: rgba(154, 114, 40, 0.22);
+      background: rgba(var(--accent-rgb), 0.06);
+      border-color: rgba(var(--accent-rgb), 0.24);
     }
     .bill-linked-inst-name {
       flex: 1 1 150px;
@@ -3841,7 +3842,7 @@
       </div>
       <div class="field" id="remYearWrap" hidden>
         <label for="f_remYearBE">ปี พ.ศ.</label>
-        <div class="input-wrap"><input id="f_remYearBE" class="tabular" type="number" inputmode="numeric" min="2500" max="2700" placeholder="เช่น 2570" /></div>
+        <div class="input-wrap"><input id="f_remYearBE" class="tabular" type="number" inputmode="numeric" min="2443" max="2743" placeholder="เช่น 2570" /></div>
       </div>
       <div class="field">
         <label for="f_remAmount">ยอดเงินโดยประมาณ (ถ้ามี)</label>
@@ -4313,7 +4314,7 @@
                 paidAmount = 0;
               } else if ((status === 'paid' || status === 'partial') && amount !== null) {
                 status = 'paid';
-                if (paidAmount <= 0) paidAmount = amount;
+                if (paidAmount <= 0 || paidAmount > amount) paidAmount = amount;
               } else if (status === 'unpaid' || status === 'skipped') {
                 paidAmount = 0;
               }
@@ -4466,9 +4467,18 @@
       }
     }
 
+    function getPersistableState() {
+      return {
+        ...state,
+        theme: persistedPrefs.theme,
+        navStyle: persistedPrefs.navStyle,
+        fxLevel: persistedPrefs.fxLevel
+      };
+    }
+
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(getPersistableState()));
       } catch (e) {}
     }
 
@@ -4476,6 +4486,8 @@
        4. RUNTIME VARIABLES
        ============================================================ */
     let state = loadState();
+    let persistedPrefs = { theme: state.theme, navStyle: state.navStyle, fxLevel: state.fxLevel };
+    let stateEpoch = 0;
     let activeTab = 'month';
     let hidePaidItems = false;
     let backupReminderActive = false;
@@ -4643,7 +4655,10 @@
             return false;
           });
           if (cardMatches.length > 0) {
-            const statementBill = cardMatches.find(it => !it.installmentTotal) || cardMatches[0];
+            const statementBill = cardMatches.find(it => !it.installmentTotal && it.status !== 'skipped')
+              || cardMatches.find(it => !it.installmentTotal)
+              || cardMatches.find(it => it.status !== 'skipped')
+              || cardMatches[0];
             if (statementBill) push(statementBill.id, inst);
           }
         }
@@ -4653,7 +4668,11 @@
 
     function getItemPlannedSatang(item) {
       if (item.amount === null || item.status === 'skipped') return 0;
-      if (item.status === 'paid') return toSatang(item.paidAmount > 0 ? item.paidAmount : item.amount);
+      if (item.status === 'paid') {
+        const amtS = toSatang(item.amount);
+        const paidS = toSatang(item.paidAmount);
+        return (paidS > 0 && paidS <= amtS) ? paidS : amtS;
+      }
       return toSatang(item.amount);
     }
 
@@ -4839,6 +4858,7 @@
       };
       state.activeMonthKey = prev.targetKey;
       pendingFinalArchive = null;
+      dismissedFinalBannerIds.clear();
       backupReminderActive = true;
       saveState();
       renderAll();
@@ -4946,11 +4966,7 @@
       };
 
       state = normalizeState(state);
-      pendingFinalArchive = null;
-      dismissedFinalBannerIds.clear();
-      backupReminderActive = false;
-      lastSelectedChartMonth = null;
-      displayedRemainingS = null;
+      resetTransientState();
       saveState();
       renderAll();
       showToast('โหลดข้อมูลตัวอย่าง (Demo) แล้ว', 'ok');
@@ -4982,6 +4998,19 @@
       setTimeout(() => span.remove(), 440);
     }
 
+    function resetTransientState() {
+      stateEpoch += 1;
+      const stack = document.getElementById('toastStack');
+      if (stack) stack.innerHTML = '';
+      pendingFinalArchive = null;
+      dismissedFinalBannerIds.clear();
+      backupReminderActive = false;
+      lastSelectedChartMonth = null;
+      displayedRemainingS = null;
+      closeAllPopovers();
+      closeAllSheets();
+    }
+
     function showToast(msg, tone = '', opts = null) {
       const stack = document.getElementById('toastStack');
       if (!stack) return;
@@ -4995,6 +5024,7 @@
       el.appendChild(textSpan);
 
       const isUndo = Boolean(opts && typeof opts.onUndo === 'function');
+      const toastEpoch = stateEpoch;
       const duration = isUndo ? 5000 : 2500;
       let timer = 0;
       let secTimer = 0;
@@ -5025,6 +5055,10 @@
         undoBtn.className = 'toast-undo-btn';
         undoBtn.textContent = 'ย้อนกลับ';
         undoBtn.addEventListener('click', () => {
+          if (toastEpoch !== stateEpoch) {
+            dismiss();
+            return;
+          }
           triggerHaptic(8);
           opts.onUndo();
           dismiss();
@@ -5130,6 +5164,7 @@
         const ta = document.createElement('textarea');
         try {
           ta.value = text;
+          ta.readOnly = true;
           ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
           document.body.appendChild(ta);
           ta.select();
@@ -5165,7 +5200,10 @@
         el.setAttribute('aria-pressed', String(on));
       });
       syncThemeSummary();
-      if (persist) saveState();
+      if (persist) {
+        persistedPrefs.theme = state.theme;
+        saveState();
+      }
     }
 
     function applyNavStyle(style, persist = true) {
@@ -5177,7 +5215,10 @@
         card.setAttribute('aria-pressed', String(on));
       });
       syncThemeSummary();
-      if (persist) saveState();
+      if (persist) {
+        persistedPrefs.navStyle = state.navStyle;
+        saveState();
+      }
     }
 
     function applyFxLevel(level, persist = true) {
@@ -5189,7 +5230,10 @@
         btn.setAttribute('aria-pressed', String(on));
       });
       syncThemeSummary();
-      if (persist) saveState();
+      if (persist) {
+        persistedPrefs.fxLevel = state.fxLevel;
+        saveState();
+      }
     }
 
     function applyPrivacyMode(on, persist = true) {
@@ -5228,6 +5272,8 @@
     }
 
     function closeAllPopovers() {
+      const upPop = document.getElementById('updatePopover');
+      const wasUpdateOpen = Boolean(upPop && upPop.classList.contains('open'));
       POPOVER_IDS.forEach((id) => {
         const el = document.getElementById(id);
         if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
@@ -5236,6 +5282,9 @@
       if (ob) ob.setAttribute('aria-expanded', 'false');
       const ub = document.getElementById('updateBellBtn');
       if (ub) ub.setAttribute('aria-expanded', 'false');
+      if (wasUpdateOpen) {
+        syncBellAndDynamicIsland(computeMonthSummary(state, state.activeMonthKey));
+      }
       syncBackdropAndCloud();
     }
 
@@ -5340,6 +5389,7 @@
       if (bell) {
         bell.hidden = activeTab !== 'month' || itemsHtml.length === 0;
         bell.classList.toggle('is-unread', hasAlert || unreadAppUpdate);
+        bell.classList.toggle('has-count', alertCount > 0);
       }
       if (bellCntEl) {
         bellCntEl.hidden = alertCount <= 0;
@@ -5449,7 +5499,7 @@
       let subChips = '';
       const cleanSub = (it.subtitleSnapshot || '').trim();
       if (cleanSub && cleanSub !== 'ยอดเปลี่ยนทุกเดือน') subChips += `<span>${escapeHtml(cleanSub)}</span>`;
-      if (card) subChips += `<span class="mini-chip is-card">•${escapeHtml(card.last4 || card.name.slice(0, 6))}</span>`;
+      if (card) subChips += `<span class="mini-chip is-card">${escapeHtml(card.last4 ? `•${card.last4}` : card.name.slice(0, 10))}</span>`;
       if (it.installmentTotal) {
         subChips += `<span class="mini-chip${isFinal ? ' is-final' : ''}">${it.installmentNo || 1}/${it.installmentTotal}${isFinal ? ' • งวดสุดท้าย' : ''}</span>`;
       }
@@ -5555,9 +5605,15 @@
       const fib = document.getElementById('finalInstallmentBanner');
       if (pendingFinalArchive && !dismissedFinalBannerIds.has(pendingFinalArchive.templateId)) {
         const tpl = state.templates.find(t => t.id === pendingFinalArchive.templateId);
-        if (tpl && tpl.isActive) {
+        const curFinalItem = month.items.find(it =>
+          it.templateId === pendingFinalArchive.templateId &&
+          it.status === 'paid' &&
+          it.installmentTotal &&
+          it.installmentNo === it.installmentTotal
+        );
+        if (tpl && tpl.isActive && curFinalItem) {
           fib.hidden = false;
-          document.getElementById('finalInstallmentBannerText').textContent = `${pendingFinalArchive.itemName}: ผ่อนครบแล้ว — เก็บเข้ากรุเลยไหม?`;
+          document.getElementById('finalInstallmentBannerText').textContent = `${curFinalItem.nameSnapshot}: ผ่อนครบแล้ว — เก็บเข้ากรุเลยไหม?`;
         } else {
           pendingFinalArchive = null;
           fib.hidden = true;
@@ -5658,7 +5714,10 @@
         }
         openBillsHtml = parts.join('');
       } else {
-        openBillsHtml = `<div class="acc-sub" style="text-align:center;padding:8px 0;">${isEmpty ? 'ยังไม่มีรายการ' : 'จ่ายครบหมดแล้ว ✓'}</div>`;
+        const emptyListMsg = month.items.length === 0
+          ? 'ยังไม่มีรายการในเดือนนี้'
+          : (sum.totalCount === 0 ? 'ไม่มีรายการที่ต้องจ่ายในเดือนนี้' : 'จ่ายครบหมดแล้ว ✓');
+        openBillsHtml = `<div class="acc-sub" style="text-align:center;padding:8px 0;">${emptyListMsg}</div>`;
       }
       document.getElementById('billItemsList').innerHTML = openBillsHtml;
 
@@ -5668,7 +5727,12 @@
 
       const paidAcc = document.getElementById('paidAccordion');
       paidAcc.hidden = hidePaidItems || paidDone.length === 0;
-      document.getElementById('paidAccordionTitle').textContent = `จ่ายแล้ว (${paidDone.length})`;
+      const paidOnlyCount = paidDone.filter(it => it.status === 'paid').length;
+      const skippedOnlyCount = paidDone.filter(it => it.status === 'skipped').length;
+      const paidAccTitleText = (paidOnlyCount > 0 && skippedOnlyCount > 0)
+        ? `จ่ายแล้ว (${paidOnlyCount}) • ข้าม (${skippedOnlyCount})`
+        : (paidOnlyCount > 0 ? `จ่ายแล้ว (${paidOnlyCount})` : `ข้ามเดือนนี้ (${skippedOnlyCount})`);
+      document.getElementById('paidAccordionTitle').textContent = paidAccTitleText;
       document.getElementById('paidList').innerHTML = paidDone.map(it => renderBillItemHtml(it, cardMap, linkedInstsMap)).join('');
 
       document.getElementById('menuTogglePaidState').textContent = hidePaidItems ? 'ซ่อนอยู่' : 'แสดง';
@@ -5703,7 +5767,7 @@
                     <svg width="28" height="20" viewBox="0 0 28 20" fill="none"><rect x="0.5" y="0.5" width="27" height="19" rx="4" fill="rgba(251,191,36,0.28)" stroke="rgba(251,191,36,0.72)"/><line x1="9" y1="0.5" x2="9" y2="19.5" stroke="rgba(251,191,36,0.55)"/><line x1="19" y1="0.5" x2="19" y2="19.5" stroke="rgba(251,191,36,0.55)"/><line x1="0.5" y1="10" x2="27.5" y2="10" stroke="rgba(251,191,36,0.55)"/></svg>
                   </span>
                   <div class="cc-name">${escapeHtml(c.name)}</div>
-                  <div class="cc-last4">•••• ${escapeHtml(c.last4 || '0000')}</div>
+                  ${c.last4 ? `<div class="cc-last4">•••• ${escapeHtml(c.last4)}</div>` : ''}
                 </div>
               </div>
               <button type="button" class="cc-bal-btn" data-act="edit-card-bal" data-id="${escapeHtml(c.id)}">
@@ -5805,6 +5869,9 @@
         const curStr = it.amount !== null ? fmtShortNum(it.amount) : 'รอระบุ';
         const prevStr = it.prevAmount !== null ? ` ← ${fmtShortNum(it.prevAmount)}` : '';
         const isClosed = Boolean(month.isClosed);
+        const liveTpl = it.templateId ? state.templates.find(t => t.id === it.templateId) : null;
+        const hasLiveTpl = Boolean(liveTpl);
+        const canArchiveTpl = Boolean(liveTpl && liveTpl.isActive);
         instCardsHtml.push(`
           <div class="inst-item">
             <div class="inst-head">
@@ -5821,9 +5888,9 @@
               <div class="inst-actions">
                 <button type="button" class="btn btn-soft btn-sm btn-step" data-bill-inst-act="dec-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed || curNo <= 1) ? ' disabled' : ''} title="ลดงวด" aria-label="ลดงวด">-1</button>
                 <button type="button" class="btn btn-soft btn-sm btn-step" data-bill-inst-act="inc-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed || curNo >= tot) ? ' disabled' : ''} title="เพิ่มงวด" aria-label="เพิ่มงวด">+1</button>
-                <button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="edit-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed && !it.templateId) ? ' disabled title="เดือนนี้ปิดรอบแล้ว"' : ''}>แก้ไข</button>
-                ${it.templateId ? `<button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="archive-bill-inst" data-id="${escapeHtml(it.id)}">เก็บเข้ากรุ</button>` : ''}
-                <button type="button" class="btn btn-danger-soft btn-sm" data-bill-inst-act="delete-bill-inst" data-id="${escapeHtml(it.id)}">ลบ</button>
+                <button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="edit-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed && !hasLiveTpl) ? ' disabled title="เดือนนี้ปิดรอบแล้ว"' : ''}>แก้ไข</button>
+                ${canArchiveTpl ? `<button type="button" class="btn btn-soft btn-sm" data-bill-inst-act="archive-bill-inst" data-id="${escapeHtml(it.id)}">เก็บเข้ากรุ</button>` : (liveTpl && !liveTpl.isActive ? `<span class="mini-chip">เก็บเข้ากรุแล้ว</span>` : '')}
+                <button type="button" class="btn btn-danger-soft btn-sm" data-bill-inst-act="delete-bill-inst" data-id="${escapeHtml(it.id)}"${(isClosed && !hasLiveTpl) ? ' disabled title="เดือนนี้ปิดรอบแล้ว"' : ''}>ลบ</button>
               </div>
             </div>
           </div>
@@ -6002,7 +6069,7 @@
                 <div class="tpl-name">${escapeHtml(t.name)}</div>
                 <div class="tpl-sub">
                   <span>${t.amountType === 'variable' ? 'ยอดเปลี่ยน' : `คงที่ <span class="money-sensitive tabular">${t.defaultAmount !== null ? fmtShortNum(t.defaultAmount) + ' ฿' : '-'}</span>`}</span>
-                  ${card ? `<span>• ${escapeHtml(card.last4 ? `•${card.last4}` : card.name)}</span>` : ''}
+                  ${card ? `<span>• ${escapeHtml(card.last4 ? `${card.name} (${card.last4})` : card.name)}</span>` : ''}
                   ${t.installmentTotal ? `<span>• ผ่อน ${t.installmentTotal} งวด</span>` : ''}
                 </div>
               </div>
@@ -6288,7 +6355,7 @@
       document.getElementById('quickFillBtn').hidden = !isMonth;
       document.getElementById('overflowMenuBtn').hidden = !isMonth;
       document.getElementById('headerAddTemplateBtn').hidden = !isManage;
-      document.getElementById('topHeader').classList.remove('show-ticker');
+      document.getElementById('topHeader').classList.remove('show-ticker', 'is-scrolled');
       if (!isMonth) {
         const bell = document.getElementById('updateBellBtn');
         if (bell) bell.hidden = true;
@@ -6328,12 +6395,13 @@
           let dragging = false, startY = 0, lastY = 0, startT = 0, pId = 0;
           el.style.touchAction = 'none';
           el.addEventListener('pointerdown', (e) => {
-            if (!panel.classList.contains('open')) return;
+            if (dragging || !panel.classList.contains('open')) return;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
             if (e.target.closest('button, input, select, textarea')) return;
             dragging = true; pId = e.pointerId;
             startY = e.clientY; lastY = e.clientY; startT = performance.now();
             panel.style.transition = 'none';
-            el.setPointerCapture(pId);
+            try { el.setPointerCapture(pId); } catch (err) {}
           });
           el.addEventListener('pointermove', (e) => {
             if (!dragging || e.pointerId !== pId) return;
@@ -6343,7 +6411,7 @@
             panel.style.transform = `translate(-50%, ${y.toFixed(1)}px)`;
           });
           const end = (e) => {
-            if (!dragging || (e.pointerId !== undefined && e.pointerId !== pId)) return;
+            if (!dragging || (e && e.pointerId !== undefined && e.pointerId !== pId)) return;
             dragging = false;
             const dy = lastY - startY;
             const dt = Math.max(1, performance.now() - startT);
@@ -6356,6 +6424,12 @@
           };
           el.addEventListener('pointerup', end);
           el.addEventListener('pointercancel', end);
+          el.addEventListener('lostpointercapture', () => {
+            if (!dragging) return;
+            dragging = false;
+            panel.style.transition = '';
+            panel.style.transform = '';
+          });
         };
         attach(handle);
         if (zone && zone !== handle) attach(zone);
@@ -6691,6 +6765,9 @@
       const isOnce = remSheetRecurrence === 'once';
       document.getElementById('remScheduleWrap').hidden = isNote;
       document.getElementById('remYearWrap').hidden = !isOnce;
+      document.getElementById('f_remMonth').disabled = isNote;
+      document.getElementById('f_remDay').disabled = isNote;
+      document.getElementById('f_remYearBE').disabled = !isOnce;
     }
 
     function openReminderSheet(editId = null) {
@@ -6863,13 +6940,24 @@
       thumb.addEventListener('pointercancel', (e) => {
         if (e.pointerId === undefined || e.pointerId === activePointerId) resetRolloverSlider();
       });
+      thumb.addEventListener('lostpointercapture', () => {
+        if (dragging) resetRolloverSlider();
+      });
+      thumb.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'End') {
+          e.preventDefault();
+          triggerHaptic(14);
+          closeAllSheets();
+          executeRollover();
+        }
+      });
     }
 
     /* ============================================================
        15. EXPORT / IMPORT JSON
        ============================================================ */
     function exportJsonBackup() {
-      const payload = JSON.stringify(normalizeState(state), null, 2);
+      const payload = JSON.stringify(normalizeState(getPersistableState()), null, 2);
       const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -6887,6 +6975,7 @@
     function importJsonFile(file) {
       if (!file) return;
       const reader = new FileReader();
+      reader.onerror = () => showToast('ไม่สามารถอ่านไฟล์ JSON ได้', 'err');
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result));
@@ -6897,11 +6986,8 @@
           const keepSeen = state.lastSeenUpdateVer;
           state = normalizeState(parsed);
           state.lastSeenUpdateVer = keepSeen;
-          pendingFinalArchive = null;
-          dismissedFinalBannerIds.clear();
-          lastSelectedChartMonth = null;
-          displayedRemainingS = null;
-          backupReminderActive = false;
+          persistedPrefs = { theme: state.theme, navStyle: state.navStyle, fxLevel: state.fxLevel };
+          resetTransientState();
           saveState();
           applyTheme(state.theme, false);
           applyNavStyle(state.navStyle, false);
@@ -7299,13 +7385,14 @@
         closeAllSheets();
         renderMonthView();
         showToast(it.status === 'skipped' ? `ข้าม "${it.nameSnapshot}" แล้ว` : `ยกเลิกข้ามแล้ว`, 'ok', {
-          onUndo: () => { it.status = prevStatus; it.paidAmount = prevPaid; it.shortfall = prevSf; saveState(); renderMonthView(); }
+          onUndo: () => { it.status = prevStatus; it.paidAmount = prevPaid; it.shortfall = prevSf; saveState(); renderAll(); }
         });
       } else if (act === 'archive') {
         const tpl = it.templateId ? state.templates.find(t => t.id === it.templateId) : null;
         if (!tpl) { showToast('รายการนี้ไม่มีแม่แบบประจำ (เพิ่มเฉพาะเดือนนี้)'); return; }
         if (!tpl.isActive) { showToast(`"${tpl.name}" เก็บเข้ากรุไว้แล้ว`); closeAllSheets(); return; }
         tpl.isActive = false;
+        if (pendingFinalArchive && pendingFinalArchive.templateId === tpl.id) pendingFinalArchive = null;
         saveState();
         closeAllSheets();
         renderAll();
@@ -7317,9 +7404,13 @@
         const rows = [];
         getSortedMonthKeys(state).reverse().forEach((mk) => {
           const m = state.months[mk];
-          const hit = m.items.find(x => (it.templateId && x.templateId === it.templateId) || x.nameSnapshot === it.nameSnapshot);
+          const hit = (it.templateId ? m.items.find(x => x.templateId === it.templateId) : null)
+            || m.items.find(x => x.nameSnapshot === it.nameSnapshot);
           if (hit) {
-            rows.push(`<div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:4px 0;"><span>${fmtMonthLabel(mk)}</span><span class="money-sensitive tabular">${hit.amount === null ? 'รอระบุ' : fmtMoney(hit.amount, 2) + ' ฿'}</span></div>`);
+            const valText = hit.status === 'skipped'
+              ? 'ข้ามเดือนนี้'
+              : (hit.amount === null ? 'รอระบุ' : fmtMoney(hit.amount, 2) + ' ฿');
+            rows.push(`<div style="display:flex;justify-content:space-between;font-size:0.78rem;padding:4px 0;"><span>${escapeHtml(fmtMonthLabel(mk))}</span><span class="${hit.status === 'skipped' ? '' : 'money-sensitive '}tabular">${valText}</span></div>`);
           }
         });
         box.hidden = false;
@@ -7334,8 +7425,13 @@
     document.getElementById('itemSheetCancelBtn').addEventListener('click', () => closeAllSheets());
     document.getElementById('itemSheetForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('f_itemName').value.trim();
-      if (!name) return;
+      const nameInp = document.getElementById('f_itemName');
+      const name = nameInp.value.trim();
+      if (!name) {
+        showToast('กรุณากรอกชื่อรายการ', 'err');
+        nameInp.focus();
+        return;
+      }
       const subtitle = document.getElementById('f_itemSubtitle').value.trim();
       const amtRaw = document.getElementById('f_itemAmount').value;
       const amt = normalizeNullableMoney(amtRaw);
@@ -7364,6 +7460,11 @@
           t.defaultAmount = itemSheetCtx.amountType === 'fixed' ? amt : null;
           t.cardId = cardId;
           t.installmentTotal = instTotal;
+          (state.installments || []).forEach((inst) => {
+            if (inst && inst.linkedTemplateId === t.id) {
+              inst.linkedCardId = cardId;
+            }
+          });
           Object.values(state.months || {}).forEach((m) => {
             if (!m || m.isClosed || !Array.isArray(m.items)) return;
             m.items.forEach((it) => {
@@ -7625,7 +7726,9 @@
         if (bAct === 'archive-bill-inst') {
           const tpl = it.templateId ? state.templates.find(t => t.id === it.templateId) : null;
           if (!tpl) { showToast('รายการนี้ไม่มีแม่แบบประจำ (เพิ่มเฉพาะเดือนนี้)'); return; }
+          if (!tpl.isActive) { showToast(`"${tpl.name}" เก็บเข้ากรุไว้แล้ว`); return; }
           tpl.isActive = false;
+          if (pendingFinalArchive && pendingFinalArchive.templateId === tpl.id) pendingFinalArchive = null;
           saveState();
           renderAll();
           showToast(`เก็บ "${tpl.name}" เข้ากรุแล้ว`, 'ok', {
@@ -7759,10 +7862,11 @@
         const t = state.templates.find(x => x.id === id);
         if (!t) return;
         t.isActive = false;
+        if (pendingFinalArchive && pendingFinalArchive.templateId === t.id) pendingFinalArchive = null;
         saveState();
         renderManageView();
         showToast(`เก็บ "${t.name}" เข้ากรุแล้ว`, 'ok', {
-          onUndo: () => { t.isActive = true; saveState(); renderManageView(); }
+          onUndo: () => { t.isActive = true; saveState(); renderAll(); }
         });
         return;
       }
@@ -7794,8 +7898,13 @@
     document.getElementById('cardSheetCancelBtn').addEventListener('click', () => closeAllSheets());
     document.getElementById('cardSheetForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('f_cardName').value.trim();
-      if (!name) return;
+      const cardNameInp = document.getElementById('f_cardName');
+      const name = cardNameInp.value.trim();
+      if (!name) {
+        showToast('กรุณากรอกชื่อบัตรหรือสินเชื่อ', 'err');
+        cardNameInp.focus();
+        return;
+      }
       const last4 = document.getElementById('f_cardLast4').value.replace(/\D/g, '').slice(0, 4);
       const balance = roundMoney(safeNonNegNum(document.getElementById('f_cardBalance').value, 0));
 
@@ -7838,8 +7947,13 @@
     });
     document.getElementById('reminderSheetForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const title = document.getElementById('f_remTitle').value.trim();
-      if (!title) return;
+      const remTitleInp = document.getElementById('f_remTitle');
+      const title = remTitleInp.value.trim();
+      if (!title) {
+        showToast('กรุณากรอกชื่อบันทึกความจำ', 'err');
+        remTitleInp.focus();
+        return;
+      }
       const recurrence = (remSheetRecurrence === 'yearly' || remSheetRecurrence === 'once') ? remSheetRecurrence : 'note';
       const rawMonth = Math.floor(Number(document.getElementById('f_remMonth').value));
       const dueMonth = (recurrence !== 'note' && Number.isFinite(rawMonth) && rawMonth >= 1 && rawMonth <= 12) ? rawMonth : 0;
@@ -7910,8 +8024,13 @@
     });
     document.getElementById('installmentSheetForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const name = document.getElementById('f_instName').value.trim();
-      if (!name) return;
+      const instNameInp = document.getElementById('f_instName');
+      const name = instNameInp.value.trim();
+      if (!name) {
+        showToast('กรุณากรอกชื่อรายการผ่อน', 'err');
+        instNameInp.focus();
+        return;
+      }
       const totalNo = normalizePosInt(document.getElementById('f_instTotalNo').value) || 1;
       const rawCurNo = normalizePosInt(document.getElementById('f_instCurNo').value) || 1;
       if (rawCurNo > totalNo) {
@@ -7985,11 +8104,7 @@
       const keepTheme = state.theme, keepNav = state.navStyle, keepFx = state.fxLevel;
       state = createInitialState();
       state.theme = keepTheme; state.navStyle = keepNav; state.fxLevel = keepFx;
-      pendingFinalArchive = null;
-      dismissedFinalBannerIds.clear();
-      backupReminderActive = false;
-      lastSelectedChartMonth = null;
-      displayedRemainingS = null;
+      resetTransientState();
       saveState();
       renderAll();
       switchTab('month', false);

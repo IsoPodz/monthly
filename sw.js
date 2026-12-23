@@ -1,7 +1,7 @@
 /* sw.js | Service Worker | Offline Cache (Sub-Path Safe for GitHub Pages) */
 'use strict';
 
-const CACHE_NAME = 'monthly-bills-pwa-v1.3';
+const CACHE_NAME = 'monthly-bills-pwa-v1.4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -82,27 +82,48 @@ self.addEventListener('fetch', (event) => {
     return originalRes || new Response('', { status: 503, statusText: 'Offline' });
   });
 
+  let resolveCacheWrite;
+  const cacheWriteDone = new Promise((r) => { resolveCacheWrite = r; });
+  event.waitUntil(cacheWriteDone);
+
   event.respondWith(
     fetchFresh()
       .then((res) => {
         if (res && res.type === 'opaqueredirect') {
+          resolveCacheWrite();
           return res;
         }
         if (res && res.status >= 500) {
+          resolveCacheWrite();
           return fallbackFromCache(res);
         }
         if (res && res.status === 200 && res.type === 'basic' && !res.redirected) {
-          const clone = res.clone();
-          const cacheKey = (req.mode === 'navigate' && url.search) ? './index.html' : req;
-          const syncIndex = req.mode === 'navigate' && !url.search && url.pathname.endsWith('/');
-          const cloneIdx = syncIndex ? res.clone() : null;
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(cacheKey, clone).catch(() => {});
-            if (cloneIdx) cache.put('./index.html', cloneIdx).catch(() => {});
-          }).catch(() => {});
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+          const isHtml = contentType.includes('text/html');
+          if (req.mode === 'navigate') {
+            if (isHtml) {
+              const cloneRoot = res.clone();
+              const cloneIdx = res.clone();
+              caches.open(CACHE_NAME).then((cache) => Promise.all([
+                cache.put('./', cloneRoot).catch(() => {}),
+                cache.put('./index.html', cloneIdx).catch(() => {})
+              ])).catch(() => {}).finally(resolveCacheWrite);
+            } else {
+              resolveCacheWrite();
+            }
+          } else {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone).catch(() => {}))
+              .catch(() => {}).finally(resolveCacheWrite);
+          }
+        } else {
+          resolveCacheWrite();
         }
         return res;
       })
-      .catch(() => fallbackFromCache(null))
+      .catch(() => {
+        resolveCacheWrite();
+        return fallbackFromCache(null);
+      })
   );
 });
