@@ -2,7 +2,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'monthly-bills-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v1.5`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.6`;
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -16,8 +16,7 @@ const SW_PATH = new URL('./sw.js', self.location.href).pathname;
 
 function stripRedirect(res) {
   if (!res || !res.redirected) return res;
-  const bodyPromise = 'body' in res ? Promise.resolve(res.body) : res.blob();
-  return bodyPromise.then((body) => new Response(body, {
+  return res.blob().then((body) => new Response(body, {
     status: res.status,
     statusText: res.statusText,
     headers: new Headers(res.headers)
@@ -56,6 +55,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
+  if (req.cache === 'only-if-cached' && req.mode !== 'same-origin') return;
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;

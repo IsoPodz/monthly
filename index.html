@@ -1222,6 +1222,7 @@
       flex-direction: column;
       gap: 8px;
       -webkit-touch-callout: none;
+      -webkit-user-select: none;
       user-select: none;
       transition: background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
@@ -2840,7 +2841,10 @@
       top: 56px;
       right: 12px;
       z-index: 95;
-      width: min(296px, calc(100vw - 24px));
+      width: min(296px, calc(100% - 24px));
+      max-height: calc(100dvh - 76px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 11px;
       border-radius: 18px;
       background: var(--surface-nav-scrolled);
@@ -4080,15 +4084,24 @@
       return Boolean(v && typeof v === 'object' && !Array.isArray(v));
     }
 
+    function parseFiniteNumber(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : NaN;
+      if (typeof val === 'string') {
+        const trimmed = val.trim();
+        if (trimmed === '') return NaN;
+        const n = Number(trimmed);
+        return Number.isFinite(n) ? n : NaN;
+      }
+      return NaN;
+    }
+
     function safeNonNegNum(val, fallback = 0) {
-      if (val === undefined || val === null || val === '') return fallback;
-      const n = Number(val);
+      const n = parseFiniteNumber(val);
       return Number.isFinite(n) ? Math.max(0, n) : fallback;
     }
 
     function toSatang(val) {
-      if (val === null || val === undefined || val === '') return 0;
-      const n = Number(val);
+      const n = parseFiniteNumber(val);
       return Number.isFinite(n) ? Math.round(n * 100) : 0;
     }
 
@@ -4224,22 +4237,21 @@
     }
 
     function normalizeNullableMoney(val) {
-      if (val === null || val === undefined || val === '') return null;
-      const n = Number(val);
+      const n = parseFiniteNumber(val);
       return Number.isFinite(n) ? fromSatang(Math.max(0, Math.round(n * 100))) : null;
     }
 
     function normalizePosInt(val) {
-      if (val === null || val === undefined || val === '') return null;
-      const n = Math.floor(Number(val));
-      return (Number.isFinite(n) && n >= 1) ? n : null;
+      const n = parseFiniteNumber(val);
+      const i = Math.floor(n);
+      return (Number.isFinite(i) && i >= 1) ? i : null;
     }
 
     function getMaxDayInMonth(month, yearCE = 0) {
-      const m = Math.floor(Number(month));
+      const m = Math.floor(parseFiniteNumber(month));
       if (!Number.isFinite(m) || m < 1 || m > 12) return 0;
       if (m === 2) {
-        const y = Math.floor(Number(yearCE));
+        const y = Math.floor(parseFiniteNumber(yearCE));
         if (Number.isFinite(y) && y >= 1900 && y <= 2200) {
           return new Date(y, 2, 0).getDate();
         }
@@ -4260,7 +4272,7 @@
           const id = (typeof c.id === 'string' && c.id.trim()) ? c.id.trim() : makeId('card');
           if (seenCardIds.has(id)) return;
           seenCardIds.add(id);
-          const minPctRaw = (c.minPct === undefined || c.minPct === null || c.minPct === '') ? 8 : Number(c.minPct);
+          const minPctRaw = parseFiniteNumber(c.minPct);
           const minPct = Number.isFinite(minPctRaw) ? Math.min(100, Math.max(0, Math.round(minPctRaw * 100) / 100)) : 8;
           cleanCards.push({
             id,
@@ -4293,7 +4305,7 @@
             defaultAmount: normalizeNullableMoney(t.defaultAmount),
             cardId: (rawCardId && seenCardIds.has(rawCardId)) ? rawCardId : null,
             installmentTotal: normalizePosInt(t.installmentTotal),
-            order: Number.isFinite(Number(t.order)) ? Number(t.order) : idx,
+            order: Number.isFinite(parseFiniteNumber(t.order)) ? parseFiniteNumber(t.order) : idx,
             isActive: t.isActive !== false,
             isOneTimeMonth: validMonthKey(t.isOneTimeMonth)
           });
@@ -4387,12 +4399,12 @@
           const recurrence = (r.recurrence === 'yearly' || r.recurrence === 'once') ? r.recurrence : 'note';
           let dueMonth = 0;
           if (recurrence !== 'note') {
-            const mNum = Math.floor(Number(r.dueMonth));
+            const mNum = Math.floor(parseFiniteNumber(r.dueMonth));
             dueMonth = (Number.isFinite(mNum) && mNum >= 1 && mNum <= 12) ? mNum : 0;
           }
           let dueYear = 0;
           if (recurrence === 'once') {
-            let yNum = Math.floor(Number(r.dueYear));
+            let yNum = Math.floor(parseFiniteNumber(r.dueYear));
             if (Number.isFinite(yNum)) {
               if (yNum >= 2443 && yNum <= 2743) yNum -= 543;
               if (yNum >= 1900 && yNum <= 2200) dueYear = yNum;
@@ -4400,13 +4412,13 @@
           }
           let dueDay = 0;
           if (dueMonth > 0) {
-            const dNum = Math.floor(Number(r.dueDay));
+            const dNum = Math.floor(parseFiniteNumber(r.dueDay));
             const maxDay = getMaxDayInMonth(dueMonth, recurrence === 'once' ? dueYear : 0);
             dueDay = (Number.isFinite(dNum) && dNum >= 1 && dNum <= maxDay) ? dNum : 0;
           }
           let doneYear = 0;
           if (recurrence === 'yearly') {
-            let dy = Math.floor(Number(r.doneYear));
+            let dy = Math.floor(parseFiniteNumber(r.doneYear));
             if (Number.isFinite(dy)) {
               if (dy >= 2443 && dy <= 2743) dy -= 543;
               if (dy >= 1900 && dy <= 2200) doneYear = dy;
@@ -4527,6 +4539,13 @@
     let lpSuppressClickUntil = 0;
     let activeLpHolding = false;
     let pendingLpTimer = 0;
+    let cancelLp = () => {};
+    let abortActiveTemplateDrag = null;
+    let pendingSheetFocusTimer = 0;
+    const sheetDragAborters = [];
+    function abortActiveSheetDrag() {
+      sheetDragAborters.forEach((fn) => fn());
+    }
     function armLpGhostClickSuppress(ms = 420) {
       lpSuppressClickUntil = Math.max(lpSuppressClickUntil, performance.now() + ms);
     }
@@ -5041,6 +5060,10 @@
 
     function resetTransientState() {
       stateEpoch += 1;
+      cancelAnimationFrame(remainingAnimFrame);
+      remainingAnimFrame = 0;
+      cancelLp();
+      if (abortActiveTemplateDrag) abortActiveTemplateDrag();
       const stack = document.getElementById('toastStack');
       if (stack) stack.innerHTML = '';
       pendingFinalArchive = null;
@@ -5317,15 +5340,40 @@
       if (wrap) wrap.classList.toggle('is-ducked', isAnyOverlayOpen());
     }
 
+    function blurIfInside(el) {
+      if (!el) return;
+      const ae = document.activeElement;
+      if (ae && el.contains(ae) && typeof ae.blur === 'function') {
+        ae.blur();
+      }
+    }
+
+    function focusSheetField(panelId, fieldEl, select = false, delayMs = 180) {
+      clearTimeout(pendingSheetFocusTimer);
+      if (!fieldEl) return;
+      pendingSheetFocusTimer = setTimeout(() => {
+        pendingSheetFocusTimer = 0;
+        const panel = document.getElementById(panelId);
+        if (!panel || !panel.classList.contains('open') || panel.inert) return;
+        if (!panel.contains(fieldEl) || fieldEl.disabled) return;
+        if (select && typeof fieldEl.select === 'function') fieldEl.select();
+        else if (typeof fieldEl.focus === 'function') fieldEl.focus();
+      }, delayMs);
+    }
+
     function positionPopover(pop, anchorEl) {
       if (!pop || !anchorEl) return false;
       const rect = anchorEl.getBoundingClientRect();
       if (rect.width === 0 && rect.height === 0) return false;
       const vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth;
+      const vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 600;
       const popW = Math.min(296, Math.max(0, vw - 24));
       const rightPx = Math.min(Math.max(12, vw - popW - 12), Math.max(12, Math.round(vw - rect.right)));
-      pop.style.top = `${Math.max(12, Math.round(rect.bottom + 8))}px`;
+      const topPx = Math.max(12, Math.min(Math.round(rect.bottom + 8), Math.max(12, vh - 120)));
+      const maxH = Math.max(108, vh - topPx - 12);
+      pop.style.top = `${topPx}px`;
       pop.style.right = `${rightPx}px`;
+      pop.style.maxHeight = `${maxH}px`;
       return true;
     }
 
@@ -5335,7 +5383,12 @@
       activePopover = null;
       POPOVER_IDS.forEach((id) => {
         const el = document.getElementById(id);
-        if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
+        if (el) {
+          blurIfInside(el);
+          el.classList.remove('open');
+          el.setAttribute('aria-hidden', 'true');
+          el.inert = true;
+        }
       });
       const ob = document.getElementById('overflowMenuBtn');
       if (ob) ob.setAttribute('aria-expanded', 'false');
@@ -5348,11 +5401,17 @@
     }
 
     function closeAllSheets() {
+      clearTimeout(pendingSheetFocusTimer);
+      pendingSheetFocusTimer = 0;
+      resetRolloverSlider();
+      abortActiveSheetDrag();
       SHEET_IDS.forEach((id) => {
         const el = document.getElementById(id);
         if (el) {
+          blurIfInside(el);
           el.classList.remove('open');
           el.setAttribute('aria-hidden', 'true');
+          el.inert = true;
           el.style.transform = '';
           el.style.transition = '';
         }
@@ -5365,6 +5424,7 @@
       closeAllSheets();
       const el = document.getElementById(id);
       if (!el) return;
+      el.inert = false;
       el.classList.add('open');
       el.setAttribute('aria-hidden', 'false');
       el.scrollTop = 0;
@@ -5379,6 +5439,7 @@
       if (wasOpen) return;
       if (!positionPopover(pop, anchorEl)) return;
       activePopover = { id, anchorEl };
+      pop.inert = false;
       pop.classList.add('open');
       pop.setAttribute('aria-hidden', 'false');
       anchorEl.setAttribute('aria-expanded', 'true');
@@ -5662,7 +5723,8 @@
       const isEmpty = state.templates.length === 0
         && month.items.length === 0
         && sum.budgetS === 0
-        && keys.length <= 1;
+        && keys.length <= 1
+        && !month.isClosed;
       document.getElementById('monthEmptyCard').hidden = !isEmpty;
 
       // Final Installment Quick Archive Banner
@@ -6273,6 +6335,7 @@
     }
 
     function bindTemplateDragReorder() {
+      if (abortActiveTemplateDrag) abortActiveTemplateDrag();
       const list = document.getElementById('templatesList');
       if (!list) return;
       let activeDrag = false;
@@ -6289,6 +6352,7 @@
           const rowRect = row.getBoundingClientRect();
           const startY = e.clientY;
           const pointerId = e.pointerId;
+          const origNextSibling = row.nextElementSibling;
           let finished = false;
           try { handle.setPointerCapture(pointerId); } catch (err) {}
 
@@ -6310,7 +6374,7 @@
           const onMove = (ev) => {
             if (finished || ev.pointerId !== pointerId) return;
             if (ev.pointerType === 'mouse' && (ev.buttons & 1) === 0) {
-              finish(ev);
+              finish(ev, false);
               return;
             }
             if (ev.cancelable) ev.preventDefault();
@@ -6338,13 +6402,16 @@
             }
           };
 
-          const finish = (ev) => {
+          const onCancel = (ev) => finish(ev, true);
+
+          const finish = (ev, cancel = false) => {
             if (finished) return;
             if (ev && ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
             finished = true;
+            if (abortActiveTemplateDrag === abortDrag) abortActiveTemplateDrag = null;
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', finish);
-            window.removeEventListener('pointercancel', finish);
+            window.removeEventListener('pointercancel', onCancel);
             window.removeEventListener('blur', finish);
             handle.removeEventListener('lostpointercapture', finish);
             try {
@@ -6353,6 +6420,20 @@
               }
             } catch (err) {}
             activeDrag = false;
+
+            if (cancel) {
+              if (placeholder.parentNode === list) placeholder.remove();
+              if (row.parentNode === list) {
+                if (origNextSibling && origNextSibling.parentNode === list) {
+                  list.insertBefore(row, origNextSibling);
+                } else {
+                  list.appendChild(row);
+                }
+              }
+              row.classList.remove('is-dragging');
+              row.style.cssText = '';
+              return;
+            }
 
             if (placeholder.parentNode === list) {
               list.insertBefore(row, placeholder);
@@ -6397,9 +6478,12 @@
             }
           };
 
+          const abortDrag = () => finish(null, true);
+          abortActiveTemplateDrag = abortDrag;
+
           window.addEventListener('pointermove', onMove, { passive: false });
           window.addEventListener('pointerup', finish);
-          window.addEventListener('pointercancel', finish);
+          window.addEventListener('pointercancel', onCancel);
           window.addEventListener('blur', finish);
           handle.addEventListener('lostpointercapture', finish);
         };
@@ -6450,6 +6534,8 @@
       });
 
       // Header chrome per tab
+      cancelLp();
+      if (abortActiveTemplateDrag) abortActiveTemplateDrag();
       closeAllPopovers();
       const isMonth = valid === 'month';
       const isManage = valid === 'manage';
@@ -6501,6 +6587,18 @@
           if (!el) return;
           let dragging = false, startY = 0, lastY = 0, startT = 0, pId = 0;
           el.style.touchAction = 'none';
+          const abortDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            try {
+              if (el.hasPointerCapture && el.hasPointerCapture(pId)) {
+                el.releasePointerCapture(pId);
+              }
+            } catch (err) {}
+            panel.style.transition = '';
+            panel.style.transform = '';
+          };
+          sheetDragAborters.push(abortDrag);
           el.addEventListener('pointerdown', (e) => {
             if (dragging || !panel.classList.contains('open')) return;
             if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -6514,9 +6612,7 @@
           el.addEventListener('pointermove', (e) => {
             if (!dragging || e.pointerId !== pId) return;
             if (!panel.classList.contains('open') || (e.pointerType === 'mouse' && (e.buttons & 1) === 0)) {
-              dragging = false;
-              panel.style.transition = '';
-              panel.style.transform = '';
+              abortDrag();
               return;
             }
             const dy = e.clientY - startY;
@@ -6526,28 +6622,25 @@
           });
           const end = (e) => {
             if (!dragging || (e && e.pointerId !== undefined && e.pointerId !== pId)) return;
-            dragging = false;
+            const wasOpen = panel.classList.contains('open');
             const dy = lastY - startY;
             const dt = Math.max(1, performance.now() - startT);
             const vy = dy / dt;
-            panel.style.transition = '';
-            panel.style.transform = '';
-            if (dy > 85 || (dy > 38 && vy > 0.45)) {
+            abortDrag();
+            if (wasOpen && (dy > 85 || (dy > 38 && vy > 0.45))) {
               closeAllSheets();
             }
           };
           el.addEventListener('pointerup', end);
-          el.addEventListener('pointercancel', end);
-          el.addEventListener('lostpointercapture', () => {
-            if (!dragging) return;
-            dragging = false;
-            panel.style.transition = '';
-            panel.style.transform = '';
+          el.addEventListener('pointercancel', (e) => {
+            if (e.pointerId === undefined || e.pointerId === pId) abortDrag();
           });
+          el.addEventListener('lostpointercapture', abortDrag);
         };
         attach(handle);
         if (zone && zone !== handle) attach(zone);
       });
+      window.addEventListener('blur', abortActiveSheetDrag);
     }
 
     function populateCardSelect(selectedId) {
@@ -6793,7 +6886,7 @@
         if (remarkWrap) remarkWrap.hidden = true;
         if (remarkInp) remarkInp.value = '';
         openSheet('amountSheetPanel');
-        setTimeout(() => inp.select(), 180);
+        focusSheetField('amountSheetPanel', inp, true, 180);
         return;
       }
 
@@ -6812,7 +6905,7 @@
       }
       updateAmountDeltaPreview();
       openSheet('amountSheetPanel');
-      setTimeout(() => inp.focus(), 180);
+      focusSheetField('amountSheetPanel', inp, false, 180);
     }
 
     function openQuickFillSheet() {
@@ -6837,7 +6930,7 @@
       }
       openSheet('quickFillPanel');
       const firstInput = list.querySelector('input');
-      if (firstInput) setTimeout(() => firstInput.focus(), 200);
+      if (firstInput) focusSheetField('quickFillPanel', firstInput, false, 200);
     }
 
     function openLpMenuSheet(itemId) {
@@ -6916,7 +7009,7 @@
       }
       syncReminderSheetRecurrence();
       openSheet('reminderSheetPanel');
-      setTimeout(() => document.getElementById('f_remTitle').focus(), 180);
+      focusSheetField('reminderSheetPanel', document.getElementById('f_remTitle'), false, 180);
     }
 
     function populateInstallmentLinkSelect(selectedCardId, selectedTemplateId) {
@@ -6970,7 +7063,7 @@
         actions.classList.remove('has-delete');
       }
       openSheet('installmentSheetPanel');
-      setTimeout(() => document.getElementById('f_instName').focus(), 180);
+      focusSheetField('installmentSheetPanel', document.getElementById('f_instName'), false, 180);
     }
 
     function openRolloverSheet() {
@@ -6999,6 +7092,7 @@
 
     let resetRolloverSlider = () => {};
     function initRolloverSlider() {
+      const panel = document.getElementById('rolloverPanel');
       const track = document.getElementById('rolloverSlideTrack');
       const thumb = document.getElementById('rolloverSlideThumb');
       const fill = document.getElementById('rolloverSlideFill');
@@ -7006,8 +7100,16 @@
       let dragging = false, startX = 0, maxX = 0, activePointerId = null;
 
       resetRolloverSlider = () => {
+        const pid = activePointerId;
         dragging = false;
         activePointerId = null;
+        if (pid !== null) {
+          try {
+            if (thumb.hasPointerCapture && thumb.hasPointerCapture(pid)) {
+              thumb.releasePointerCapture(pid);
+            }
+          } catch (err) {}
+        }
         thumb.classList.remove('is-ready');
         thumb.style.transition = 'transform 0.2s ease';
         fill.style.transition = 'width 0.2s ease';
@@ -7017,7 +7119,7 @@
       };
 
       thumb.addEventListener('pointerdown', (e) => {
-        if (dragging) return;
+        if (dragging || !panel || !panel.classList.contains('open')) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         if (e.isPrimary === false) return;
         e.preventDefault();
@@ -7032,7 +7134,7 @@
 
       thumb.addEventListener('pointermove', (e) => {
         if (!dragging || e.pointerId !== activePointerId) return;
-        if (e.pointerType === 'mouse' && (e.buttons & 1) === 0) {
+        if (!panel || !panel.classList.contains('open') || (e.pointerType === 'mouse' && (e.buttons & 1) === 0)) {
           resetRolloverSlider();
           return;
         }
@@ -7045,16 +7147,13 @@
 
       const finish = (e) => {
         if (!dragging || (e.pointerId !== undefined && e.pointerId !== activePointerId)) return;
-        dragging = false;
-        activePointerId = null;
-        thumb.classList.remove('is-ready');
+        const wasOpen = Boolean(panel && panel.classList.contains('open'));
         const x = Math.max(0, Math.min(maxX, e.clientX - startX));
-        if (x >= maxX * 0.82) {
+        resetRolloverSlider();
+        if (wasOpen && x >= maxX * 0.82) {
           triggerHaptic(14);
           closeAllSheets();
           executeRollover();
-        } else {
-          resetRolloverSlider();
         }
       };
       thumb.addEventListener('pointerup', finish);
@@ -7064,7 +7163,11 @@
       thumb.addEventListener('lostpointercapture', () => {
         if (dragging) resetRolloverSlider();
       });
+      window.addEventListener('blur', () => {
+        if (dragging) resetRolloverSlider();
+      });
       thumb.addEventListener('keydown', (e) => {
+        if (!panel || !panel.classList.contains('open')) return;
         if (e.key === 'ArrowRight' || e.key === 'End') {
           e.preventDefault();
           triggerHaptic(14);
@@ -7456,7 +7559,7 @@
 
     // Long-press (~450ms) on bill items in เดือนนี้
     let lpStartX = 0, lpStartY = 0, lpPointerId = null;
-    const cancelLp = () => {
+    cancelLp = () => {
       clearTimeout(pendingLpTimer);
       pendingLpTimer = 0;
       activeLpHolding = false;
@@ -7464,7 +7567,10 @@
     };
     viewMonthEl.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (e.isPrimary === false) return;
+      if (e.isPrimary === false) {
+        if (pendingLpTimer) cancelLp();
+        return;
+      }
       if (e.target.closest('button, input, select, textarea, a')) return;
       const card = e.target.closest('[data-bill-id]');
       if (!card) return;
@@ -7576,14 +7682,38 @@
       const amtRaw = document.getElementById('f_itemAmount').value;
       const amt = normalizeNullableMoney(amtRaw);
       const cardId = document.getElementById('f_itemCard').value || null;
-      const instNo = normalizePosInt(document.getElementById('f_instNo').value);
-      const instTotal = normalizePosInt(document.getElementById('f_instTotal').value);
+      const instNoInp = document.getElementById('f_instNo');
+      const instTotalInp = document.getElementById('f_instTotal');
+      const rawInstNoStr = instNoInp.value.trim();
+      const rawInstTotalStr = instTotalInp.value.trim();
+      let instNo = null;
+      if (rawInstNoStr !== '') {
+        const v = parseFiniteNumber(rawInstNoStr);
+        if (!Number.isInteger(v) || v < 1) {
+          showToast('กรุณาระบุงวดปัจจุบันเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป', 'err');
+          instNoInp.focus();
+          return;
+        }
+        instNo = v;
+      }
+      let instTotal = null;
+      if (rawInstTotalStr !== '') {
+        const v = parseFiniteNumber(rawInstTotalStr);
+        if (!Number.isInteger(v) || v < 1) {
+          showToast('กรุณาระบุจำนวนงวดทั้งหมดเป็นจำนวนเต็มตั้งแต่ 1 ขึ้นไป', 'err');
+          instTotalInp.focus();
+          return;
+        }
+        instTotal = v;
+      }
       if (instNo && !instTotal) {
         showToast('กรุณาระบุจำนวนงวดทั้งหมดด้วย', 'err');
+        instTotalInp.focus();
         return;
       }
       if (instNo && instTotal && instNo > instTotal) {
         showToast('งวดปัจจุบันต้องไม่เกินจำนวนงวดทั้งหมด', 'err');
+        instNoInp.focus();
         return;
       }
 
@@ -8196,13 +8326,27 @@
         instNameInp.focus();
         return;
       }
-      const totalNo = normalizePosInt(document.getElementById('f_instTotalNo').value) || 1;
-      const rawCurNo = normalizePosInt(document.getElementById('f_instCurNo').value) || 1;
-      if (rawCurNo > totalNo) {
-        showToast('งวดปัจจุบันต้องไม่เกินจำนวนงวดทั้งหมด', 'err');
+      const curInp = document.getElementById('f_instCurNo');
+      const totInp = document.getElementById('f_instTotalNo');
+      const curVal = parseFiniteNumber(curInp.value);
+      const totVal = parseFiniteNumber(totInp.value);
+      if (!Number.isInteger(curVal) || curVal < 1 || curVal > 999) {
+        showToast('กรุณาระบุงวดปัจจุบันเป็นจำนวนเต็ม 1-999', 'err');
+        curInp.focus();
         return;
       }
-      const currentNo = rawCurNo;
+      if (!Number.isInteger(totVal) || totVal < 1 || totVal > 999) {
+        showToast('กรุณาระบุจำนวนงวดทั้งหมดเป็นจำนวนเต็ม 1-999', 'err');
+        totInp.focus();
+        return;
+      }
+      if (curVal > totVal) {
+        showToast('งวดปัจจุบันต้องไม่เกินจำนวนงวดทั้งหมด', 'err');
+        curInp.focus();
+        return;
+      }
+      const currentNo = curVal;
+      const totalNo = totVal;
       const monthlyAmount = roundMoney(safeNonNegNum(document.getElementById('f_instMonthlyAmt').value, 0));
       const linkVal = document.getElementById('f_instLink').value || '';
       let linkedCardId = null;
@@ -8273,6 +8417,7 @@
       state = createInitialState();
       state.theme = keepTheme; state.navStyle = keepNav; state.fxLevel = keepFx;
       state.privacyMode = keepPrivacy; state.lastSeenUpdateVer = keepSeen;
+      hidePaidItems = false;
       resetTransientState();
       applyPrivacyMode(state.privacyMode, false);
       saveState();
@@ -8354,6 +8499,8 @@
        ============================================================ */
     initRolloverSlider();
     initSheetDragDismiss();
+    closeAllPopovers();
+    closeAllSheets();
     const bootParams = new URLSearchParams(location.search);
     const bootThemeParam = bootParams.get('theme');
     const bootStyleParam = bootParams.get('style');
