@@ -4235,6 +4235,19 @@
       return (Number.isFinite(n) && n >= 1) ? n : null;
     }
 
+    function getMaxDayInMonth(month, yearCE = 0) {
+      const m = Math.floor(Number(month));
+      if (!Number.isFinite(m) || m < 1 || m > 12) return 0;
+      if (m === 2) {
+        const y = Math.floor(Number(yearCE));
+        if (Number.isFinite(y) && y >= 1900 && y <= 2200) {
+          return new Date(y, 2, 0).getDate();
+        }
+        return 29;
+      }
+      return [4, 6, 9, 11].includes(m) ? 30 : 31;
+    }
+
     function normalizeState(parsed) {
       const fresh = createInitialState();
       if (!isPlainObject(parsed)) return fresh;
@@ -4270,6 +4283,7 @@
           if (seenTplIds.has(id)) return;
           seenTplIds.add(id);
           const amountType = t.amountType === 'variable' ? 'variable' : 'fixed';
+          const rawCardId = (typeof t.cardId === 'string' && t.cardId.trim()) ? t.cardId.trim() : null;
           cleanTemplates.push({
             id,
             name: (typeof t.name === 'string' && t.name.trim()) ? t.name.trim().slice(0, 80) : 'รายการไม่ระบุชื่อ',
@@ -4277,7 +4291,7 @@
             group: 'full',
             amountType,
             defaultAmount: normalizeNullableMoney(t.defaultAmount),
-            cardId: (typeof t.cardId === 'string' && t.cardId.trim()) ? t.cardId.trim() : null,
+            cardId: (rawCardId && seenCardIds.has(rawCardId)) ? rawCardId : null,
             installmentTotal: normalizePosInt(t.installmentTotal),
             order: Number.isFinite(Number(t.order)) ? Number(t.order) : idx,
             isActive: t.isActive !== false,
@@ -4309,13 +4323,16 @@
                 ? it.status
                 : (amount === null ? 'pending_amount' : 'unpaid');
               let paidAmount = roundMoney(safeNonNegNum(it.paidAmount, 0));
-              if (status !== 'skipped' && amount === null) {
+              if (status === 'skipped') {
+                paidAmount = 0;
+              } else if (amount === null) {
                 status = 'pending_amount';
                 paidAmount = 0;
-              } else if ((status === 'paid' || status === 'partial') && amount !== null) {
+              } else if (status === 'paid' || status === 'partial') {
                 status = 'paid';
                 if (paidAmount <= 0 || paidAmount > amount) paidAmount = amount;
-              } else if (status === 'unpaid' || status === 'skipped') {
+              } else {
+                status = 'unpaid';
                 paidAmount = 0;
               }
               const instTotal = normalizePosInt(it.installmentTotal);
@@ -4373,24 +4390,25 @@
             const mNum = Math.floor(Number(r.dueMonth));
             dueMonth = (Number.isFinite(mNum) && mNum >= 1 && mNum <= 12) ? mNum : 0;
           }
-          let dueDay = 0;
-          if (dueMonth > 0) {
-            const dNum = Math.floor(Number(r.dueDay));
-            dueDay = (Number.isFinite(dNum) && dNum >= 1 && dNum <= 31) ? dNum : 0;
-          }
           let dueYear = 0;
           if (recurrence === 'once') {
             let yNum = Math.floor(Number(r.dueYear));
             if (Number.isFinite(yNum)) {
-              if (yNum >= 2400 && yNum <= 2700) yNum -= 543;
+              if (yNum >= 2443 && yNum <= 2743) yNum -= 543;
               if (yNum >= 1900 && yNum <= 2200) dueYear = yNum;
             }
+          }
+          let dueDay = 0;
+          if (dueMonth > 0) {
+            const dNum = Math.floor(Number(r.dueDay));
+            const maxDay = getMaxDayInMonth(dueMonth, recurrence === 'once' ? dueYear : 0);
+            dueDay = (Number.isFinite(dNum) && dNum >= 1 && dNum <= maxDay) ? dNum : 0;
           }
           let doneYear = 0;
           if (recurrence === 'yearly') {
             let dy = Math.floor(Number(r.doneYear));
             if (Number.isFinite(dy)) {
-              if (dy >= 2400 && dy <= 2700) dy -= 543;
+              if (dy >= 2443 && dy <= 2743) dy -= 543;
               if (dy >= 1900 && dy <= 2200) doneYear = dy;
             }
           }
@@ -4420,6 +4438,8 @@
           const totalNo = normalizePosInt(inst.totalNo) || 1;
           const rawCur = normalizePosInt(inst.currentNo) || 1;
           const currentNo = Math.min(totalNo, rawCur);
+          const rawLinkedCardId = (typeof inst.linkedCardId === 'string' && inst.linkedCardId.trim()) ? inst.linkedCardId.trim() : null;
+          const rawLinkedTplId = (typeof inst.linkedTemplateId === 'string' && inst.linkedTemplateId.trim()) ? inst.linkedTemplateId.trim() : null;
           cleanInstallments.push({
             id,
             name: (typeof inst.name === 'string' && inst.name.trim()) ? inst.name.trim().slice(0, 80) : 'รายการผ่อน',
@@ -4427,8 +4447,8 @@
             totalNo,
             monthlyAmount: roundMoney(safeNonNegNum(inst.monthlyAmount, 0)),
             prevAmount: normalizeNullableMoney(inst.prevAmount),
-            linkedCardId: (typeof inst.linkedCardId === 'string' && inst.linkedCardId.trim()) ? inst.linkedCardId.trim() : null,
-            linkedTemplateId: (typeof inst.linkedTemplateId === 'string' && inst.linkedTemplateId.trim()) ? inst.linkedTemplateId.trim() : null,
+            linkedCardId: (rawLinkedCardId && seenCardIds.has(rawLinkedCardId)) ? rawLinkedCardId : null,
+            linkedTemplateId: (rawLinkedTplId && seenTplIds.has(rawLinkedTplId)) ? rawLinkedTplId : null,
             linkedLabel: (typeof inst.linkedLabel === 'string') ? inst.linkedLabel.trim().slice(0, 60) : '',
             includedInBill: inst.includedInBill !== false,
             isActive: inst.isActive !== false
@@ -4857,15 +4877,35 @@
         items: newItems
       };
       state.activeMonthKey = prev.targetKey;
-      pendingFinalArchive = null;
-      dismissedFinalBannerIds.clear();
+      resetTransientState();
       backupReminderActive = true;
       saveState();
       renderAll();
       showToast(`ขึ้นเดือนใหม่ ${fmtMonthLabel(prev.targetKey)} เรียบร้อย (${newItems.length} รายการ)`, 'ok');
     }
 
+    function hasExistingUserData(st) {
+      if (!st) return false;
+      if ((st.templates && st.templates.length > 0)
+        || (st.cards && st.cards.length > 0)
+        || (st.reminders && st.reminders.length > 0)
+        || (st.installments && st.installments.length > 0)) {
+        return true;
+      }
+      const mKeys = getSortedMonthKeys(st);
+      if (mKeys.length > 1) return true;
+      return mKeys.some((k) => {
+        const m = st.months[k];
+        return Boolean(m && (m.isClosed || toSatang(m.budget) > 0 || (Array.isArray(m.items) && m.items.length > 0)));
+      });
+    }
+
     function loadDemoData() {
+      if (hasExistingUserData(state)) {
+        if (!confirm('การโหลดข้อมูลตัวอย่าง (Demo) จะแทนที่ข้อมูลเดิมทั้งหมดของคุณ ต้องการดำเนินการต่อใช่หรือไม่?')) {
+          return false;
+        }
+      }
       const mk = getCurrentMonthKey();
       const parts = mk.split('-').map(Number);
       let py = parts[0], pm = parts[1] - 1;
@@ -4970,6 +5010,7 @@
       saveState();
       renderAll();
       showToast('โหลดข้อมูลตัวอย่าง (Demo) แล้ว', 'ok');
+      return true;
     }
 
     /* ============================================================
@@ -5054,7 +5095,11 @@
         undoBtn.type = 'button';
         undoBtn.className = 'toast-undo-btn';
         undoBtn.textContent = 'ย้อนกลับ';
+        let undoHandled = false;
         undoBtn.addEventListener('click', () => {
+          if (undoHandled) return;
+          undoHandled = true;
+          undoBtn.disabled = true;
           if (toastEpoch !== stateEpoch) {
             dismiss();
             return;
@@ -5253,6 +5298,7 @@
     const SHEET_IDS = ['itemSheetPanel', 'amountSheetPanel', 'quickFillPanel', 'lpMenuPanel', 'cardSheetPanel', 'reminderSheetPanel', 'installmentSheetPanel', 'rolloverPanel', 'installGuidePanel'];
     const POPOVER_IDS = ['overflowPopover', 'updatePopover'];
     const backdropEl = document.getElementById('sheetBackdrop');
+    let activePopover = null; // { id, anchorEl }
 
     function isAnyOverlayOpen() {
       return SHEET_IDS.concat(POPOVER_IDS).some((id) => {
@@ -5271,9 +5317,22 @@
       if (wrap) wrap.classList.toggle('is-ducked', isAnyOverlayOpen());
     }
 
+    function positionPopover(pop, anchorEl) {
+      if (!pop || !anchorEl) return false;
+      const rect = anchorEl.getBoundingClientRect();
+      if (rect.width === 0 && rect.height === 0) return false;
+      const vw = (document.documentElement && document.documentElement.clientWidth) || window.innerWidth;
+      const popW = Math.min(296, Math.max(0, vw - 24));
+      const rightPx = Math.min(Math.max(12, vw - popW - 12), Math.max(12, Math.round(vw - rect.right)));
+      pop.style.top = `${Math.max(12, Math.round(rect.bottom + 8))}px`;
+      pop.style.right = `${rightPx}px`;
+      return true;
+    }
+
     function closeAllPopovers() {
       const upPop = document.getElementById('updatePopover');
       const wasUpdateOpen = Boolean(upPop && upPop.classList.contains('open'));
+      activePopover = null;
       POPOVER_IDS.forEach((id) => {
         const el = document.getElementById(id);
         if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
@@ -5291,7 +5350,12 @@
     function closeAllSheets() {
       SHEET_IDS.forEach((id) => {
         const el = document.getElementById(id);
-        if (el) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
+        if (el) {
+          el.classList.remove('open');
+          el.setAttribute('aria-hidden', 'true');
+          el.style.transform = '';
+          el.style.transition = '';
+        }
       });
       syncBackdropAndCloud();
     }
@@ -5313,11 +5377,8 @@
       const wasOpen = pop.classList.contains('open');
       closeAllPopovers();
       if (wasOpen) return;
-      const rect = anchorEl.getBoundingClientRect();
-      const popW = Math.min(296, Math.max(0, window.innerWidth - 24));
-      const rightPx = Math.min(Math.max(12, window.innerWidth - popW - 12), Math.max(12, Math.round(window.innerWidth - rect.right)));
-      pop.style.top = `${Math.round(rect.bottom + 8)}px`;
-      pop.style.right = `${rightPx}px`;
+      if (!positionPopover(pop, anchorEl)) return;
+      activePopover = { id, anchorEl };
       pop.classList.add('open');
       pop.setAttribute('aria-hidden', 'false');
       anchorEl.setAttribute('aria-expanded', 'true');
@@ -5598,7 +5659,10 @@
       }
 
       // Empty State
-      const isEmpty = state.templates.length === 0 && month.items.length === 0;
+      const isEmpty = state.templates.length === 0
+        && month.items.length === 0
+        && sum.budgetS === 0
+        && keys.length <= 1;
       document.getElementById('monthEmptyCard').hidden = !isEmpty;
 
       // Final Installment Quick Archive Banner
@@ -5739,6 +5803,7 @@
       document.getElementById('menuTogglePaidLabel').textContent = hidePaidItems ? 'แสดงรายการที่จ่ายแล้ว' : 'ซ่อนรายการที่จ่ายแล้ว';
 
       syncBellAndDynamicIsland(sum);
+      syncHeaderScrollState();
     }
 
     /* ============================================================
@@ -5989,13 +6054,17 @@
       }
 
       const chartEl = document.getElementById('historyBarChart');
+      const focusedBar = (document.activeElement && chartEl.contains(document.activeElement))
+        ? document.activeElement.closest('[data-chart-month]')
+        : null;
+      const focusedChartMonth = focusedBar ? focusedBar.dataset.chartMonth : null;
       chartEl.innerHTML = summaries.map((s) => {
         const ih = s.plannedTotalS > 0 ? Math.max(6, Math.round((s.plannedTotalS / maxS) * 100)) : 3;
         const ph = s.paidTotalS > 0 ? Math.max(6, Math.round((s.paidTotalS / maxS) * 100)) : 3;
         const sel = s.monthKey === lastSelectedChartMonth;
         const shortM = fmtMonthLabel(s.monthKey).split(' ')[0];
         return `
-          <div class="bar-col${sel ? ' selected' : ''}" data-chart-month="${escapeHtml(s.monthKey)}" role="button" tabindex="0" aria-label="${escapeHtml(fmtMonthLabel(s.monthKey))}">
+          <div class="bar-col${sel ? ' selected' : ''}" data-chart-month="${escapeHtml(s.monthKey)}" role="button" tabindex="0" aria-pressed="${sel ? 'true' : 'false'}" aria-label="${escapeHtml(fmtMonthLabel(s.monthKey))}">
             <div class="bar-pair">
               <div class="bar-fill is-ideal" style="height:${ih}%;"></div>
               <div class="bar-fill is-planned" style="height:${ph}%;"></div>
@@ -6005,8 +6074,30 @@
         `;
       }).join('');
 
+      syncHistoryChartSelection(summaries);
+      if (focusedChartMonth) {
+        const nextFocus = Array.from(chartEl.querySelectorAll('[data-chart-month]'))
+          .find(el => el.dataset.chartMonth === focusedChartMonth);
+        if (nextFocus) nextFocus.focus({ preventScroll: true });
+      }
+
+      bindTiltCards();
+    }
+
+    function syncHistoryChartSelection(summaries = null) {
+      const chartEl = document.getElementById('historyBarChart');
+      if (chartEl) {
+        chartEl.querySelectorAll('[data-chart-month]').forEach((col) => {
+          const isSel = col.dataset.chartMonth === lastSelectedChartMonth;
+          col.classList.toggle('selected', isSel);
+          col.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+        });
+      }
       const detailBox = document.getElementById('historyChartDetail');
-      const selSum = summaries.find(s => s.monthKey === lastSelectedChartMonth);
+      if (!detailBox) return;
+      const selSum = Array.isArray(summaries)
+        ? summaries.find(s => s.monthKey === lastSelectedChartMonth)
+        : (lastSelectedChartMonth && state.months[lastSelectedChartMonth] ? computeMonthSummary(state, lastSelectedChartMonth) : null);
       if (selSum) {
         detailBox.hidden = false;
         document.getElementById('chartDetailText').innerHTML =
@@ -6016,8 +6107,6 @@
       } else {
         detailBox.hidden = true;
       }
-
-      bindTiltCards();
     }
 
     function bindTiltCards() {
@@ -6191,6 +6280,7 @@
         handle.onpointerdown = (e) => {
           if (activeDrag) return;
           if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (e.isPrimary === false) return;
           const row = handle.closest('.template-row');
           if (!row) return;
           e.preventDefault();
@@ -6199,6 +6289,8 @@
           const rowRect = row.getBoundingClientRect();
           const startY = e.clientY;
           const pointerId = e.pointerId;
+          let finished = false;
+          try { handle.setPointerCapture(pointerId); } catch (err) {}
 
           const placeholder = document.createElement('div');
           placeholder.className = 'template-drop-placeholder';
@@ -6216,7 +6308,11 @@
           row.style.transform = 'translate3d(0, 0, 0)';
 
           const onMove = (ev) => {
-            if (ev.pointerId !== pointerId) return;
+            if (finished || ev.pointerId !== pointerId) return;
+            if (ev.pointerType === 'mouse' && (ev.buttons & 1) === 0) {
+              finish(ev);
+              return;
+            }
             if (ev.cancelable) ev.preventDefault();
             const dy = ev.clientY - startY;
             row.style.transform = `translate3d(0, ${dy}px, 0)`;
@@ -6243,11 +6339,19 @@
           };
 
           const finish = (ev) => {
+            if (finished) return;
             if (ev && ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+            finished = true;
             window.removeEventListener('pointermove', onMove);
             window.removeEventListener('pointerup', finish);
             window.removeEventListener('pointercancel', finish);
             window.removeEventListener('blur', finish);
+            handle.removeEventListener('lostpointercapture', finish);
+            try {
+              if (handle.hasPointerCapture && handle.hasPointerCapture(pointerId)) {
+                handle.releasePointerCapture(pointerId);
+              }
+            } catch (err) {}
             activeDrag = false;
 
             if (placeholder.parentNode === list) {
@@ -6297,6 +6401,7 @@
           window.addEventListener('pointerup', finish);
           window.addEventListener('pointercancel', finish);
           window.addEventListener('blur', finish);
+          handle.addEventListener('lostpointercapture', finish);
         };
       });
     }
@@ -6345,6 +6450,7 @@
       });
 
       // Header chrome per tab
+      closeAllPopovers();
       const isMonth = valid === 'month';
       const isManage = valid === 'manage';
       document.getElementById('headerMonthSwitcher').hidden = !isMonth;
@@ -6368,8 +6474,9 @@
         }
       } catch (e) {}
 
-      renderAll();
       window.scrollTo({ top: 0, behavior: 'auto' });
+      renderAll();
+      syncHeaderScrollState();
     }
 
     /* ============================================================
@@ -6397,6 +6504,7 @@
           el.addEventListener('pointerdown', (e) => {
             if (dragging || !panel.classList.contains('open')) return;
             if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (e.isPrimary === false) return;
             if (e.target.closest('button, input, select, textarea')) return;
             dragging = true; pId = e.pointerId;
             startY = e.clientY; lastY = e.clientY; startT = performance.now();
@@ -6405,6 +6513,12 @@
           });
           el.addEventListener('pointermove', (e) => {
             if (!dragging || e.pointerId !== pId) return;
+            if (!panel.classList.contains('open') || (e.pointerType === 'mouse' && (e.buttons & 1) === 0)) {
+              dragging = false;
+              panel.style.transition = '';
+              panel.style.transform = '';
+              return;
+            }
             const dy = e.clientY - startY;
             lastY = e.clientY;
             const y = dy >= 0 ? dy : -Math.pow(Math.abs(dy), 0.72) * 1.4;
@@ -6763,10 +6877,11 @@
       });
       const isNote = remSheetRecurrence === 'note';
       const isOnce = remSheetRecurrence === 'once';
+      const hasMonth = !isNote && Number(document.getElementById('f_remMonth').value) > 0;
       document.getElementById('remScheduleWrap').hidden = isNote;
       document.getElementById('remYearWrap').hidden = !isOnce;
       document.getElementById('f_remMonth').disabled = isNote;
-      document.getElementById('f_remDay').disabled = isNote;
+      document.getElementById('f_remDay').disabled = !hasMonth;
       document.getElementById('f_remYearBE').disabled = !isOnce;
     }
 
@@ -6903,6 +7018,8 @@
 
       thumb.addEventListener('pointerdown', (e) => {
         if (dragging) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.isPrimary === false) return;
         e.preventDefault();
         dragging = true;
         activePointerId = e.pointerId;
@@ -6915,6 +7032,10 @@
 
       thumb.addEventListener('pointermove', (e) => {
         if (!dragging || e.pointerId !== activePointerId) return;
+        if (e.pointerType === 'mouse' && (e.buttons & 1) === 0) {
+          resetRolloverSlider();
+          return;
+        }
         const x = Math.max(0, Math.min(maxX, e.clientX - startX));
         thumb.style.transform = `translate3d(${x}px,0,0)`;
         fill.style.width = `${x + thumb.clientWidth + 4}px`;
@@ -7334,34 +7455,53 @@
     });
 
     // Long-press (~450ms) on bill items in เดือนนี้
-    let lpStartX = 0, lpStartY = 0;
+    let lpStartX = 0, lpStartY = 0, lpPointerId = null;
+    const cancelLp = () => {
+      clearTimeout(pendingLpTimer);
+      pendingLpTimer = 0;
+      activeLpHolding = false;
+      lpPointerId = null;
+    };
     viewMonthEl.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button, input, select')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.isPrimary === false) return;
+      if (e.target.closest('button, input, select, textarea, a')) return;
       const card = e.target.closest('[data-bill-id]');
       if (!card) return;
       lpStartX = e.clientX;
       lpStartY = e.clientY;
+      lpPointerId = e.pointerId;
       activeLpHolding = true;
       clearTimeout(pendingLpTimer);
       const id = card.dataset.billId;
       pendingLpTimer = setTimeout(() => {
+        pendingLpTimer = 0;
         activeLpHolding = false;
+        lpPointerId = null;
         armLpGhostClickSuppress(450);
         triggerHaptic(14);
         openLpMenuSheet(id);
       }, 450);
     }, { passive: true });
     viewMonthEl.addEventListener('pointermove', (e) => {
-      if (!pendingLpTimer) return;
+      if (!pendingLpTimer || (lpPointerId !== null && e.pointerId !== lpPointerId)) return;
+      if (e.pointerType === 'mouse' && (e.buttons & 1) === 0) {
+        cancelLp();
+        return;
+      }
       if (Math.hypot(e.clientX - lpStartX, e.clientY - lpStartY) > 10) {
-        clearTimeout(pendingLpTimer);
-        pendingLpTimer = 0;
-        activeLpHolding = false;
+        cancelLp();
       }
     }, { passive: true });
-    const cancelLp = () => { clearTimeout(pendingLpTimer); pendingLpTimer = 0; activeLpHolding = false; };
-    viewMonthEl.addEventListener('pointerup', cancelLp, { passive: true });
-    viewMonthEl.addEventListener('pointercancel', cancelLp, { passive: true });
+    window.addEventListener('pointerup', (e) => {
+      if (pendingLpTimer && (lpPointerId === null || e.pointerId === lpPointerId)) cancelLp();
+    }, { passive: true });
+    window.addEventListener('pointercancel', (e) => {
+      if (pendingLpTimer && (lpPointerId === null || e.pointerId === lpPointerId)) cancelLp();
+    }, { passive: true });
+    window.addEventListener('scroll', () => { if (pendingLpTimer) cancelLp(); }, { passive: true, capture: true });
+    viewMonthEl.addEventListener('contextmenu', () => { if (pendingLpTimer) cancelLp(); });
+    window.addEventListener('blur', () => { if (pendingLpTimer) cancelLp(); });
 
     // Long-Press Sheet Actions
     document.getElementById('lpActionList').addEventListener('click', (e) => {
@@ -7824,7 +7964,7 @@
           switchTab('month', true);
         } else {
           lastSelectedChartMonth = mk;
-          renderOverviewView();
+          syncHistoryChartSelection();
         }
       }
     });
@@ -7927,6 +8067,7 @@
         syncReminderSheetRecurrence();
       });
     });
+    document.getElementById('f_remMonth').addEventListener('change', () => syncReminderSheetRecurrence());
     document.getElementById('remSheetCancelBtn').addEventListener('click', () => closeAllSheets());
     document.getElementById('remSheetDeleteBtn').addEventListener('click', () => {
       if (!remSheetEditId) return;
@@ -7957,13 +8098,37 @@
       const recurrence = (remSheetRecurrence === 'yearly' || remSheetRecurrence === 'once') ? remSheetRecurrence : 'note';
       const rawMonth = Math.floor(Number(document.getElementById('f_remMonth').value));
       const dueMonth = (recurrence !== 'note' && Number.isFinite(rawMonth) && rawMonth >= 1 && rawMonth <= 12) ? rawMonth : 0;
-      const rawDay = Math.floor(Number(document.getElementById('f_remDay').value));
-      const dueDay = (dueMonth > 0 && Number.isFinite(rawDay) && rawDay >= 1 && rawDay <= 31) ? rawDay : 0;
       let dueYear = 0;
       if (recurrence === 'once') {
-        let yBE = Math.floor(Number(document.getElementById('f_remYearBE').value));
-        if (Number.isFinite(yBE) && yBE >= 2400 && yBE <= 2700) dueYear = yBE - 543;
-        else dueYear = parseMonthKeyParts(state.activeMonthKey).yearCE;
+        const yearInp = document.getElementById('f_remYearBE');
+        const rawYearStr = yearInp.value.trim();
+        if (rawYearStr !== '') {
+          const yBE = Number(rawYearStr);
+          if (!Number.isInteger(yBE) || yBE < 2443 || yBE > 2743) {
+            showToast('กรุณาระบุปี พ.ศ. ระหว่าง 2443 ถึง 2743', 'err');
+            yearInp.focus();
+            return;
+          }
+          dueYear = yBE - 543;
+        } else {
+          dueYear = parseMonthKeyParts(state.activeMonthKey).yearCE;
+        }
+      }
+      let dueDay = 0;
+      if (dueMonth > 0) {
+        const dayInp = document.getElementById('f_remDay');
+        const rawDayStr = dayInp.value.trim();
+        if (rawDayStr !== '') {
+          const dVal = Number(rawDayStr);
+          const maxDay = getMaxDayInMonth(dueMonth, recurrence === 'once' ? dueYear : 0);
+          if (!Number.isInteger(dVal) || dVal < 1 || dVal > maxDay) {
+            const yearTxt = (recurrence === 'once' && dueYear) ? ` ${dueYear + 543}` : '';
+            showToast(`เดือน${TH_MONTHS_SHORT[dueMonth - 1]}${yearTxt} มีได้ 1-${maxDay} วัน`, 'err');
+            dayInp.focus();
+            return;
+          }
+          dueDay = dVal;
+        }
       }
       const amount = normalizeNullableMoney(document.getElementById('f_remAmount').value);
       const note = document.getElementById('f_remNote').value.trim();
@@ -8098,15 +8263,19 @@
       if (file) importJsonFile(file);
       e.target.value = '';
     });
-    document.getElementById('manageDemoBtn').addEventListener('click', () => { loadDemoData(); switchTab('month', true); });
+    document.getElementById('manageDemoBtn').addEventListener('click', () => {
+      if (loadDemoData()) switchTab('month', true);
+    });
     document.getElementById('clearAllBtn').addEventListener('click', () => {
       if (!confirm('ต้องการล้างข้อมูลบิล บัตร และประวัติทั้งหมดใช่หรือไม่?')) return;
       const keepTheme = state.theme, keepNav = state.navStyle, keepFx = state.fxLevel;
+      const keepPrivacy = state.privacyMode, keepSeen = state.lastSeenUpdateVer;
       state = createInitialState();
       state.theme = keepTheme; state.navStyle = keepNav; state.fxLevel = keepFx;
+      state.privacyMode = keepPrivacy; state.lastSeenUpdateVer = keepSeen;
       resetTransientState();
+      applyPrivacyMode(state.privacyMode, false);
       saveState();
-      renderAll();
       switchTab('month', false);
       showToast('ล้างข้อมูลทั้งหมดแล้ว', 'ok');
     });
@@ -8142,28 +8311,42 @@
       showToast('ติดตั้งแอปลงหน้าจอโฮมแล้ว!', 'ok');
     });
 
-    // Scroll Ticker in เดือนนี้
+    // Scroll Ticker in เดือนนี้ & Resize Sync
+    function syncHeaderScrollState() {
+      const topHeader = document.getElementById('topHeader');
+      if (!topHeader) return;
+      const maxScroll = Math.max(0, (document.documentElement ? document.documentElement.scrollHeight : 0) - window.innerHeight);
+      const y = Math.min(maxScroll, Math.max(0, window.scrollY || 0));
+      topHeader.classList.toggle('is-scrolled', y > 10);
+      let showTicker = false;
+      if (activeTab === 'month' && y > 40) {
+        const hero = document.getElementById('monthHeroCard');
+        if (hero && !hero.hidden) {
+          const hr = hero.getBoundingClientRect();
+          showTicker = hr.bottom < (topHeader.getBoundingClientRect().height || 52) + 8;
+        }
+      }
+      topHeader.classList.toggle('show-ticker', showTicker);
+    }
+
     let scrollTick = false;
     window.addEventListener('scroll', () => {
       if (scrollTick) return;
       scrollTick = true;
       requestAnimationFrame(() => {
         scrollTick = false;
-        const y = Math.max(0, window.scrollY || 0);
-        const topHeader = document.getElementById('topHeader');
-        if (topHeader) {
-          topHeader.classList.toggle('is-scrolled', y > 10);
-          let showTicker = false;
-          if (activeTab === 'month' && y > 40) {
-            const hero = document.getElementById('monthHeroCard');
-            if (hero && !hero.hidden) {
-              const hr = hero.getBoundingClientRect();
-              showTicker = hr.bottom < (topHeader.getBoundingClientRect().height || 52) + 8;
-            }
-          }
-          topHeader.classList.toggle('show-ticker', showTicker);
-        }
+        syncHeaderScrollState();
       });
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      if (activePopover) {
+        const pop = document.getElementById(activePopover.id);
+        if (!pop || !pop.classList.contains('open') || !positionPopover(pop, activePopover.anchorEl)) {
+          closeAllPopovers();
+        }
+      }
+      syncHeaderScrollState();
     }, { passive: true });
 
     /* ============================================================
