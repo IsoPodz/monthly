@@ -2,7 +2,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'monthly-bills-pwa-';
-const CACHE_NAME = `${CACHE_PREFIX}v1.6`;
+const CACHE_NAME = `${CACHE_PREFIX}v1.8`;
 const CORE_ASSETS = [
   './',
   './index.html',

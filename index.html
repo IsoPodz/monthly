@@ -793,6 +793,7 @@
     [data-zone="paid"]         { --zone-rgb: 100, 116, 139; --zone-k: 0.65; }
     [data-zone="cards"]        { --zone-rgb: 126, 168, 232; }
     [data-zone="installments"] { --zone-rgb: 212, 175, 106; }
+    [data-zone="category"]     { --zone-rgb: 167, 139, 250; }
     [data-zone="chart"]        { --zone-rgb: 148, 163, 184; }
     [data-zone="templates"]    { --zone-rgb: var(--accent-rgb); }
     [data-zone="archive"]      { --zone-rgb: 148, 163, 184; --zone-k: 0.65; }
@@ -914,51 +915,78 @@
     }
 
     /* ============================================================
-       TAB 1: MONTH HERO 2x2 + PROGRESS BAR
+       TAB 1: MONTH HERO 3-COL + PROGRESS BAR
        ============================================================ */
-    .hero-2x2 {
+    .hero-3col {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
     }
     .hstat {
-      padding: 10px 11px;
+      padding: 12px 10px;
       border-radius: var(--radius-md);
       background: var(--surface-soft);
       border: 1px solid var(--border);
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 5px;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
-    .hstat.is-accent {
-      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.13), rgba(var(--accent-rgb), 0.03));
-      border-color: rgba(var(--accent-rgb), 0.32);
+    .hstat.is-editable {
+      cursor: pointer;
+    }
+    @media (hover: hover) {
+      .hstat.is-editable:hover {
+        border-color: rgba(var(--accent-rgb), 0.38);
+      }
+    }
+    .hstat.is-positive {
+      background: var(--positive-soft);
+      border-color: rgba(21, 128, 61, 0.26);
+    }
+    html[data-theme-mode="dark"] .hstat.is-positive {
+      border-color: rgba(52, 211, 153, 0.30);
     }
     .hstat.is-deficit {
       background: var(--danger-soft);
       border-color: rgba(248, 113, 113, 0.45);
     }
     .hstat-lbl {
-      font-size: 0.71rem;
+      font-size: 0.72rem;
       font-weight: 700;
       color: var(--muted);
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: 4px;
+      white-space: nowrap;
+      max-width: 100%;
+      line-height: 1.25;
+    }
+    .hstat-edit-ico {
+      width: 11px;
+      height: 11px;
+      color: var(--accent);
+      flex-shrink: 0;
+      opacity: 0.9;
     }
     .hstat-val {
-      font-size: clamp(1rem, 4.5vw, 1.32rem);
+      font-size: clamp(0.84rem, 3.6vw, 1.24rem);
       font-weight: 800;
-      line-height: 1.15;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
       color: var(--text);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      max-width: 100%;
     }
     .hstat-val .unit {
-      font-size: 0.76rem;
+      font-size: 0.68em;
       font-weight: 700;
       color: var(--muted);
       margin-left: 2px;
@@ -970,29 +998,45 @@
     .budget-edit-btn {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
+      justify-content: center;
       width: 100%;
       padding: 0;
-      text-align: left;
+      text-align: center;
       min-width: 0;
     }
     .budget-edit-btn:active { opacity: 0.75; }
     .budget-inline-input {
       width: 100%;
-      padding: 4px 8px;
+      min-width: 0;
+      padding: 3px 6px;
       border-radius: 8px;
       border: 1.5px solid var(--accent);
       background: var(--surface);
-      font-size: 1.05rem;
+      font-size: clamp(0.84rem, 3.5vw, 1.05rem);
       font-weight: 800;
+      text-align: center;
       font-variant-numeric: tabular-nums;
       outline: none;
     }
 
+    @media (max-width: 420px) {
+      .hero-card { padding: 12px; }
+      .hero-3col { gap: 6px; }
+      .hstat { padding: 10px 6px; gap: 4px; }
+      .hstat-lbl { font-size: 0.68rem; gap: 3px; }
+      .hstat-val { font-size: clamp(0.78rem, 3.5vw, 0.96rem); }
+    }
+
+    @media (min-width: 920px) {
+      .hero-3col { gap: 10px; }
+      .hstat { padding: 14px 16px; gap: 6px; }
+      .hstat-lbl { font-size: 0.78rem; }
+      .hstat-val { font-size: 1.32rem; }
+    }
+
     .hero-goal-wrap {
-      margin-top: 8px;
-      padding-top: 9px;
+      margin-top: 10px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border-strong);
       display: flex;
       flex-direction: column;
@@ -1809,6 +1853,310 @@
       font-size: 0.76rem;
       color: #e2e8f0;
       padding: 4px 0;
+    }
+    .cc-edit-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s var(--ease-out);
+    }
+    .cc-edit-btn:hover { background: rgba(255, 255, 255, 0.15); color: #f8fafc; }
+    .cc-edit-btn:active { transform: scale(0.92); }
+    .cc-cycle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+    .cc-cycle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      color: #cbd5e1;
+    }
+    .cc-limit-wrap {
+      margin-top: 9px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cc-limit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.70rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+    .cc-util-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.67rem;
+      font-weight: 800;
+    }
+    .cc-util-badge.tone-ok {
+      background: rgba(52, 211, 153, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .cc-util-badge.tone-warn {
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+    }
+    .cc-util-badge.tone-high {
+      background: rgba(248, 113, 113, 0.22);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+    }
+    .cc-util-track {
+      height: 7px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .cc-util-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.28s var(--ease-out);
+      forced-color-adjust: none;
+    }
+    .cc-util-fill.tone-ok { background: linear-gradient(90deg, #10b981, #34d399); }
+    .cc-util-fill.tone-warn { background: linear-gradient(90deg, #d97706, #fbbf24); }
+    .cc-util-fill.tone-high { background: linear-gradient(90deg, #e11d48, #f87171); }
+    .cc-avail-val { font-weight: 800; color: #e2e8f0; }
+    .cc-avail-val.is-over { color: #fca5a5; }
+
+    /* Expense Categories (Auto-adapts across Light & Dark themes) */
+    [data-cat="housing"]      { --cat-c: #2563eb; }
+    [data-cat="utilities"]    { --cat-c: #059669; }
+    [data-cat="card"]         { --cat-c: #b45309; }
+    [data-cat="installment"]  { --cat-c: #7c3aed; }
+    [data-cat="subscription"] { --cat-c: #db2777; }
+    [data-cat="other"]        { --cat-c: #64748b; }
+    html[data-theme-mode="dark"] [data-cat="housing"]      { --cat-c: #60a5fa; }
+    html[data-theme-mode="dark"] [data-cat="utilities"]    { --cat-c: #34d399; }
+    html[data-theme-mode="dark"] [data-cat="card"]         { --cat-c: #d4af6a; }
+    html[data-theme-mode="dark"] [data-cat="installment"]  { --cat-c: #a78bfa; }
+    html[data-theme-mode="dark"] [data-cat="subscription"] { --cat-c: #f472b6; }
+    html[data-theme-mode="dark"] [data-cat="other"]        { --cat-c: #94a3b8; }
+
+    .cat-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--cat-c, var(--muted));
+      flex-shrink: 0;
+    }
+    .mini-chip.is-cat {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: color-mix(in srgb, var(--cat-c) 14%, transparent);
+      border-color: color-mix(in srgb, var(--cat-c) 36%, transparent);
+      color: var(--text-secondary);
+    }
+    html[data-theme-mode="dark"] .mini-chip.is-cat { color: var(--text); }
+
+    .cat-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.1s var(--ease-out);
+    }
+    .cat-chip-btn:active { transform: scale(0.95); }
+    .cat-chip-btn.active {
+      background: color-mix(in srgb, var(--cat-c, var(--accent)) 18%, var(--surface));
+      border-color: var(--cat-c, var(--accent));
+      color: var(--text);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--cat-c, var(--accent)) 35%, transparent);
+    }
+
+    .cat-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 10px;
+      margin-top: -2px;
+      scrollbar-width: none;
+    }
+    .cat-filter-bar::-webkit-scrollbar { display: none; }
+    .cat-filter-chip {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .cat-filter-chip.active {
+      background: color-mix(in srgb, var(--cat-c, var(--accent)) 18%, var(--surface));
+      border-color: var(--cat-c, var(--accent));
+      color: var(--text);
+    }
+
+    .cat-stack-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 3px;
+      height: 14px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--border);
+      padding: 2px;
+      margin-bottom: 12px;
+    }
+    .cat-stack-seg {
+      height: 100%;
+      min-width: 8px;
+      border-radius: 999px;
+      background: var(--cat-c);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: flex-grow 0.28s var(--ease-out), opacity 0.16s ease, transform 0.14s var(--ease-out);
+      forced-color-adjust: none;
+    }
+    .cat-stack-bar.has-active .cat-stack-seg:not(.is-active) { opacity: 0.34; }
+    .cat-stack-seg.is-active { transform: scaleY(1.12); }
+    .cat-break-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cat-break-item {
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .cat-break-item.is-active {
+      border-color: color-mix(in srgb, var(--cat-c) 52%, transparent);
+    }
+    .cat-break-btn {
+      width: 100%;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+    .cat-break-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .cat-break-name {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cat-break-cnt {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .cat-break-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .cat-break-amt {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .cat-break-pct {
+      min-width: 38px;
+      text-align: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      background: color-mix(in srgb, var(--cat-c) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--cat-c) 34%, transparent);
+      color: var(--text);
+    }
+    .cat-break-detail {
+      padding: 7px 11px 9px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .cat-break-bill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+    .cat-break-bill-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cat-break-foot {
+      margin-top: 8px;
+      font-size: 0.70rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
     }
 
     .inst-item {
@@ -3253,11 +3601,11 @@
 
         <!-- Summary Hero Card (scrollable, not sticky) -->
         <section class="hero-card" id="monthHeroCard" data-zone="hero">
-          <div class="hero-2x2">
-            <div class="hstat">
+          <div class="hero-3col">
+            <div class="hstat is-editable" id="heroBudgetBox">
               <div class="hstat-lbl">
                 <span>งบเดือนนี้</span>
-                <span style="font-size:0.65rem;color:var(--accent);">แตะแก้</span>
+                <svg class="hstat-edit-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
               </div>
               <button type="button" class="budget-edit-btn" id="budgetEditBtn" aria-label="แก้ไขงบเดือนนี้">
                 <span class="hstat-val tabular money-sensitive" id="heroBudgetVal">0.00<span class="unit">฿</span></span>
@@ -3270,14 +3618,9 @@
               <div class="hstat-val tabular money-sensitive" id="heroPlannedVal">0.00<span class="unit">฿</span></div>
             </div>
 
-            <div class="hstat is-accent">
-              <div class="hstat-lbl"><span>เหลือต้องจ่าย</span></div>
-              <div class="hstat-val tabular money-sensitive" id="heroRemainingVal">0.00<span class="unit">฿</span></div>
-            </div>
-
             <div class="hstat" id="heroNetBox">
               <div class="hstat-lbl"><span>คงเหลือ</span></div>
-              <div class="hstat-val tabular money-sensitive tone-ok" id="heroNetVal">0.00<span class="unit">฿</span></div>
+              <div class="hstat-val tabular money-sensitive" id="heroNetVal">0.00<span class="unit">฿</span></div>
             </div>
           </div>
 
@@ -3301,6 +3644,7 @@
             </div>
             <span class="group-subtotal tabular money-sensitive" id="billsOpenSubtotal">0.00 ฿</span>
           </div>
+          <div class="cat-filter-bar" id="monthCatFilterBar" role="tablist" aria-label="กรองตามหมวดหมู่" hidden></div>
           <div class="bill-list" id="billItemsList"></div>
           <div class="card-foot-left">
             <button type="button" class="mini-add-box" id="billListAddBtn">+ เพิ่มรายการ</button>
@@ -3390,8 +3734,20 @@
           </div>
         </section>
 
+        <!-- Category Breakdown -->
+        <section class="card stagger-card span-full" style="--stagger-i:2;" id="overviewCatBreakdownCard" data-zone="category">
+          <div class="group-head">
+            <div class="group-title-wrap">
+              <span class="group-title">สัดส่วนรายจ่ายตามหมวดหมู่</span>
+              <span class="count-badge" id="overviewCatMonthBadge">เดือนนี้</span>
+            </div>
+            <span class="group-subtotal tabular money-sensitive" id="overviewCatTotalVal">0.00 ฿</span>
+          </div>
+          <div id="overviewCatContent"></div>
+        </section>
+
         <!-- Reminders & Notes -->
-        <section class="card stagger-card span-full" style="--stagger-i:2;" id="overviewRemindersCard">
+        <section class="card stagger-card span-full" style="--stagger-i:3;" id="overviewRemindersCard">
           <div class="group-head">
             <div class="group-title-wrap">
               <span class="group-title">บันทึกความจำ &amp; แจ้งเตือน</span>
@@ -3403,7 +3759,7 @@
         </section>
 
         <!-- Monthly History Chart -->
-        <section class="card stagger-card span-full" style="--stagger-i:3;" data-zone="chart">
+        <section class="card stagger-card span-full" style="--stagger-i:4;" data-zone="chart">
           <div class="group-head">
             <div class="group-title-wrap">
               <span class="group-title">สถิติรายจ่าย</span>
@@ -3655,6 +4011,11 @@
       </div>
 
       <div class="field">
+        <label>หมวดหมู่ (ไม่บังคับ)</label>
+        <div class="cat-chip-grid" id="itemCategoryChips" role="group" aria-label="เลือกหมวดหมู่"></div>
+      </div>
+
+      <div class="field">
         <label>ประเภทยอดเงิน</label>
         <div class="seg-2" id="itemAmountTypeSeg">
           <button type="button" class="seg-btn active" data-amt-type="fixed">ยอดคงที่</button>
@@ -3720,6 +4081,10 @@
           <input id="f_amountRemark" type="text" maxlength="120" placeholder="เช่น รวมค่าซ่อม, จ่ายผ่านแอป, หักส่วนลด..." />
         </div>
       </div>
+      <div class="field" id="amountCatWrap">
+        <label>หมวดหมู่ (ไม่บังคับ)</label>
+        <div class="cat-chip-grid" id="amountCategoryChips" role="group" aria-label="เลือกหมวดหมู่"></div>
+      </div>
       <div id="amountSheetDeltaPreview" class="acc-sub tabular" style="min-height:16px;"></div>
       <div class="sheet-actions">
         <button type="button" class="btn btn-soft" id="amountSheetCancelBtn">ยกเลิก</button>
@@ -3771,7 +4136,7 @@
     <div class="sheet-head">
       <div>
         <div class="sheet-title" id="cardSheetTitle">+ เพิ่มบัตร</div>
-        <div class="sheet-sub">ตั้งชื่อบัตร เลขท้าย 4 ตัว และยอดคงเหลือบัตร</div>
+        <div class="sheet-sub">ตั้งชื่อบัตร วงเงิน ยอดคงเหลือ และรอบบิล</div>
       </div>
     </div>
     <form id="cardSheetForm" class="stack" style="gap:10px;">
@@ -3787,6 +4152,20 @@
         <div class="field">
           <label for="f_cardBalance">ยอดคงเหลือบัตร</label>
           <div class="input-wrap has-suffix"><input id="f_cardBalance" class="money-sensitive tabular" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" /><span class="input-suffix">฿</span></div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f_cardLimit">วงเงินบัตร (ไม่บังคับ)</label>
+        <div class="input-wrap has-suffix"><input id="f_cardLimit" class="money-sensitive tabular" type="number" inputmode="decimal" step="0.01" min="0" placeholder="เช่น 50000" /><span class="input-suffix">฿</span></div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="f_cardStatementDay">วันสรุปยอด (ไม่บังคับ)</label>
+          <div class="input-wrap"><input id="f_cardStatementDay" class="tabular" type="number" inputmode="numeric" min="1" max="31" placeholder="1-31" /></div>
+        </div>
+        <div class="field">
+          <label for="f_cardDueDay">วันครบกำหนดจ่าย (ไม่บังคับ)</label>
+          <div class="input-wrap"><input id="f_cardDueDay" class="tabular" type="number" inputmode="numeric" min="1" max="31" placeholder="1-31" /></div>
         </div>
       </div>
       <div class="sheet-actions">
@@ -4077,6 +4456,45 @@
     const NAV_STYLE_LABELS = { B: 'สไตล์ B', C: 'สไตล์ C', classic: 'Classic' };
     const FX_LABELS = { full: 'เต็ม', lite: 'เบา', off: 'ปิด' };
 
+    const CATEGORIES = [
+      { id: 'housing',      label: 'ที่พัก' },
+      { id: 'utilities',    label: 'น้ำ/ไฟ/เน็ต' },
+      { id: 'card',         label: 'บัตรเครดิต' },
+      { id: 'installment',  label: 'ผ่อนชำระ' },
+      { id: 'subscription', label: 'สมาชิก/แอป' },
+      { id: 'other',        label: 'อื่นๆ' }
+    ];
+    const CATEGORY_MAP = new Map(CATEGORIES.map(c => [c.id, c]));
+
+    function normalizeCategory(val) {
+      const k = typeof val === 'string' ? val.trim() : '';
+      return CATEGORY_MAP.has(k) ? k : '';
+    }
+
+    function getCategoryMeta(catId) {
+      return CATEGORY_MAP.get(catId) || CATEGORY_MAP.get('other');
+    }
+
+    function renderCategoryChipButtonsHtml(selectedCat) {
+      return CATEGORIES.map((c) => {
+        const active = selectedCat === c.id;
+        return `<button type="button" class="cat-chip-btn${active ? ' active' : ''}" data-cat="${c.id}" data-cat-val="${c.id}" aria-pressed="${active ? 'true' : 'false'}"><span class="cat-dot" aria-hidden="true"></span><span>${escapeHtml(c.label)}</span></button>`;
+      }).join('');
+    }
+
+    function renderCategoryMiniChipHtml(catId) {
+      const norm = normalizeCategory(catId);
+      if (!norm) return '';
+      const meta = getCategoryMeta(norm);
+      return `<span class="mini-chip is-cat" data-cat="${norm}"><span class="cat-dot" aria-hidden="true"></span><span>${escapeHtml(meta.label)}</span></span>`;
+    }
+
+    function normalizeDayOfMonth(val) {
+      const n = parseFiniteNumber(val);
+      const i = Math.floor(n);
+      return (Number.isInteger(n) && i >= 1 && i <= 31) ? i : 0;
+    }
+
     /* ============================================================
        2. SATANG-SAFE MATH & HELPERS
        ============================================================ */
@@ -4274,6 +4692,10 @@
           seenCardIds.add(id);
           const minPctRaw = parseFiniteNumber(c.minPct);
           const minPct = Number.isFinite(minPctRaw) ? Math.min(100, Math.max(0, Math.round(minPctRaw * 100) / 100)) : 8;
+          const rawLimit = normalizeNullableMoney(c.creditLimit);
+          const creditLimit = (rawLimit !== null && rawLimit > 0) ? rawLimit : null;
+          const statementDay = normalizeDayOfMonth(c.statementDay);
+          const dueDay = normalizeDayOfMonth(c.dueDay);
           cleanCards.push({
             id,
             name: (typeof c.name === 'string' && c.name.trim()) ? c.name.trim().slice(0, 60) : 'บัตรไม่ระบุชื่อ',
@@ -4281,6 +4703,9 @@
             minPct,
             balance: roundMoney(safeNonNegNum(c.balance, 0)),
             carryOver: roundMoney(safeNonNegNum(c.carryOver, 0)),
+            creditLimit,
+            statementDay,
+            dueDay,
             isActive: c.isActive !== false
           });
         });
@@ -4300,6 +4725,7 @@
             id,
             name: (typeof t.name === 'string' && t.name.trim()) ? t.name.trim().slice(0, 80) : 'รายการไม่ระบุชื่อ',
             subtitle: (typeof t.subtitle === 'string') ? t.subtitle.trim().slice(0, 80) : '',
+            category: normalizeCategory(t.category),
             group: 'full',
             amountType,
             defaultAmount: normalizeNullableMoney(t.defaultAmount),
@@ -4354,6 +4780,7 @@
                 templateId: (typeof it.templateId === 'string' && it.templateId.trim()) ? it.templateId.trim() : null,
                 nameSnapshot: (typeof it.nameSnapshot === 'string' && it.nameSnapshot.trim()) ? it.nameSnapshot.trim().slice(0, 80) : 'รายการไม่ระบุชื่อ',
                 subtitleSnapshot: (typeof it.subtitleSnapshot === 'string') ? it.subtitleSnapshot.trim().slice(0, 80) : '',
+                categorySnapshot: normalizeCategory(it.categorySnapshot),
                 remark: (typeof it.remark === 'string') ? it.remark.trim().slice(0, 120) : '',
                 groupSnapshot: 'full',
                 cardIdSnapshot: (typeof it.cardIdSnapshot === 'string' && it.cardIdSnapshot.trim()) ? it.cardIdSnapshot.trim() : null,
@@ -4526,6 +4953,9 @@
     let dismissedFinalBannerIds = new Set();
     let pendingFinalArchive = null; // { templateId, itemName }
     let lastSelectedChartMonth = null;
+    let activeMonthCatFilter = '';
+    let activeOverviewCat = '';
+    let amountSheetCategory = '';
     let displayedRemainingS = null;
     let remainingAnimFrame = 0;
     let lastTabIdx = 0;
@@ -4860,6 +5290,7 @@
           templateId: t.id,
           nameSnapshot: t.name,
           subtitleSnapshot: t.subtitle,
+          categorySnapshot: normalizeCategory(t.category),
           remark: '',
           groupSnapshot: t.group,
           cardIdSnapshot: t.cardId,
@@ -4934,16 +5365,16 @@
       if (p2m < 1) { p2m = 12; p2y -= 1; }
       const prev2Mk = `${p2y}-${String(p2m).padStart(2, '0')}`;
 
-      const cardA = { id: 'demo_card_1', name: 'บัตรตัวอย่าง A', last4: '1234', minPct: 8, balance: 28450.50, carryOver: 0, isActive: true };
-      const cardB = { id: 'demo_card_2', name: 'บัตรตัวอย่าง B', last4: '5678', minPct: 5, balance: 15200.00, carryOver: 0, isActive: true };
+      const cardA = { id: 'demo_card_1', name: 'บัตรตัวอย่าง A', last4: '1234', minPct: 8, balance: 28450.50, carryOver: 0, creditLimit: 50000, statementDay: 17, dueDay: 2, isActive: true };
+      const cardB = { id: 'demo_card_2', name: 'บัตรตัวอย่าง B', last4: '5678', minPct: 5, balance: 15200.00, carryOver: 0, creditLimit: 40000, statementDay: 25, dueDay: 10, isActive: true };
 
       const tpls = [
-        { id: 'demo_t1', name: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitle: 'จ่ายคงที่ทุกเดือน', group: 'full', amountType: 'fixed', defaultAmount: 6500.00, cardId: null, installmentTotal: null, order: 0, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t2', name: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitle: '', group: 'full', amountType: 'variable', defaultAmount: null, cardId: null, installmentTotal: null, order: 1, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t3', name: 'ผ่อนมือถือ (ตัวอย่าง)', subtitle: 'ตัดผ่านบัตร A', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: 10, order: 2, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t4', name: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitle: 'งวดสุดท้ายแล้ว', group: 'full', amountType: 'fixed', defaultAmount: 990.00, cardId: cardA.id, installmentTotal: 10, order: 3, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t5', name: 'ใบแจ้งหนี้บัตร A', subtitle: 'ใบแจ้งหนี้รายเดือน', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: null, order: 4, isActive: true, isOneTimeMonth: null },
-        { id: 'demo_t6', name: 'ใบแจ้งหนี้บัตร B', subtitle: 'ใบแจ้งหนี้รายเดือน', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardB.id, installmentTotal: null, order: 5, isActive: true, isOneTimeMonth: null }
+        { id: 'demo_t1', name: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitle: 'จ่ายคงที่ทุกเดือน', category: 'housing', group: 'full', amountType: 'fixed', defaultAmount: 6500.00, cardId: null, installmentTotal: null, order: 0, isActive: true, isOneTimeMonth: null },
+        { id: 'demo_t2', name: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitle: '', category: 'utilities', group: 'full', amountType: 'variable', defaultAmount: null, cardId: null, installmentTotal: null, order: 1, isActive: true, isOneTimeMonth: null },
+        { id: 'demo_t3', name: 'ผ่อนมือถือ (ตัวอย่าง)', subtitle: 'ตัดผ่านบัตร A', category: 'installment', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: 10, order: 2, isActive: true, isOneTimeMonth: null },
+        { id: 'demo_t4', name: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitle: 'งวดสุดท้ายแล้ว', category: 'installment', group: 'full', amountType: 'fixed', defaultAmount: 990.00, cardId: cardA.id, installmentTotal: 10, order: 3, isActive: true, isOneTimeMonth: null },
+        { id: 'demo_t5', name: 'ใบแจ้งหนี้บัตร A', subtitle: 'ใบแจ้งหนี้รายเดือน', category: 'card', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardA.id, installmentTotal: null, order: 4, isActive: true, isOneTimeMonth: null },
+        { id: 'demo_t6', name: 'ใบแจ้งหนี้บัตร B', subtitle: 'ใบแจ้งหนี้รายเดือน', category: 'card', group: 'full', amountType: 'variable', defaultAmount: null, cardId: cardB.id, installmentTotal: null, order: 5, isActive: true, isOneTimeMonth: null }
       ];
 
       state = {
@@ -4992,35 +5423,35 @@
       state.months[prev2Mk] = {
         budget: 25000, isClosed: true,
         items: [
-          { id: 'd2_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 6500, shortfall: 0, status: 'paid' },
-          { id: 'd2_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1420, amount: 1580.50, payMode: 'full', customAmount: null, paidAmount: 1580.50, shortfall: 0, status: 'paid' },
-          { id: 'd2_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 5, installmentTotal: 10, prevAmount: 3011, amount: 3011, payMode: 'full', customAmount: null, paidAmount: 3011, shortfall: 0, status: 'paid' },
-          { id: 'd2_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 8, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
-          { id: 'd2_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7500, amount: 8200, payMode: 'full', customAmount: null, paidAmount: 8200, shortfall: 0, status: 'paid' }
+          { id: 'd2_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', categorySnapshot: 'housing', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 6500, shortfall: 0, status: 'paid' },
+          { id: 'd2_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', categorySnapshot: 'utilities', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1420, amount: 1580.50, payMode: 'full', customAmount: null, paidAmount: 1580.50, shortfall: 0, status: 'paid' },
+          { id: 'd2_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', categorySnapshot: 'installment', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 5, installmentTotal: 10, prevAmount: 3011, amount: 3011, payMode: 'full', customAmount: null, paidAmount: 3011, shortfall: 0, status: 'paid' },
+          { id: 'd2_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', categorySnapshot: 'installment', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 8, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
+          { id: 'd2_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', categorySnapshot: 'card', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7500, amount: 8200, payMode: 'full', customAmount: null, paidAmount: 8200, shortfall: 0, status: 'paid' }
         ]
       };
 
       state.months[prevMk] = {
         budget: 25000, isClosed: true,
         items: [
-          { id: 'd1_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 6500, shortfall: 0, status: 'paid' },
-          { id: 'd1_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1580.50, amount: 1495.25, payMode: 'full', customAmount: null, paidAmount: 1495.25, shortfall: 0, status: 'paid' },
-          { id: 'd1_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 6, installmentTotal: 10, prevAmount: 3011, amount: 2937, payMode: 'full', customAmount: null, paidAmount: 2937, shortfall: 0, status: 'paid' },
-          { id: 'd1_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 9, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
-          { id: 'd1_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 8200, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 7913.80, shortfall: 0, status: 'paid' },
-          { id: 'd1_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3200, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 3032.84, shortfall: 0, status: 'paid' }
+          { id: 'd1_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', categorySnapshot: 'housing', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 6500, shortfall: 0, status: 'paid' },
+          { id: 'd1_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', categorySnapshot: 'utilities', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1580.50, amount: 1495.25, payMode: 'full', customAmount: null, paidAmount: 1495.25, shortfall: 0, status: 'paid' },
+          { id: 'd1_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', categorySnapshot: 'installment', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 6, installmentTotal: 10, prevAmount: 3011, amount: 2937, payMode: 'full', customAmount: null, paidAmount: 2937, shortfall: 0, status: 'paid' },
+          { id: 'd1_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', categorySnapshot: 'installment', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 9, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 990, shortfall: 0, status: 'paid' },
+          { id: 'd1_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', categorySnapshot: 'card', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 8200, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 7913.80, shortfall: 0, status: 'paid' },
+          { id: 'd1_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', categorySnapshot: 'card', groupSnapshot: 'full', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3200, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 3032.84, shortfall: 0, status: 'paid' }
         ]
       };
 
       state.months[mk] = {
         budget: 25000, isClosed: false,
         items: [
-          { id: 'd0_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
-          { id: 'd0_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1495.25, amount: null, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'pending_amount' },
-          { id: 'd0_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 7, installmentTotal: 10, prevAmount: 2937, amount: 3011.00, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
-          { id: 'd0_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'งวดสุดท้ายแล้ว', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 10, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
-          { id: 'd0_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7913.80, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
-          { id: 'd0_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', groupSnapshot: 'full', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3032.84, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' }
+          { id: 'd0_1', templateId: 'demo_t1', nameSnapshot: 'ค่าเช่าห้อง (ตัวอย่าง)', subtitleSnapshot: 'จ่ายคงที่ทุกเดือน', categorySnapshot: 'housing', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'fixed', installmentNo: null, installmentTotal: null, prevAmount: 6500, amount: 6500, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
+          { id: 'd0_2', templateId: 'demo_t2', nameSnapshot: 'ค่าไฟฟ้า (ตัวอย่าง)', subtitleSnapshot: '', categorySnapshot: 'utilities', groupSnapshot: 'full', cardIdSnapshot: null, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 1495.25, amount: null, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'pending_amount' },
+          { id: 'd0_3', templateId: 'demo_t3', nameSnapshot: 'ผ่อนมือถือ (ตัวอย่าง)', subtitleSnapshot: 'ตัดผ่านบัตร A', categorySnapshot: 'installment', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: 7, installmentTotal: 10, prevAmount: 2937, amount: 3011.00, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
+          { id: 'd0_4', templateId: 'demo_t4', nameSnapshot: 'ผ่อนหูฟัง (ตัวอย่าง)', subtitleSnapshot: 'งวดสุดท้ายแล้ว', categorySnapshot: 'installment', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'fixed', installmentNo: 10, installmentTotal: 10, prevAmount: 990, amount: 990, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
+          { id: 'd0_5', templateId: 'demo_t5', nameSnapshot: 'ใบแจ้งหนี้บัตร A', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', categorySnapshot: 'card', groupSnapshot: 'full', cardIdSnapshot: cardA.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 7913.80, amount: 7913.80, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' },
+          { id: 'd0_6', templateId: 'demo_t6', nameSnapshot: 'ใบแจ้งหนี้บัตร B', subtitleSnapshot: 'ใบแจ้งหนี้รายเดือน', categorySnapshot: 'card', groupSnapshot: 'full', cardIdSnapshot: cardB.id, amountTypeSnapshot: 'variable', installmentNo: null, installmentTotal: null, prevAmount: 3032.84, amount: 3032.84, payMode: 'full', customAmount: null, paidAmount: 0, shortfall: 0, status: 'unpaid' }
         ]
       };
 
@@ -5070,6 +5501,8 @@
       dismissedFinalBannerIds.clear();
       backupReminderActive = false;
       lastSelectedChartMonth = null;
+      activeMonthCatFilter = '';
+      activeOverviewCat = '';
       displayedRemainingS = null;
       closeAllPopovers();
       closeAllSheets();
@@ -5144,11 +5577,11 @@
 
     function animateRollingNumber(el, targetSatang, suffixHtml = '<span class="unit">฿</span>') {
       cancelAnimationFrame(remainingAnimFrame);
-      if (!el) return;
       const tickerVal = document.getElementById('headerTickerVal');
+      if (!el && !tickerVal) return;
       const renderVal = (s) => {
         const formatted = fmtMoney(fromSatang(s), 2);
-        el.innerHTML = `${formatted}${suffixHtml}`;
+        if (el) el.innerHTML = `${formatted}${suffixHtml}`;
         if (tickerVal) tickerVal.textContent = `${formatted} ฿`;
       };
       if (isFxOff() || displayedRemainingS === null || Math.abs(targetSatang - displayedRemainingS) < 1) {
@@ -5621,6 +6054,7 @@
       let subChips = '';
       const cleanSub = (it.subtitleSnapshot || '').trim();
       if (cleanSub && cleanSub !== 'ยอดเปลี่ยนทุกเดือน') subChips += `<span>${escapeHtml(cleanSub)}</span>`;
+      subChips += renderCategoryMiniChipHtml(it.categorySnapshot);
       if (card) subChips += `<span class="mini-chip is-card">${escapeHtml(card.last4 ? `•${card.last4}` : card.name.slice(0, 10))}</span>`;
       if (it.installmentTotal) {
         subChips += `<span class="mini-chip${isFinal ? ' is-final' : ''}">${it.installmentNo || 1}/${it.installmentTotal}${isFinal ? ' • งวดสุดท้าย' : ''}</span>`;
@@ -5748,15 +6182,16 @@
         fib.hidden = true;
       }
 
-      // Hero 2x2 Summary
+      // Hero 3-Column Summary
       document.getElementById('heroBudgetVal').innerHTML = `${fmtMoney(fromSatang(sum.budgetS), 2)}<span class="unit">฿</span>`;
       document.getElementById('heroPlannedVal').innerHTML = `${fmtMoney(fromSatang(sum.plannedTotalS), 2)}<span class="unit">฿</span>`;
-      animateRollingNumber(document.getElementById('heroRemainingVal'), sum.remainingToPayS);
+      animateRollingNumber(null, sum.remainingToPayS);
       const netValEl = document.getElementById('heroNetVal');
       const netBox = document.getElementById('heroNetBox');
       netValEl.innerHTML = `${fmtMoney(fromSatang(sum.netRemainingS), 2)}<span class="unit">฿</span>`;
-      netValEl.classList.toggle('tone-ok', sum.netRemainingS >= 0);
+      netValEl.classList.toggle('tone-ok', sum.netRemainingS > 0);
       netValEl.classList.toggle('tone-neg', sum.netRemainingS < 0);
+      netBox.classList.toggle('is-positive', sum.netRemainingS > 0);
       netBox.classList.toggle('is-deficit', sum.netRemainingS < 0);
 
       document.getElementById('heroProgressLabel').textContent = `จ่ายแล้ว ${sum.completedCount}/${sum.totalCount} รายการ`;
@@ -5818,14 +6253,49 @@
       const linkedInstsMap = matchLinkedInstallmentsForMonth(state, month.items);
       const openItems = month.items.filter(it => it.status !== 'paid' && it.status !== 'skipped');
       const paidDone = month.items.filter(it => it.status === 'paid' || it.status === 'skipped');
-      const openSubtotalS = sum.openSubtotalS;
 
-      document.getElementById('billsOpenCount').textContent = String(openItems.length);
-      document.getElementById('billsOpenSubtotal').textContent = `${fmtMoney(fromSatang(openSubtotalS), 2)} ฿`;
+      // Category Filter Bar (Tab 1)
+      const presentCatSet = new Set();
+      month.items.forEach((it) => {
+        if (it.status === 'skipped') return;
+        const c = normalizeCategory(it.categorySnapshot);
+        if (c) presentCatSet.add(c);
+      });
+      const presentCats = CATEGORIES.filter(c => presentCatSet.has(c.id));
+      const filterBar = document.getElementById('monthCatFilterBar');
+      if (presentCats.length === 0) {
+        activeMonthCatFilter = '';
+        if (filterBar) { filterBar.hidden = true; filterBar.innerHTML = ''; }
+      } else {
+        if (activeMonthCatFilter && !presentCatSet.has(activeMonthCatFilter)) {
+          activeMonthCatFilter = '';
+        }
+        if (filterBar) {
+          filterBar.hidden = false;
+          const allActive = !activeMonthCatFilter;
+          filterBar.innerHTML = `<button type="button" class="cat-filter-chip${allActive ? ' active' : ''}" role="tab" aria-selected="${allActive ? 'true' : 'false'}" data-cat-filter=""><span>ทั้งหมด</span></button>`
+            + presentCats.map((c) => {
+              const isAct = activeMonthCatFilter === c.id;
+              return `<button type="button" class="cat-filter-chip${isAct ? ' active' : ''}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" data-cat="${c.id}" data-cat-filter="${c.id}"><span class="cat-dot" aria-hidden="true"></span><span>${escapeHtml(c.label)}</span></button>`;
+            }).join('');
+        }
+      }
+
+      const filteredOpenItems = activeMonthCatFilter
+        ? openItems.filter(it => normalizeCategory(it.categorySnapshot) === activeMonthCatFilter)
+        : openItems;
+      const filteredOpenSubtotalS = activeMonthCatFilter
+        ? filteredOpenItems.reduce((acc, it) => acc + (it.amount !== null ? toSatang(it.amount) : 0), 0)
+        : sum.openSubtotalS;
+
+      document.getElementById('billsOpenCount').textContent = activeMonthCatFilter
+        ? `${filteredOpenItems.length}/${openItems.length}`
+        : String(openItems.length);
+      document.getElementById('billsOpenSubtotal').textContent = `${fmtMoney(fromSatang(filteredOpenSubtotalS), 2)} ฿`;
       let openBillsHtml = '';
-      if (openItems.length) {
-        const variableOpenItems = openItems.filter(it => it.amountTypeSnapshot === 'variable');
-        const fixedOpenItems = openItems.filter(it => it.amountTypeSnapshot !== 'variable');
+      if (filteredOpenItems.length) {
+        const variableOpenItems = filteredOpenItems.filter(it => it.amountTypeSnapshot === 'variable');
+        const fixedOpenItems = filteredOpenItems.filter(it => it.amountTypeSnapshot !== 'variable');
         const parts = [];
         if (variableOpenItems.length > 0) {
           parts.push(`<div class="bill-type-head is-variable"><span class="bill-type-dot" aria-hidden="true"></span><span>ยอดเปลี่ยนทุกเดือน</span><span class="bill-type-cnt tabular">${variableOpenItems.length}</span></div>`);
@@ -5840,9 +6310,11 @@
         }
         openBillsHtml = parts.join('');
       } else {
-        const emptyListMsg = month.items.length === 0
-          ? 'ยังไม่มีรายการในเดือนนี้'
-          : (sum.totalCount === 0 ? 'ไม่มีรายการที่ต้องจ่ายในเดือนนี้' : 'จ่ายครบหมดแล้ว ✓');
+        const emptyListMsg = activeMonthCatFilter
+          ? 'ไม่มีรายการค้างจ่ายในหมวดนี้ ✓'
+          : (month.items.length === 0
+            ? 'ยังไม่มีรายการในเดือนนี้'
+            : (sum.totalCount === 0 ? 'ไม่มีรายการที่ต้องจ่ายในเดือนนี้' : 'จ่ายครบหมดแล้ว ✓'));
         openBillsHtml = `<div class="acc-sub" style="text-align:center;padding:8px 0;">${emptyListMsg}</div>`;
       }
       document.getElementById('billItemsList').innerHTML = openBillsHtml;
@@ -5886,6 +6358,38 @@
         cardsListEl.innerHTML = activeCards.map((c) => {
           const linked = month.items.filter(it => it.cardIdSnapshot === c.id && it.status !== 'skipped');
           const insts = linked.filter(it => it.installmentTotal);
+          const hasCycle = c.statementDay > 0 || c.dueDay > 0;
+          let cycleHtml = '';
+          if (hasCycle) {
+            const pills = [];
+            if (c.statementDay > 0) pills.push(`<span class="cc-cycle-pill tabular">สรุปยอดทุกวันที่ ${c.statementDay}</span>`);
+            if (c.dueDay > 0) pills.push(`<span class="cc-cycle-pill tabular">ครบกำหนดทุกวันที่ ${c.dueDay}</span>`);
+            cycleHtml = `<div class="cc-cycle-row">${pills.join('')}</div>`;
+          }
+          let limitHtml = '';
+          if (c.creditLimit && c.creditLimit > 0) {
+            const usedS = toSatang(c.balance);
+            const limitS = toSatang(c.creditLimit);
+            const availS = limitS - usedS;
+            const pctRaw = limitS > 0 ? Math.round((usedS / limitS) * 100) : 0;
+            const barPct = Math.min(100, Math.max(0, pctRaw));
+            const toneCls = pctRaw >= 80 ? 'tone-high' : (pctRaw >= 50 ? 'tone-warn' : 'tone-ok');
+            limitHtml = `
+              <div class="cc-limit-wrap">
+                <div class="cc-limit-row">
+                  <span class="cc-util-badge ${toneCls} tabular">ใช้วงเงิน ${pctRaw}%</span>
+                  <span class="money-sensitive tabular">วงเงิน ${fmtMoney(c.creditLimit, 2)} ฿</span>
+                </div>
+                <div class="cc-util-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${barPct}"><div class="cc-util-fill ${toneCls}" style="width:${barPct}%;"></div></div>
+                <div class="cc-limit-row">
+                  ${availS >= 0
+                    ? `<span>วงเงินคงเหลือ</span><span class="cc-avail-val money-sensitive tabular">${fmtMoney(fromSatang(availS), 2)} ฿</span>`
+                    : `<span style="color:#fca5a5;">เกินวงเงิน</span><span class="cc-avail-val is-over money-sensitive tabular">+${fmtMoney(fromSatang(Math.abs(availS)), 2)} ฿</span>`
+                  }
+                </div>
+              </div>
+            `;
+          }
           return `
             <div class="cc-card" data-tilt-card="1">
               <div class="cc-top">
@@ -5896,7 +6400,11 @@
                   <div class="cc-name">${escapeHtml(c.name)}</div>
                   ${c.last4 ? `<div class="cc-last4">•••• ${escapeHtml(c.last4)}</div>` : ''}
                 </div>
+                <button type="button" class="cc-edit-btn" data-act="edit-card" data-id="${escapeHtml(c.id)}" title="แก้ไขบัตร / วงเงิน / รอบบิล" aria-label="แก้ไขบัตร ${escapeHtml(c.name)}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </button>
               </div>
+              ${cycleHtml}
               <button type="button" class="cc-bal-btn" data-act="edit-card-bal" data-id="${escapeHtml(c.id)}">
                 <div>
                   <div class="cc-bal-lbl">ยอดคงเหลือบัตร (แตะอัปเดต)</div>
@@ -5904,6 +6412,7 @@
                 </div>
                 <span style="font-size:0.75rem;color:#cbd5e1;">✎</span>
               </button>
+              ${limitHtml}
               ${linked.length ? `
                 <div class="cc-acc accordion">
                   <button type="button" class="accordion-header" data-act="toggle-local-acc" aria-expanded="false">
@@ -6055,6 +6564,9 @@
         }).join('');
       }
 
+      // 2.2 Category Breakdown
+      renderOverviewCategoryBreakdown();
+
       // 2.5 Reminders & Notes
       const allReminders = Array.isArray(state.reminders) ? state.reminders : [];
       const remOrder = { due: 0, upcoming: 1, other: 2, note: 3, done: 4 };
@@ -6146,6 +6658,98 @@
       bindTiltCards();
     }
 
+    function renderOverviewCategoryBreakdown() {
+      const mk = state.activeMonthKey;
+      const month = state.months[mk] || { items: [] };
+      const badgeEl = document.getElementById('overviewCatMonthBadge');
+      const totalEl = document.getElementById('overviewCatTotalVal');
+      const contentEl = document.getElementById('overviewCatContent');
+      if (!contentEl) return;
+      if (badgeEl) badgeEl.textContent = fmtMonthLabel(mk);
+
+      const orderIdx = new Map(CATEGORIES.map((c, i) => [c.id, i]));
+      const bucketMap = new Map();
+      let pendingCnt = 0;
+
+      month.items.forEach((it) => {
+        if (it.status === 'skipped') return;
+        if (it.amount === null) {
+          pendingCnt += 1;
+          return;
+        }
+        const key = normalizeCategory(it.categorySnapshot) || 'other';
+        let b = bucketMap.get(key);
+        if (!b) {
+          b = { id: key, totalS: 0, count: 0, items: [] };
+          bucketMap.set(key, b);
+        }
+        b.totalS += toSatang(it.amount);
+        b.count += 1;
+        b.items.push(it);
+      });
+
+      const buckets = Array.from(bucketMap.values()).sort((a, b) => {
+        if (b.totalS !== a.totalS) return b.totalS - a.totalS;
+        return (orderIdx.get(a.id) ?? 99) - (orderIdx.get(b.id) ?? 99);
+      });
+      const grandTotalS = buckets.reduce((acc, b) => acc + b.totalS, 0);
+      if (totalEl) totalEl.textContent = `${fmtMoney(fromSatang(grandTotalS), 2)} ฿`;
+
+      if (grandTotalS <= 0) {
+        activeOverviewCat = '';
+        contentEl.innerHTML = `<div class="acc-sub" style="text-align:center;padding:10px 0;">ยังไม่มีรายการที่ระบุยอดในเดือนนี้</div>${pendingCnt > 0 ? `<div class="cat-break-foot">ไม่รวม ${pendingCnt} รายการที่รอระบุยอด</div>` : ''}`;
+        return;
+      }
+
+      if (activeOverviewCat && !bucketMap.has(activeOverviewCat)) {
+        activeOverviewCat = '';
+      }
+
+      const barBuckets = buckets.filter(b => b.totalS > 0);
+      const stackBarHtml = `<div class="cat-stack-bar${activeOverviewCat ? ' has-active' : ''}" role="group" aria-label="กราฟสัดส่วนตามหมวดหมู่">${barBuckets.map((b) => {
+        const meta = getCategoryMeta(b.id);
+        const pct = Math.round((b.totalS / grandTotalS) * 100);
+        const isAct = activeOverviewCat === b.id;
+        return `<button type="button" class="cat-stack-seg${isAct ? ' is-active' : ''}" data-cat="${b.id}" data-cat-toggle="${b.id}" style="flex:${Math.max(1, b.totalS)} 1 0%;" aria-pressed="${isAct ? 'true' : 'false'}" aria-label="${escapeHtml(meta.label)} ${pct}%"></button>`;
+      }).join('')}</div>`;
+
+      const listHtml = `<div class="cat-break-list">${buckets.map((b) => {
+        const meta = getCategoryMeta(b.id);
+        const pct = Math.round((b.totalS / grandTotalS) * 100);
+        const isAct = activeOverviewCat === b.id;
+        const detailHtml = isAct
+          ? `<div class="cat-break-detail">${b.items.map((it) => `
+              <div class="cat-break-bill">
+                <span class="cat-break-bill-name">${it.status === 'paid' ? '<span style="color:var(--positive);font-weight:800;">✓</span>' : ''}<span>${escapeHtml(it.nameSnapshot)}</span></span>
+                <span class="money-sensitive tabular" style="font-weight:700;color:var(--text);white-space:nowrap;">${fmtMoney(it.amount, 2)} ฿</span>
+              </div>
+            `).join('')}</div>`
+          : '';
+        return `
+          <div class="cat-break-item${isAct ? ' is-active' : ''}" data-cat="${b.id}">
+            <button type="button" class="cat-break-btn" data-cat-toggle="${b.id}" aria-expanded="${isAct ? 'true' : 'false'}">
+              <div class="cat-break-left">
+                <span class="cat-dot" aria-hidden="true"></span>
+                <span class="cat-break-name">${escapeHtml(meta.label)}</span>
+                <span class="cat-break-cnt tabular">${b.count} รายการ</span>
+              </div>
+              <div class="cat-break-right">
+                <span class="cat-break-amt money-sensitive tabular">${fmtMoney(fromSatang(b.totalS), 2)} ฿</span>
+                <span class="cat-break-pct tabular">${pct}%</span>
+              </div>
+            </button>
+            ${detailHtml}
+          </div>
+        `;
+      }).join('')}</div>`;
+
+      const footHtml = pendingCnt > 0
+        ? `<div class="cat-break-foot">ไม่รวม ${pendingCnt} รายการที่รอระบุยอด</div>`
+        : '';
+
+      contentEl.innerHTML = stackBarHtml + listHtml + footHtml;
+    }
+
     function syncHistoryChartSelection(summaries = null) {
       const chartEl = document.getElementById('historyBarChart');
       if (chartEl) {
@@ -6220,6 +6824,7 @@
                 <div class="tpl-name">${escapeHtml(t.name)}</div>
                 <div class="tpl-sub">
                   <span>${t.amountType === 'variable' ? 'ยอดเปลี่ยน' : `คงที่ <span class="money-sensitive tabular">${t.defaultAmount !== null ? fmtShortNum(t.defaultAmount) + ' ฿' : '-'}</span>`}</span>
+                  ${renderCategoryMiniChipHtml(t.category)}
                   ${card ? `<span>• ${escapeHtml(card.last4 ? `${card.name} (${card.last4})` : card.name)}</span>` : ''}
                   ${t.installmentTotal ? `<span>• ผ่อน ${t.installmentTotal} งวด</span>` : ''}
                 </div>
@@ -6270,6 +6875,8 @@
                 <div class="tpl-name">${escapeHtml(c.name)} ${c.last4 ? `<span class="mini-chip is-card">•${escapeHtml(c.last4)}</span>` : ''}</div>
                 <div class="tpl-sub">
                   <span class="money-sensitive">คงเหลือ ${fmtMoney(c.balance, 2)} ฿</span>
+                  ${c.creditLimit && c.creditLimit > 0 ? `<span class="tabular">• วงเงิน <span class="money-sensitive">${fmtShortNum(c.creditLimit)}</span> ฿ (${Math.round((toSatang(c.balance) / toSatang(c.creditLimit)) * 100)}%)</span>` : ''}
+                  ${(c.statementDay > 0 || c.dueDay > 0) ? `<span class="tabular">• ${escapeHtml([c.statementDay > 0 ? `สรุป ${c.statementDay}` : '', c.dueDay > 0 ? `จ่าย ${c.dueDay}` : ''].filter(Boolean).join(' / '))}</span>` : ''}
                   ${!c.isActive ? '<span>• เก็บเข้ากรุ</span>' : ''}
                 </div>
               </div>
@@ -6776,10 +7383,12 @@
       document.querySelectorAll('#itemScopeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.scope === itemSheetCtx.scope));
       document.querySelectorAll('#itemAmountTypeSeg .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.amtType === itemSheetCtx.amountType));
       document.getElementById('f_itemAmountLabel').textContent = itemSheetCtx.amountType === 'variable' ? 'ยอดเดือนนี้ (เว้นว่างได้)' : 'ยอดเงิน';
+      const catWrap = document.getElementById('itemCategoryChips');
+      if (catWrap) catWrap.innerHTML = renderCategoryChipButtonsHtml(itemSheetCtx.category || '');
     }
 
     function openAddItemSheet(defaultScope = 'permanent') {
-      itemSheetCtx = { mode: 'create', scope: defaultScope, amountType: 'fixed', tplId: null, itemId: null };
+      itemSheetCtx = { mode: 'create', scope: defaultScope, amountType: 'fixed', category: '', tplId: null, itemId: null };
       document.getElementById('itemSheetTitle').textContent = '+ เพิ่มรายการ';
       document.getElementById('itemSheetSub').textContent = 'เลือกเพิ่มถาวรทุกเดือน หรือเฉพาะเดือนนี้';
       document.getElementById('itemScopeWrap').hidden = false;
@@ -6797,7 +7406,7 @@
       const initialAmt = t.amountType === 'fixed'
         ? t.defaultAmount
         : (curItem && curItem.amount !== null ? curItem.amount : null);
-      itemSheetCtx = { mode: 'edit-tpl', scope: 'permanent', amountType: t.amountType, tplId: t.id, itemId: null, initialAmt };
+      itemSheetCtx = { mode: 'edit-tpl', scope: 'permanent', amountType: t.amountType, category: normalizeCategory(t.category), tplId: t.id, itemId: null, initialAmt };
       document.getElementById('itemSheetTitle').textContent = 'แก้ไขแม่แบบ';
       document.getElementById('itemSheetSub').textContent = 'อัปเดตแม่แบบและซิงค์ชื่อ/งวดผ่อนในเดือนที่เปิดอยู่ (ไม่แตะเดือนเก่า)';
       document.getElementById('itemScopeWrap').hidden = true;
@@ -6819,7 +7428,7 @@
       }
       const it = month && month.items.find(x => x.id === itemId);
       if (!it) return;
-      itemSheetCtx = { mode: 'edit-item', scope: 'onetime', amountType: it.amountTypeSnapshot, tplId: null, itemId: it.id };
+      itemSheetCtx = { mode: 'edit-item', scope: 'onetime', amountType: it.amountTypeSnapshot, category: normalizeCategory(it.categorySnapshot), tplId: null, itemId: it.id };
       document.getElementById('itemSheetTitle').textContent = 'แก้ไขรายการผ่อน / บิล';
       document.getElementById('itemSheetSub').textContent = 'แก้ไขรายละเอียดและงวดผ่อนเฉพาะเดือนนี้';
       document.getElementById('itemScopeWrap').hidden = true;
@@ -6871,6 +7480,8 @@
       const deltaPrev = document.getElementById('amountSheetDeltaPreview');
       const remarkWrap = document.getElementById('amountRemarkWrap');
       const remarkInp = document.getElementById('f_amountRemark');
+      const catWrap = document.getElementById('amountCatWrap');
+      const catChips = document.getElementById('amountCategoryChips');
       chips.innerHTML = '';
       deltaPrev.textContent = '';
       deltaPrev.hidden = true;
@@ -6885,6 +7496,8 @@
         inp.value = fmtRawDecimal(card.balance);
         if (remarkWrap) remarkWrap.hidden = true;
         if (remarkInp) remarkInp.value = '';
+        if (catWrap) catWrap.hidden = true;
+        amountSheetCategory = '';
         openSheet('amountSheetPanel');
         focusSheetField('amountSheetPanel', inp, true, 180);
         return;
@@ -6900,6 +7513,9 @@
       inp.value = it.amount !== null ? fmtRawDecimal(it.amount) : '';
       if (remarkWrap) remarkWrap.hidden = false;
       if (remarkInp) remarkInp.value = it.remark || '';
+      amountSheetCategory = normalizeCategory(it.categorySnapshot);
+      if (catWrap) catWrap.hidden = false;
+      if (catChips) catChips.innerHTML = renderCategoryChipButtonsHtml(amountSheetCategory);
       if (it.prevAmount !== null) {
         chips.innerHTML = `<button type="button" class="preset-chip" data-fill-amt="${fmtRawDecimal(it.prevAmount)}">ใช้ยอดครั้งก่อน (<span class="money-sensitive tabular">${fmtShortNum(it.prevAmount)}</span>)</button>`;
       }
@@ -6958,6 +7574,9 @@
         document.getElementById('f_cardName').value = c.name;
         document.getElementById('f_cardLast4').value = c.last4 || '';
         document.getElementById('f_cardBalance').value = fmtRawDecimal(c.balance);
+        document.getElementById('f_cardLimit').value = (c.creditLimit && c.creditLimit > 0) ? fmtRawDecimal(c.creditLimit) : '';
+        document.getElementById('f_cardStatementDay').value = c.statementDay > 0 ? String(c.statementDay) : '';
+        document.getElementById('f_cardDueDay').value = c.dueDay > 0 ? String(c.dueDay) : '';
       } else {
         document.getElementById('cardSheetTitle').textContent = '+ เพิ่มบัตร';
       }
@@ -7245,6 +7864,8 @@
       if (idx > 0) {
         state.activeMonthKey = keys[idx - 1];
         pendingFinalArchive = null;
+        activeMonthCatFilter = '';
+        activeOverviewCat = '';
         displayedRemainingS = null;
         saveState();
         renderMonthView();
@@ -7256,6 +7877,8 @@
       if (idx >= 0 && idx < keys.length - 1) {
         state.activeMonthKey = keys[idx + 1];
         pendingFinalArchive = null;
+        activeMonthCatFilter = '';
+        activeOverviewCat = '';
         displayedRemainingS = null;
         saveState();
         renderMonthView();
@@ -7331,6 +7954,13 @@
     // Inline Budget Editing
     const budgetEditBtn = document.getElementById('budgetEditBtn');
     const budgetInput = document.getElementById('budgetInlineInput');
+    const heroBudgetBox = document.getElementById('heroBudgetBox');
+    if (heroBudgetBox) {
+      heroBudgetBox.addEventListener('click', (e) => {
+        if (e.target === budgetInput || e.target.closest('#budgetEditBtn')) return;
+        if (!budgetEditBtn.hidden) budgetEditBtn.click();
+      });
+    }
     budgetEditBtn.addEventListener('click', () => {
       const m = state.months[state.activeMonthKey];
       budgetEditBtn.hidden = true;
@@ -7397,8 +8027,19 @@
       e.currentTarget.setAttribute('aria-expanded', String(open));
     });
 
-    // Delegated clicks inside Month View (Check / PayMode / Copy / Edit / Unskip / Reminders)
+    // Delegated clicks inside Month View (Check / PayMode / Copy / Edit / Unskip / Reminders / Category Filter)
     const viewMonthEl = document.getElementById('view-month');
+    const monthCatFilterBarEl = document.getElementById('monthCatFilterBar');
+    if (monthCatFilterBarEl) {
+      monthCatFilterBarEl.addEventListener('click', (e) => {
+        const chip = e.target.closest('[data-cat-filter]');
+        if (!chip) return;
+        const val = chip.dataset.catFilter || '';
+        activeMonthCatFilter = (val && activeMonthCatFilter === val) ? '' : val;
+        triggerHaptic(5);
+        renderMonthView();
+      });
+    }
     viewMonthEl.addEventListener('click', async (e) => {
       const remBtn = e.target.closest('[data-rem-act]');
       if (remBtn) {
@@ -7435,6 +8076,7 @@
             templateId: null,
             nameSnapshot: r.title,
             subtitleSnapshot: r.note ? r.note.slice(0, 80) : fmtReminderDueText(r),
+            categorySnapshot: '',
             remark: '',
             groupSnapshot: 'full',
             cardIdSnapshot: null,
@@ -7668,6 +8310,13 @@
     // Item Sheet Events
     document.querySelectorAll('#itemScopeSeg .seg-btn').forEach(b => b.addEventListener('click', () => { itemSheetCtx.scope = b.dataset.scope; syncItemSheetSegs(); }));
     document.querySelectorAll('#itemAmountTypeSeg .seg-btn').forEach(b => b.addEventListener('click', () => { itemSheetCtx.amountType = b.dataset.amtType; syncItemSheetSegs(); }));
+    document.getElementById('itemCategoryChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-cat-val]');
+      if (!chip || !itemSheetCtx) return;
+      const val = chip.dataset.catVal || '';
+      itemSheetCtx.category = (itemSheetCtx.category === val) ? '' : val;
+      document.getElementById('itemCategoryChips').innerHTML = renderCategoryChipButtonsHtml(itemSheetCtx.category);
+    });
     document.getElementById('itemSheetCancelBtn').addEventListener('click', () => closeAllSheets());
     document.getElementById('itemSheetForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -7723,8 +8372,10 @@
           const prevInitialAmt = itemSheetCtx.initialAmt !== undefined ? itemSheetCtx.initialAmt : t.defaultAmount;
           const amountChanged = (prevInitialAmt === null) !== (amt === null) ||
             (prevInitialAmt !== null && amt !== null && toSatang(prevInitialAmt) !== toSatang(amt));
+          const category = normalizeCategory(itemSheetCtx.category);
           t.name = name;
           t.subtitle = subtitle;
+          t.category = category;
           t.group = 'full';
           t.amountType = itemSheetCtx.amountType;
           t.defaultAmount = itemSheetCtx.amountType === 'fixed' ? amt : null;
@@ -7741,6 +8392,7 @@
               if (it.templateId === t.id) {
                 it.nameSnapshot = name;
                 it.subtitleSnapshot = subtitle;
+                it.categorySnapshot = category;
                 it.groupSnapshot = 'full';
                 it.cardIdSnapshot = cardId;
                 it.amountTypeSnapshot = itemSheetCtx.amountType;
@@ -7766,6 +8418,7 @@
         if (it) {
           it.nameSnapshot = name;
           it.subtitleSnapshot = subtitle;
+          it.categorySnapshot = normalizeCategory(itemSheetCtx.category);
           it.groupSnapshot = 'full';
           it.amountTypeSnapshot = itemSheetCtx.amountType;
           it.cardIdSnapshot = cardId;
@@ -7801,6 +8454,7 @@
             templateId: null,
             nameSnapshot: name,
             subtitleSnapshot: subtitle,
+            categorySnapshot: normalizeCategory(itemSheetCtx.category),
             remark: '',
             groupSnapshot: 'full',
             cardIdSnapshot: cardId,
@@ -7817,11 +8471,13 @@
           });
         } else {
           const tplId = makeId('tpl');
+          const category = normalizeCategory(itemSheetCtx.category);
           const maxOrder = state.templates.reduce((m, t) => Math.max(m, t.order), -1);
           state.templates.push({
             id: tplId,
             name,
             subtitle,
+            category,
             group: 'full',
             amountType: itemSheetCtx.amountType,
             defaultAmount: itemSheetCtx.amountType === 'fixed' ? amt : null,
@@ -7838,6 +8494,7 @@
               templateId: tplId,
               nameSnapshot: name,
               subtitleSnapshot: subtitle,
+              categorySnapshot: category,
               remark: '',
               groupSnapshot: 'full',
               cardIdSnapshot: cardId,
@@ -7871,6 +8528,13 @@
         updateAmountDeltaPreview();
       }
     });
+    document.getElementById('amountCategoryChips').addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-cat-val]');
+      if (!chip) return;
+      const val = chip.dataset.catVal || '';
+      amountSheetCategory = (amountSheetCategory === val) ? '' : val;
+      document.getElementById('amountCategoryChips').innerHTML = renderCategoryChipButtonsHtml(amountSheetCategory);
+    });
     document.getElementById('amountSheetForm').addEventListener('submit', (e) => {
       e.preventDefault();
       if (!amountSheetCtx) return;
@@ -7890,6 +8554,12 @@
           it.amount = val;
           const remarkInp = document.getElementById('f_amountRemark');
           it.remark = remarkInp ? remarkInp.value.trim().slice(0, 120) : (it.remark || '');
+          const prevCat = normalizeCategory(it.categorySnapshot);
+          it.categorySnapshot = amountSheetCategory;
+          if (it.templateId && prevCat !== amountSheetCategory && month && !month.isClosed) {
+            const tpl = state.templates.find(t => t.id === it.templateId);
+            if (tpl) tpl.category = amountSheetCategory;
+          }
           it.payMode = 'full';
           it.customAmount = null;
           it.shortfall = 0;
@@ -8072,8 +8742,18 @@
           return;
         }
       }
+      const editCardBtn = e.target.closest('[data-act="edit-card"]');
+      if (editCardBtn) { openCardSheet(editCardBtn.dataset.id); return; }
       const balBtn = e.target.closest('[data-act="edit-card-bal"]');
       if (balBtn) { openAmountSheet('card-bal', balBtn.dataset.id); return; }
+      const catToggleBtn = e.target.closest('[data-cat-toggle]');
+      if (catToggleBtn) {
+        const catId = catToggleBtn.dataset.catToggle || '';
+        activeOverviewCat = (activeOverviewCat === catId) ? '' : catId;
+        triggerHaptic(5);
+        renderOverviewCategoryBreakdown();
+        return;
+      }
       const accBtn = e.target.closest('[data-act="toggle-local-acc"]');
       if (accBtn) {
         const acc = accBtn.closest('.accordion');
@@ -8089,6 +8769,8 @@
         if (lastSelectedChartMonth === mk) {
           state.activeMonthKey = mk;
           pendingFinalArchive = null;
+          activeMonthCatFilter = '';
+          activeOverviewCat = '';
           displayedRemainingS = null;
           saveState();
           switchTab('month', true);
@@ -8110,6 +8792,8 @@
       if (!mk) return;
       state.activeMonthKey = mk;
       pendingFinalArchive = null;
+      activeMonthCatFilter = '';
+      activeOverviewCat = '';
       displayedRemainingS = null;
       saveState();
       switchTab('month', true);
@@ -8178,11 +8862,57 @@
       const last4 = document.getElementById('f_cardLast4').value.replace(/\D/g, '').slice(0, 4);
       const balance = roundMoney(safeNonNegNum(document.getElementById('f_cardBalance').value, 0));
 
+      const limitInp = document.getElementById('f_cardLimit');
+      const rawLimitStr = limitInp.value.trim();
+      let creditLimit = null;
+      if (rawLimitStr !== '') {
+        const lv = parseFiniteNumber(rawLimitStr);
+        if (!Number.isFinite(lv) || lv < 0) {
+          showToast('กรุณาระบุวงเงินบัตรเป็นตัวเลขตั้งแต่ 0 ขึ้นไป', 'err');
+          limitInp.focus();
+          return;
+        }
+        creditLimit = lv > 0 ? roundMoney(lv) : null;
+      }
+
+      const stmtInp = document.getElementById('f_cardStatementDay');
+      const rawStmtStr = stmtInp.value.trim();
+      let statementDay = 0;
+      if (rawStmtStr !== '') {
+        const sv = parseFiniteNumber(rawStmtStr);
+        if (!Number.isInteger(sv) || sv < 1 || sv > 31) {
+          showToast('กรุณาระบุวันสรุปยอดเป็นวันที่ 1–31', 'err');
+          stmtInp.focus();
+          return;
+        }
+        statementDay = sv;
+      }
+
+      const dueInp = document.getElementById('f_cardDueDay');
+      const rawDueStr = dueInp.value.trim();
+      let dueDay = 0;
+      if (rawDueStr !== '') {
+        const dv = parseFiniteNumber(rawDueStr);
+        if (!Number.isInteger(dv) || dv < 1 || dv > 31) {
+          showToast('กรุณาระบุวันครบกำหนดจ่ายเป็นวันที่ 1–31', 'err');
+          dueInp.focus();
+          return;
+        }
+        dueDay = dv;
+      }
+
       if (cardSheetEditId) {
         const c = getCardById(cardSheetEditId);
-        if (c) { c.name = name; c.last4 = last4; c.balance = balance; }
+        if (c) {
+          c.name = name;
+          c.last4 = last4;
+          c.balance = balance;
+          c.creditLimit = creditLimit;
+          c.statementDay = statementDay;
+          c.dueDay = dueDay;
+        }
       } else {
-        state.cards.push({ id: makeId('card'), name, last4, minPct: 8, balance, carryOver: 0, isActive: true });
+        state.cards.push({ id: makeId('card'), name, last4, minPct: 8, balance, carryOver: 0, creditLimit, statementDay, dueDay, isActive: true });
       }
       saveState();
       closeAllSheets();
