@@ -2374,7 +2374,16 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 4px;
-      flex-shrink: 0;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .inst-badges .mini-chip.is-card {
+      display: inline-block;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: middle;
     }
     .inst-head { flex-wrap: wrap; }
     .inst-name { min-width: 0; overflow-wrap: anywhere; }
@@ -2573,6 +2582,7 @@
     .tpl-meta { flex: 1; min-width: 0; }
     .tpl-name { font-size: 0.86rem; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
     .tpl-sub { font-size: 0.7rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+    .tpl-sub > span { min-width: 0; overflow-wrap: anywhere; }
     .tpl-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
     .icon-action {
       width: 34px;
@@ -5027,16 +5037,8 @@
       return '';
     }
 
-    function formatInstallmentLinkSuffix(inst, st = state) {
-      const lbl = resolveInstallmentLinkLabel(inst, st);
-      if (!lbl) return '';
-      return lbl.startsWith('บัตร') ? `ตัดพร้อม${lbl}` : `ตัดพร้อม ${lbl}`;
-    }
-
-    function formatInstallmentHeadline(inst, st = state) {
-      const base = `${inst.name} งวดที่ ${inst.currentNo}/${inst.totalNo}`;
-      const suffix = formatInstallmentLinkSuffix(inst, st);
-      return suffix ? `${base} (${suffix})` : base;
+    function formatInstallmentHeadline(inst) {
+      return `${inst.name} งวดที่ ${inst.currentNo}/${inst.totalNo}`;
     }
 
     function matchLinkedInstallmentsForMonth(st, monthItems) {
@@ -6404,6 +6406,7 @@
         const pct = Math.min(100, Math.round((curNo / tot) * 100));
         const isFinal = curNo === tot;
         const headline = formatInstallmentHeadline(inst);
+        const linkLabel = resolveInstallmentLinkLabel(inst);
         const prevStr = inst.prevAmount !== null && toSatang(inst.prevAmount) !== toSatang(inst.monthlyAmount)
           ? ` ← ${fmtShortNum(inst.prevAmount)}`
           : '';
@@ -6412,6 +6415,7 @@
             <div class="inst-head">
               <span class="inst-name">${escapeHtml(headline)}</span>
               <div class="inst-badges">
+                ${linkLabel ? `<span class="mini-chip is-card">${escapeHtml(linkLabel)}</span>` : ''}
                 <span class="mini-chip ${inst.includedInBill ? 'is-inst-included' : 'is-inst-separate'}">${inst.includedInBill ? 'รวมในบิลแล้ว' : 'จ่ายแยก'}</span>
                 <span class="mini-chip${isFinal ? ' is-final' : ''}">${curNo}/${tot}${isFinal ? ' • งวดสุดท้าย' : ''}</span>
               </div>
@@ -6478,12 +6482,16 @@
         archInstTitle.textContent = `ผ่อนครบแล้ว / เก็บเข้ากรุ (${archivedCustomInsts.length})`;
         archInstList.innerHTML = archivedCustomInsts.map((inst) => {
           const headline = formatInstallmentHeadline(inst);
+          const linkLabel = resolveInstallmentLinkLabel(inst);
           const isComplete = inst.currentNo >= inst.totalNo;
           return `
             <div class="inst-item is-archived">
               <div class="inst-head">
                 <span class="inst-name">${escapeHtml(headline)}</span>
-                <span class="mini-chip is-rem-done">${isComplete ? `${inst.currentNo}/${inst.totalNo} ครบแล้ว` : `${inst.currentNo}/${inst.totalNo} พักไว้`}</span>
+                <div class="inst-badges">
+                  ${linkLabel ? `<span class="mini-chip is-card">${escapeHtml(linkLabel)}</span>` : ''}
+                  <span class="mini-chip is-rem-done">${isComplete ? `${inst.currentNo}/${inst.totalNo} ครบแล้ว` : `${inst.currentNo}/${inst.totalNo} พักไว้`}</span>
+                </div>
               </div>
               <div class="inst-foot">
                 <span class="money-sensitive tabular" style="font-size:0.74rem;font-weight:700;color:var(--muted);">${fmtMoney(inst.monthlyAmount, 2)} ฿/เดือน</span>
@@ -6839,6 +6847,7 @@
               const tot = inst.totalNo || 1;
               const isComplete = curNo >= tot;
               const headline = formatInstallmentHeadline(inst);
+              const linkLabel = resolveInstallmentLinkLabel(inst);
               const badge = !inst.isActive
                 ? ` <span class="mini-chip is-rem-done">${isComplete ? 'ครบแล้ว' : 'พักไว้'}</span>`
                 : (isComplete ? ` <span class="mini-chip is-final">งวดสุดท้าย</span>` : '');
@@ -6850,6 +6859,7 @@
                       <span class="tabular">งวดที่ ${curNo}/${tot}</span>
                       <span class="money-sensitive tabular">• ${fmtMoney(inst.monthlyAmount, 2)} ฿/เดือน</span>
                       <span>• ${inst.includedInBill ? 'รวมในบิลแล้ว' : 'จ่ายแยก'}</span>
+                      ${linkLabel ? `<span>• ${escapeHtml(linkLabel)}</span>` : ''}
                     </div>
                     <div class="inst-actions" style="margin-top:5px;">
                       ${inst.isActive ? `
